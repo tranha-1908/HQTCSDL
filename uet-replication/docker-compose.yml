@@ -1,0 +1,82 @@
+# 1 Master + 2 Slave MySQL 8.0 (nhan ban bat dong bo)
+# Cong tu Windows: Master 3307 | Slave1 3308 | Slave2 3309
+name: uet-replication
+
+x-mysql-common: &mysql-common
+  image: mysql:8.0
+  restart: unless-stopped
+  networks: [repl-net]
+  environment:
+    MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    TZ: Asia/Ho_Chi_Minh
+  healthcheck:
+    test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+    interval: 5s
+    timeout: 5s
+    retries: 30
+    start_period: 20s
+
+services:
+  mysql-master:
+    <<: *mysql-common
+    container_name: mysql-master
+    hostname: mysql-master
+    # Khong dat MYSQL_DATABASE: DB se duoc tao SAU khi replication chay de Slave nhan duoc cau lenh CREATE DATABASE.
+    command:
+      - --server-id=1
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --lower_case_table_names=1        # bat buoc giong nhau o ca 3 node (xem muc 5.1 trong file cua Ngan)
+      - --character-set-server=utf8mb4
+      - --log-bin-trust-function-creators=1   # cho phep tao FUNCTION/TRIGGER/PROCEDURE khi bat binlog
+      - --max-allowed-packet=256M
+      - --max-connections=500                 # cho bai test 3.000-5.000 giao dich
+    ports: ["3307:3306"]
+    volumes: [master_data:/var/lib/mysql]
+
+  mysql-slave1:
+    <<: *mysql-common
+    container_name: mysql-slave1
+    hostname: mysql-slave1
+    command:
+      - --server-id=2
+      - --relay-log=relay-bin
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --lower_case_table_names=1
+      - --character-set-server=utf8mb4
+      - --log-bin-trust-function-creators=1
+      - --max-allowed-packet=256M
+      - --max-connections=500
+    ports: ["3308:3306"]
+    volumes: [slave1_data:/var/lib/mysql]
+    depends_on:
+      mysql-master: { condition: service_healthy }
+
+  mysql-slave2:
+    <<: *mysql-common
+    container_name: mysql-slave2
+    hostname: mysql-slave2
+    command:
+      - --server-id=3
+      - --relay-log=relay-bin
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --lower_case_table_names=1
+      - --character-set-server=utf8mb4
+      - --log-bin-trust-function-creators=1
+      - --max-allowed-packet=256M
+      - --max-connections=500
+    ports: ["3309:3306"]
+    volumes: [slave2_data:/var/lib/mysql]
+    depends_on:
+      mysql-master: { condition: service_healthy }
+
+networks:
+  repl-net:
+    driver: bridge
+
+volumes:
+  master_data:
+  slave1_data:
+  slave2_data:
