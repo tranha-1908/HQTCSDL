@@ -1,0 +1,68 @@
+Chương trình đào tạo ngành An toàn thông tin
+STT	Mã số	Học phần	Số tín chỉ	Ghi chú
+I		Học kỳ 1		
+1	UET.COM1050	Tư duy tính toán	5	Bắt buộc
+2	UET.MAT1050	Giải tích 1	5	Bắt buộc
+3	UET.MAT1053	Đại số tuyến tính cho kỹ thuật	5	Bắt buộc
+4		Giáo dục quốc phòng – an ninh	8	Bắt buộc (Không tính tín chỉ)
+5		Giáo dục thể chất	4	Bắt buộc (Không tính tín chỉ)
+6	POL1001	Tư tưởng Hồ Chí Minh	2	Bắt buộc
+7	VNU1001	Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo	3	Bắt buộc
+II		Học kỳ 2		
+1	UET.CS2043	Lập trình nâng cao	3	Bắt buộc
+2	UET.MAT1051	Giải tích 2	5	Bắt buộc
+3	UET.MAT1057	Toán học rời rạc	3	Bắt buộc
+4	UET.PHY1095	Vật lý đại cương 1	3	Bắt buộc
+5	FLF1107	Tiếng Anh B1	5	Bắt buộc
+6	PHI1006	Triết học Mác Lênin	3	Bắt buộc
+III		Học kỳ 3		
+1	UET.CS1058	Cấu trúc dữ liệu và giải thuật	3	Bắt buộc
+2	UET.IS2099	Cơ sở dữ liệu	3	Bắt buộc
+3	UET.MAT1052	Xác suất thống kê	3	Bắt buộc
+4	UET.PHY1096	Vật lý đại cương 2	3	Bắt buộc
+5	PEC1008	Kinh tế chính trị Mác Lênin	2	Bắt buộc
+6	THL1057	Nhà nước và pháp luật đại cương	2	Bắt buộc
+IV		Học kỳ 4		
+1	UET.CN2042	Mạng máy tính	3	Bắt buộc
+2	UET.CS2045	Công nghệ phần mềm	3	Bắt buộc
+3	UET.CS2046	Trí tuệ nhân tạo	3	Bắt buộc
+4	UET.IS2100	Nguyên lý hệ điều hành	3	Bắt buộc
+5	PHI1002	Chủ nghĩa xã hội khoa học	2	Bắt buộc
+6	UET.CE2021	Kiến trúc máy tính	3	Tự chọn
+7	UET.CS3136	Học máy	3	Tự chọn
+8	UET.MAT2044	Tối ưu hóa	3	Tự chọn
+V		Học kỳ 5		
+1	UET.CN3124	An toàn và an ninh mạng	3	Bắt buộc
+2	UET.CN3129	An ninh máy tính	3	Bắt buộc
+3	UET.ISE3003	Mật mã học	3	Bắt buộc
+4	HIS1001	Lịch sử Đảng Cộng sản Việt Nam	2	Bắt buộc
+5	UET.CN3131	An ninh di động	3	Tự chọn
+6	UET.CN3134	Điện toán đám mây	3	Tự chọn
+7	UET.IS3281	Công nghệ Blockchain	3	Tự chọn
+8	UET.ISE3009	An ninh cơ sở hạ tầng và đám mây	3	Tự chọn
+VI		Học kỳ 6		
+1	UET.ISE3001	Các chủ đề hiện đại trong An toàn thông tin	3	Bắt buộc
+2	UET.ISE3004	An toàn phần mềm	3	Tự chọn
+3	UET.ISE3006	Quản lý an toàn thông tin	3	Tự chọn
+4	UET.ISE3008	Đảm bảo an toàn cho các hệ thống AI	3	Tự chọn
+5	UET.ISE3010	Phản ứng với sự cố và điều tra số	3	Tự chọn
+6	UET.ISE3013	An ninh thiết bị IoT và hệ thống không gian mạng vật lý	3	Tự chọn
+7	UET.ISE3014	Mật mã học ứng dụng	3	Tự chọn
+8	UET.ISE3015	Tính toán lượng tử	3	Tự chọn
+9	UET.IT3289	Phát triển ứng dụng đa nền tảng	3	Tự chọn
+10	UET.IT3292	Thiết kế các hệ thống phần mềm lớn	3	Tự chọn
+VII		Học kỳ 7		
+1	UET.CS3138	Thực hành nghiên cứu	3	Bắt buộc
+2	UET.ISE3002	Thực hành Dự án An toàn thông tin	3	Bắt buộc
+3	UET.ISE4000	Thực tập tốt nghiệp	3	Bắt buộc
+4	UET.CN3125	Quản trị hệ thống	3	Tự chọn
+5	UET.CN3130	Kiểm thử an ninh mạng	3	Tự chọn
+6	UET.CN3135	Giám sát an ninh mạng	3	Tự chọn
+7	UET.CS3145	Triển khai và tối ưu các hệ thống lớn	3	Tự chọn
+8	UET.IT3294	Phân tích và kiểm thử chương trình	3	Tự chọn
+9	UET.IT3295	Các phương pháp hình thức cho phát triển phần mềm	3	Tự chọn
+10	UET.IT3297	Phát triển các hệ thống trí tuệ nhân tạo	3	Tự chọn
+VIII		Học kỳ 8		
+1	UET.ISE4001	Khoá luận tốt nghiệp	10	Tự chọn
+2	UET.ISE4002	Dự án tốt nghiệp	4	Tự chọn
+06 tín chỉ tự chọn thay thế Khóa luận tốt nghiệp			6	Tự chọn

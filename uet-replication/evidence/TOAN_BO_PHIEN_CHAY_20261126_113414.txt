@@ -1,0 +1,42 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126113414
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -From 16
+Process ID: 25320
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 16 - FAILOVER / FAILBACK THU CONG BANG GTID (kem kiem tra ProxySQL)
+========================================================================
+
+WARNING: Slave chua bat kip sau 120 giay
+##### TRUOC SU CO
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+
+################ CHUP ANH [6.8a truoc su co] ################
+Chup: Master (read_only=0) va 2 Slave (read_only=1), t_fail 3 dong o ca 3 node; ProxySQL hostgroup 10 = mysql-master.
+PS>TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+**********************
+Windows PowerShell transcript end
+End time: 20261126113736
+**********************

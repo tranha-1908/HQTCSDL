@@ -1,0 +1,60 @@
+ten: Công nghệ thông tin chất lượng cao
+tong: 151
+@include _base_cntt
+@block Khối kiến thức ngành
+INT3401|Trí tuệ nhân tạo|3|INT2210
+INT3507|Các vấn đề hiện đại Công nghệ thông tin|3|INT1009
+INT3508|Thực tập chuyên ngành|3|INT1009
+@group Chọn 1 trong 2 dự án|3
+INT3131|Dự án khoa học|3|INT2215
+INT3132|Dự án công nghệ|3|INT2215
+@group Tự chọn chung|3
+INT2044|Lý thuyết thông tin|3|MAT1101
+INT3403|Đồ họa máy tính|3|INT2210
+@group Tự chọn theo định hướng|36
+INT3117|Kiểm thử và đảm bảo chất lượng phần mềm|3|INT2204
+INT3105|Kiến trúc phần mềm|3|INT2204
+INT3106|Phương pháp hình thức|3|INT1050
+INT3108|Lập trình nhúng và thời gian thực|3|INT2212,INT2215
+INT3109|Thu thập và phân tích yêu cầu|3|INT2208
+INT3111|Quản lý dự án phần mềm|3|INT2208
+INT3115|Thiết kế giao diện người dùng|3|INT2204
+INT3120|Phát triển ứng dụng di động|3|INT1008
+INT3306|Phát triển ứng dụng Web|3|INT2204,INT2211
+INT3143|Phát triển các hệ thống thông minh|3|INT2204
+INT3110|Phân tích và thiết kế hướng đối tượng|3|INT2204
+INT3202|Hệ quản trị cơ sở dữ liệu|3|INT2211
+INT3209|Khai phá dữ liệu|3|INT2211
+INT3224|Trí tuệ kinh doanh|4|INT2211
+INT3229|Kỹ thuật và công nghệ dữ liệu lớn|4|INT2211
+INT3230|Mật mã và An toàn thông tin|4|INT1050
+INT3228|Thiết kế và phân tích thực nghiệm|4|MAT1101
+INT3227|Tích hợp dịch vụ|4|
+INT3505|Kiến trúc hướng dịch vụ|3|INT2204
+INT3506|Các hệ thống thương mại điện tử|3|INT1009
+INT2020|Phân tích thiết kế các HTTT|3|INT2211
+INT3501|Khoa học dịch vụ|3|INT2211
+INT3231|Công nghệ Blockchain|4|INT2211
+INT3301|Thực hành hệ điều hành mạng|3|INT1008
+INT3303|Mạng không dây|3|INT2213
+INT3304|Lập trình mạng|3|INT2213
+INT3305|Truyền thông đa phương tiện|3|INT2213
+INT3307|An toàn và an ninh mạng|3|INT2213
+INT3319|Điện toán đám mây|3|INT1008
+INT3310|Quản trị mạng|3|INT2213
+INT3022|Phát triển ứng dụng Internet of Things|3|INT2204,INT2213
+INT3402|Chương trình dịch|3|INT2210
+INT3405|Học máy|3|MAT1101
+INT3404|Xử lý ảnh|3|INT2210
+INT3406|Xử lý ngôn ngữ tự nhiên|3|INT2210
+INT3423|Tin sinh học ứng dụng|3|INT2215
+INT3422|Tin học y tế|3|INT2215
+INT3411|Xử lý tiếng nói|3|INT2210
+INT3424|Tác tử thông minh và Rô-bốt|3|INT2210
+@group Học phần bổ trợ|5
+UET1002|Kỹ năng khởi nghiệp|2|
+INT3418|Thuật toán nâng cao và ứng dụng|3|INT2210
+INT3102|Phương pháp tính|3|MAT1093,MAT1042
+INT3103|Tối ưu hóa|3|INT1050,INT2210
+@thesis
+INT4054|Khóa luận tốt nghiệp|10|

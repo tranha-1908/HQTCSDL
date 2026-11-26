@@ -1,0 +1,31 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126163156
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -Only 0
+Process ID: 1324
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 0 - KIEM TRA TRUOC KHI CHAY
+========================================================================
+
+Docker dang duoc cap 7.6 GiB RAM (khuyen nghi >= 6 GiB)
+LOI: Cong 3308 (SLAVE1_PORT) dang bi chuong trinh khac su dung (MySQL cai tren Windows?). Doi cong trong .env hoac tat chuong trinh do.
+PS>TerminatingError(): "Cong 3308 (SLAVE1_PORT) dang bi chuong trinh khac su dung (MySQL cai tren Windows?). Doi cong trong .env hoac tat chuong trinh do."
+>> TerminatingError(): "Cong 3308 (SLAVE1_PORT) dang bi chuong trinh khac su dung (MySQL cai tren Windows?). Doi cong trong .env hoac tat chuong trinh do."
+**********************
+Windows PowerShell transcript end
+End time: 20261126163202
+**********************

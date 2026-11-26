@@ -1,0 +1,54 @@
+ten: Khoa học máy tính
+tong: 136
+@include _base_cntt
+@block Khối kiến thức ngành
+INT3401E|Trí tuệ nhân tạo|3|INT2210
+INT3011E|Các vấn đề hiện đại trong KHMT|3|INT1009
+INT3425|Khoa học dữ liệu|3|MAT1101
+INT3405E|Học máy|3|MAT1101
+INT4002|Thực tập doanh nghiệp|3|INT1009
+@group Chọn 1 trong 2 dự án|3
+INT3131|Dự án khoa học|3|INT2215
+INT3132|Dự án công nghệ|3|INT2215
+@group Tự chọn theo nhóm|21
+INT3105|Kiến trúc phần mềm|3|INT2204
+INT3117|Kiểm thử và đảm bảo chất lượng phần mềm|3|INT2204
+INT3133|Kỹ nghệ yêu cầu|3|INT2204
+INT3111|Quản lý dự án phần mềm|3|INT2208
+INT3120|Phát triển ứng dụng di động|3|INT2204
+INT3306|Phát triển ứng dụng Web|3|INT2204,INT2211
+INT3323|Phát triển ứng dụng Internet of Things|3|INT2204,INT2213
+INT3326E|Phát triển ứng dụng điện toán đám mây|3|INT1008
+INT3402E|Chương trình dịch|3|INT2210
+INT3414|Chuyên đề Công nghệ|3|INT1009
+INT3505E|Kiến trúc hướng dịch vụ|3|INT2204
+INT3231|Công nghệ Blockchain|4|INT2211
+INT3319|Điện toán đám mây|3|INT2213
+INT3230E|Mật mã và An toàn thông tin|4|INT1050
+INT3307E|An toàn và an ninh mạng|3|INT2213
+INT3417|Thiết kế và Triển khai các Hệ thống ứng dụng Học máy|3|INT3405E
+INT3229E|Kỹ thuật và công nghệ dữ liệu lớn|4|INT2211
+INT3121|Các chuyên đề trong KHMT|3|INT1009
+INT2044E|Lý thuyết thông tin|3|MAT1101
+INT3423E|Tin sinh học ứng dụng|3|INT2215
+INT3406|Xử lý ngôn ngữ tự nhiên|3|INT2210
+INT3411|Xử lý tiếng nói|3|INT2210
+INT3123|Các thuật toán đồ thị và ứng dụng|3|INT2210
+INT3419|Phân tích Dữ liệu không gian và Ứng dụng|3|INT3405E
+INT3420E|Học sâu và Ứng dụng|3|INT3405E
+INT3137|Phân tích dữ liệu trực quan|3|INT3405E
+INT3421|Khoa học thần kinh|3|INT2210
+INT3424|Tác tử thông minh và Rô-bốt|3|INT2210
+INT3403|Đồ họa máy tính|3|INT2210
+INT3404E|Xử lý ảnh|3|INT2210
+INT3412E|Thị giác máy|3|INT2210
+INT2041|Tương tác người máy|3|INT2210
+@group Học phần bổ trợ|5
+UET1002|Kỹ năng khởi nghiệp|2|
+INT3418|Thuật toán nâng cao và ứng dụng|3|INT2210
+INT3102|Phương pháp tính|3|MAT1093,MAT1042
+INT3103|Tối ưu hóa|3|INT1050,INT2210
+@thesis
+INT4050|Khóa luận tốt nghiệp|7|
+@thesis_alt 3
+INT3509|Dự án|4|

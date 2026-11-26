@@ -1,0 +1,31 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126163010
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -Only 0,1,2
+Process ID: 25076
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 12 - STALE READ (DOC DU LIEU CU TREN SLAVE) VA CACH KHAC PHUC BANG GTID
+========================================================================
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if th
+e daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+PS>TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+**********************
+Windows PowerShell transcript end
+End time: 20261126163019
+**********************

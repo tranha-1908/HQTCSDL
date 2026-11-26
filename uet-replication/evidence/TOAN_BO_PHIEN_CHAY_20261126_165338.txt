@@ -1,0 +1,68 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126165338
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -NoSnap -Only 17
+Process ID: 22860
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 17 - SAO LUU, KHOI PHUC TAI THOI DIEM (PITR) VA THEM SLAVE THU 3
+========================================================================
+
+
+Ban sao luu: D:\HQTCSDL\uet-replication\backup\full_20261126_165344.sql (31.6 MB)
+GTID tai thoi diem sao luu: bab09a7e-e97d-11f1-b815-be3710ed1929:1-2,baddc2cb-e97d-11f1-926f-2ac031c0340d:1-202
+
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+GTID cua lenh xoa nham: baddc2cb-e97d-11f1-926f-2ac031c0340d:204
+
+################ CHUP ANH [6.9a tai nan] ################
+Chup: t_pitr = 0 dong o CA 3 NODE -> nhan ban KHONG phai la sao luu (lenh xoa nham da lan sang Slave). Can ban sao luu + binlog.
+
+
+
+
+
+
+
+################ CHUP ANH [6.9b pitr] ################
+Chup: mysql-pitr co 10 dong t_pitr (5 truoc + 5 sau backup, KHONG co lenh xoa nham) nho START REPLICA UNTIL SQL_BEFORE_GTIDS, ketquahoctap cung checksum voi Master.
+
+                Auto_Position: 1
+uet_studentdb.ketquahoctap	1822431993
+uet_studentdb.ketquahoctap	1822431993
+uet_studentdb.ketquahoctap	1822431993
+uet_studentdb.ketquahoctap	1822431993
+mysql-slave1   IO=Yes SQL=Yes lag=0
+mysql-slave2   IO=Yes SQL=Yes lag=0
+mysql-slave3   IO=Yes SQL=Yes lag=0
+
+
+################ CHUP ANH [6.9c slave3] ################
+Chup: Slave3 (server_id 4) Yes/Yes, super_read_only=1, so_sinh_vien bang Master, CHECKSUM ketquahoctap giong nhau o 4 node.
+
+Ban sao luu giu tai: D:\HQTCSDL\uet-replication\backup\full_20261126_165344.sql
+
+HOAN TAT. Nhat ky: D:\HQTCSDL\uet-replication\evidence\TOAN_BO_PHIEN_CHAY_20261126_165338.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261126165530
+**********************

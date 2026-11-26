@@ -1,0 +1,11 @@
+﻿Tong thoi gian moi lan chay (bao gom cho Slave bat kip):
+
+nhom                so_lan trung_binh_giay
+----                ------ ---------------
+base4, insert, 5000      3            20.9
+base4, update, 3000      3              52
+par4, insert, 5000       3            20.8
+par4, update, 3000       3            51.2
+
+
+

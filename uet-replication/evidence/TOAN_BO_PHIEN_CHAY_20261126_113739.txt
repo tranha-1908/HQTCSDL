@@ -1,0 +1,131 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126113739
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -From 1 -To 1
+Process ID: 12484
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 1 - DUNG LAI CUM (1 Master + 2 Slave + ProxySQL, GTID) VA NAP DU LIEU
+========================================================================
+
+
+
+
+
+
+NAME           IMAGE                     COMMAND                  SERVICE        CREATED              STATUS                        PORTS
+mysql-master   mysql:8.0                 "docker-entrypoint.s…"   mysql-master   About a minute ago   Up About a minute (healthy)   0.0.0.0:3307->3306/tcp, [::]:3307->3306/tcp
+mysql-slave1   mysql:8.0                 "docker-entrypoint.s…"   mysql-slave1   About a minute ago   Up About a minute (healthy)   0.0.0.0:3308->3306/tcp, [::]:3308->3306/tcp
+mysql-slave2   mysql:8.0                 "docker-entrypoint.s…"   mysql-slave2   About a minute ago   Up About a minute (healthy)   0.0.0.0:3309->3306/tcp, [::]:3309->3306/tcp
+proxysql       proxysql/proxysql:2.6.2   "proxysql -f --idle-…"   proxysql       About a minute ago   Up 46 seconds                 0.0.0.0:6032-6033->6032-6033/tcp, [::]:6032-6033->6032-6033/tcp
+=== M ===
++---------+
+| version |
++---------+
+| 8.0.46  |
++---------+
++-------------------------------+---------------+
+| Variable_name                 | Value         |
++-------------------------------+---------------+
+| binlog_format                 | ROW           |
+| enforce_gtid_consistency      | ON            |
+| gtid_mode                     | ON            |
+| log_bin                       | ON            |
+| read_only                     | OFF           |
+| replica_parallel_type         | LOGICAL_CLOCK |
+| replica_parallel_workers      | 4             |
+| replica_preserve_commit_order | ON            |
+| server_id                     | 1             |
+| super_read_only               | OFF           |
++-------------------------------+---------------+
+=== S1 ===
++---------+
+| version |
++---------+
+| 8.0.46  |
++---------+
++-------------------------------+---------------+
+| Variable_name                 | Value         |
++-------------------------------+---------------+
+| binlog_format                 | ROW           |
+| enforce_gtid_consistency      | ON            |
+| gtid_mode                     | ON            |
+| log_bin                       | ON            |
+| read_only                     | ON            |
+| replica_parallel_type         | LOGICAL_CLOCK |
+| replica_parallel_workers      | 4             |
+| replica_preserve_commit_order | ON            |
+| server_id                     | 2             |
+| super_read_only               | ON            |
++-------------------------------+---------------+
+=== S2 ===
++---------+
+| version |
++---------+
+| 8.0.46  |
++---------+
++-------------------------------+---------------+
+| Variable_name                 | Value         |
++-------------------------------+---------------+
+| binlog_format                 | ROW           |
+| enforce_gtid_consistency      | ON            |
+| gtid_mode                     | ON            |
+| log_bin                       | ON            |
+| read_only                     | ON            |
+| replica_parallel_type         | LOGICAL_CLOCK |
+| replica_parallel_workers      | 4             |
+| replica_preserve_commit_order | ON            |
+| server_id                     | 3             |
+| super_read_only               | ON            |
++-------------------------------+---------------+
+=== TRANG THAI S1 ===
+
+                  Source_Host: mysql-master
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 21806573
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+          Exec_Source_Log_Pos: 21806573
+        Seconds_Behind_Source: 0
+                Last_IO_Error: 
+               Last_SQL_Error: 
+            Executed_Gtid_Set: 21c2fa4a-e953-11f1-b5cd-565a57b9df3e:1-111
+                Auto_Position: 1
+=== TRANG THAI S2 ===
+
+                  Source_Host: mysql-master
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 21806573
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+          Exec_Source_Log_Pos: 21806573
+        Seconds_Behind_Source: 0
+                Last_IO_Error: 
+               Last_SQL_Error: 
+            Executed_Gtid_Set: 21c2fa4a-e953-11f1-b5cd-565a57b9df3e:1-111
+                Auto_Position: 1
+
+################ CHUP ANH [2.x] ################
+Chup: docker compose ps (3 MySQL + proxysql, healthy), binlog_format=ROW, gtid_mode=ON, super_read_only=ON o 2 Slave, trang thai 2 Slave (Yes/Yes, lag 0, Auto_Position=1).
+File luu: evidence\2.3_trang_thai_cum.txt, env_docker.txt, env_docker_info.txt
+
+HOAN TAT. Nhat ky: D:\HQTCSDL\uet-replication\evidence\TOAN_BO_PHIEN_CHAY_20261126_113739.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261126113933
+**********************

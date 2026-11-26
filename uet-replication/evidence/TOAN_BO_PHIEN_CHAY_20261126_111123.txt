@@ -1,0 +1,490 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126111123
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -From 10
+Process ID: 25344
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 10 - PHAN QUYEN THEO VAI TRO (phong dao tao / khoa / sinh vien / repl)
+========================================================================
+
+=== M ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+=== S1 ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+=== S2 ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+
+
+################ CHUP ANH [6.1 tai khoan] ################
+Chup: 5 tai khoan (repl, proxymon, app_pdt, app_khoa, app_sv) co mat O CA 3 NODE (quyen tu nhan ban qua binlog).
++----------+---------------------------+--------------------+
+| MSSV     | HoTen                     | MaLop              |
++----------+---------------------------+--------------------+
+| 22020001 | Vũ Quang Thành            | QH-2022-I/CQ-E-CE3 |
+| 22020002 | Nguyễn Gia Tuấn Phúc      | QH-2022-I/CQ-C-CE2 |
+| 22020003 | Vũ Văn Dương              | QH-2022-I/CQ-I-IA1 |
++----------+---------------------------+--------------------+
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: SELECT command denied to user 'app_sv'@'172.19.0.2' for table 'sinhvien'
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: INSERT command denied to user 'app_sv'@'172.19.0.4' for table 't_khong_ton_tai'
+app_sv goi sp_xuat_bang_diem_hoc_ky tren Slave2 -> ma thoat 1
+ERROR 1267 (HY000) at line 1: Illegal mix of collations (utf8mb4_unicode_ci,IMPLICIT) and (utf8mb4_0900_ai_ci,IMPLICIT) for operation '='
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: DROP command denied to user 'app_pdt'@'172.19.0.4' for table 'sinhvien'
+  -> loi nhu mong doi: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the CREATE USER privilege(s) for this operation
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: DELETE command denied to user 'app_khoa'@'172.19.0.4' for table 'sinhvien'
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: SELECT command denied to user 'repl'@'172.19.0.4' for table 'sinhvien'
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [6.2 phan quyen] ################
+Chup: app_sv doc view duoc nhung bi ERROR 1142 khi doc bang goc/ghi; app_pdt goi procedure OK nhung bi ERROR 1142/1227 khi DROP/CREATE USER; app_khoa bi ERROR 1142 khi DELETE; repl bi tu choi SELECT; sinh vien 99990011 co o 3 node.
+
+
+========================================================================
+GIAI DOAN 11 - PROXYSQL: TACH DOC/GHI TU DONG VA CHIU LOI SLAVE
+========================================================================
++--------------+--------------+------+--------+
+| hostgroup_id | hostname     | port | status |
++--------------+--------------+------+--------+
+| 10           | mysql-master | 3306 | ONLINE |
+| 20           | mysql-slave1 | 3306 | ONLINE |
+| 20           | mysql-slave2 | 3306 | ONLINE |
++--------------+--------------+------+--------+
++---------+-----------------------+-----------------------+
+| rule_id | match_digest          | destination_hostgroup |
++---------+-----------------------+-----------------------+
+| 1       | ^SELECT .* FOR UPDATE | 10                    |
+| 2       | ^SELECT               | 20                    |
++---------+-----------------------+-----------------------+
++-------------------------------------+----------------+
+| variable_name                       | variable_value |
++-------------------------------------+----------------+
+| mysql-monitor_writer_is_also_reader | false          |
++-------------------------------------+----------------+
++----------+-------------------+--------+
+| username | default_hostgroup | active |
++----------+-------------------+--------+
+| app_khoa | 20                | 1      |
+| app_khoa | 20                | 1      |
+| app_pdt  | 10                | 1      |
+| app_pdt  | 10                | 1      |
+| app_sv   | 20                | 1      |
+| app_sv   | 20                | 1      |
++----------+-------------------+--------+
+
+
+################ CHUP ANH [6.3 proxysql] ################
+Chup: hostgroup 10 chi co mysql-master; hostgroup 20 chi co 2 Slave; writer_is_also_reader=false; 2 query rule (SELECT -> 20, SELECT FOR UPDATE -> 10).
+
+SELECT xu ly boi server_id = 2: 8 lan
+SELECT xu ly boi server_id = 3: 4 lan
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+
+################ CHUP ANH [6.3b tach doc/ghi] ################
+Chup: SELECT chia cho server_id 2 va 3 (khong co 1); bang stats_mysql_query_digest: INSERT o hostgroup 10, SELECT o hostgroup 20; dong ghi qua proxy co o 3 node.
+  -> loi nhu mong doi: ERROR 1290 (HY000) at line 1: The MySQL server is running with the --read-only option so it cannot execute this statement
+
+So truy van loi khi Slave2 chet: 0 / 15
+
+################ CHUP ANH [6.3c slave chet] ################
+Chup: Slave2 o trang thai SHUNNED/OFFLINE trong runtime_mysql_servers, 15 truy van SELECT qua proxy van chay (so loi = 0 hoac rat it).
+
+
+
+========================================================================
+GIAI DOAN 12 - STALE READ (DOC DU LIEU CU TREN SLAVE) VA CACH KHAC PHUC BANG GTID
+========================================================================
+
+
+
+##### DOC NGAY SAU KHI GHI (Slave1 dang tre 5 giay)
+
+
+
+################ CHUP ANH [6.4a stale read] ################
+Chup: Master co 1 dong, Slave1 co 0 dong ngay sau khi ghi -> doc phai Slave co the thay du lieu CU.
+##### CACH 1: cho Slave bat kip GTID cua giao dich vua ghi (WAIT_FOR_EXECUTED_GTID_SET)
+
+Thoi gian cho: 3.5 giay (xap xi do tre da cai)
+##### CACH 2: sau khi ghi, doc tu Master (hoac qua ProxySQL: SELECT ... FOR UPDATE / trong giao dich -> hostgroup 10)
+
+
+################ CHUP ANH [6.4b khac phuc] ################
+Chup: WAIT_FOR_EXECUTED_GTID_SET tra 0 sau ~5 giay roi Slave1 doc thay 1 dong; hoac doc tu Master thay ngay. Day la 2 cach dam bao doc-sau-khi-ghi (read-your-writes).
+
+
+
+========================================================================
+GIAI DOAN 13 - SU CO SLAVE: MAT KET NOI, BAT KIP, GHI LECH (DRIFT) VA GTID "LA"
+========================================================================
+
+##### A. DUNG SLAVE2, GHI 1000 DONG LEN MASTER
+
+
+
+Slave2: dang dung (khong truy van duoc)
+
+################ CHUP ANH [6.5a slave dung] ################
+Chup: Master va Slave1 co 1000 dong; Slave2 dang dung.
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [6.5b tu bat kip] ################
+Chup: sau khi bat lai Slave2 tu tai du 1000 dong (khong can can thiep), CHECKSUM 3 node giong nhau.
+##### B. GHI TRUC TIEP LEN SLAVE1 (tam tat super_read_only) ROI GHI TRUNG KHOA TREN MASTER
+
+
+
+
+Slave1: Replica_SQL_Running = No ; Last_SQL_Errno = 1062
+
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: No
+               Last_SQL_Errno: 1062
+               Last_SQL_Error: Coordinator stopped because there were error(s) in the worker(s). The most recent failure being: Worker 1
+failed executing transaction '35d1fe31-e94d-11f1-af1c-42c2854b321d:135' at source log mysql-bin.000003, end_log_pos 21827360. See error
+log and/or performance_schema.replication_applier_status_by_worker table for more details about this failure or others, if any.
+GTID la (co tren Slave1, khong co tren Master): 357a51d5-e94d-11f1-ae37-3eacfe818f94:1
+
+################ CHUP ANH [6.5c drift] ################
+Chup: Replica_SQL_Running = No, Last_SQL_Errno = 1062 (trung khoa 100), va dong "GTID la" (errant) -> Slave1 da lech khoi Master.
+##### C. SUA LOI: xoa dong lech (khong ghi binlog), cho SQL thread chay lai, vo hieu GTID la bang giao dich rong tren Master
+
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+GTID Master : 357a51d5-e94d-11f1-ae37-3eacfe818f94:1,35d1fe31-e94d-11f1-af1c-42c2854b321d:1-135
+GTID Slave1 : 357a51d5-e94d-11f1-ae37-3eacfe818f94:1,35d1fe31-e94d-11f1-af1c-42c2854b321d:1-135
+GTID Slave2 : 357a51d5-e94d-11f1-ae37-3eacfe818f94:1,35d1fe31-e94d-11f1-af1c-42c2854b321d:1-135
+
+################ CHUP ANH [6.5d sua loi] ################
+Chup: SQL thread chay lai (Yes/Yes), t_drift giong nhau o 3 node (dong 100 = "ghi tren master"), tap GTID cua 3 node BANG NHAU.
+
+
+========================================================================
+GIAI DOAN 14 - SEMI-SYNCHRONOUS REPLICATION (SO VOI BAT DONG BO)
+========================================================================
+
+
+
+
+
+300 giao dich tu dong xac nhan:
+  Bat dong bo : 3,632 ms (12.11 ms/giao dich)
+  Semi-sync   : 3,347 ms (11.16 ms/giao dich)
+
+################ CHUP ANH [6.6a semi-sync] ################
+Chup: Rpl_semi_sync_source_status = ON, clients = 2, yes_tx tang; thoi gian/giao dich semi-sync CAO HON bat dong bo (danh doi do tre lay do ben du lieu).
+##### Dung IO thread ca 2 Slave: lenh ghi dau tien phai cho het timeout (2 giay)
+
+
+
+Lenh ghi bi giu 2,321 ms (timeout 2000 ms)
+
+
+################ CHUP ANH [6.6b ha xuong async] ################
+Chup: lenh ghi bi giu ~2000 ms, sau do Rpl_semi_sync_source_status = OFF (Master tu ha xuong bat dong bo de khong tre nua).
+
+
+
+
+
+
+
+========================================================================
+GIAI DOAN 15 - REPLICATION LAG: DON LUONG (baseline) SO VOI NHAN BAN SONG SONG (4 luong)
+========================================================================
+So sanh A/B ngay trong giai doan nay: insert 5000 va update 3000, moi cau hinh 3 lan. Mat khoang 20-30 phut.
+
+
+
+===== CAU HINH base4: replica_parallel_workers = 4 =====
+>>> [base4] insert 5000 - lan 1
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 5.3s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 5000/5000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 5.3s  (936 TPS)
+Do tre moi giao dich (ms): TB 38.5 | p95 81.5
+slave1: Seconds_Behind_Master max 15 | TB 7.23
+slave1: bat kip sau khi Master ghi xong: 15.13s
+slave2: Seconds_Behind_Master max 15 | TB 6.82
+slave2: bat kip sau khi Master ghi xong: 14.77s
+File CSV: lag_insert_20261126_111921.csv
+>>> [base4] insert 5000 - lan 2
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 5.4s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 5000/5000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 5.4s  (925 TPS)
+Do tre moi giao dich (ms): TB 40.2 | p95 77.2
+slave1: Seconds_Behind_Master max 13 | TB 6.21
+slave1: bat kip sau khi Master ghi xong: 13.37s
+slave2: Seconds_Behind_Master max 14 | TB 7.13
+slave2: bat kip sau khi Master ghi xong: 14.37s
+File CSV: lag_insert_20261126_111959.csv
+>>> [base4] insert 5000 - lan 3
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 5.3s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 5000/5000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 5.3s  (951 TPS)
+Do tre moi giao dich (ms): TB 38.2 | p95 82.0
+slave1: Seconds_Behind_Master max 13 | TB 5.95
+slave1: bat kip sau khi Master ghi xong: 13.17s
+slave2: Seconds_Behind_Master max 14 | TB 6.46
+slave2: bat kip sau khi Master ghi xong: 14.08s
+File CSV: lag_insert_20261126_112037.csv
+>>> [base4] update 3000 - lan 1
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.3s. Cho Slave bat kip...
+Da khoi phuc diem goc.
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.3s  (699 TPS)
+Do tre moi giao dich (ms): TB 48.5 | p95 119.3
+slave1: Seconds_Behind_Master max 8 | TB 3.62
+slave1: bat kip sau khi Master ghi xong: 7.98s
+slave2: Seconds_Behind_Master max 8 | TB 4.21
+slave2: bat kip sau khi Master ghi xong: 8.72s
+File CSV: lag_update_20261126_112146.csv
+>>> [base4] update 3000 - lan 2
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.2s. Cho Slave bat kip...
+Da khoi phuc diem goc.
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.2s  (718 TPS)
+Do tre moi giao dich (ms): TB 44.1 | p95 105.7
+slave1: Seconds_Behind_Master max 9 | TB 3.59
+slave1: bat kip sau khi Master ghi xong: 8.68s
+slave2: Seconds_Behind_Master max 10 | TB 4.30
+slave2: bat kip sau khi Master ghi xong: 9.70s
+File CSV: lag_update_20261126_112257.csv
+>>> [base4] update 3000 - lan 3
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.2s. Cho Slave bat kip...
+Da khoi phuc diem goc.
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.2s  (721 TPS)
+Do tre moi giao dich (ms): TB 44.1 | p95 116.5
+slave1: Seconds_Behind_Master max 9 | TB 3.54
+slave1: bat kip sau khi Master ghi xong: 8.45s
+slave2: Seconds_Behind_Master max 9 | TB 4.27
+slave2: bat kip sau khi Master ghi xong: 9.26s
+File CSV: lag_update_20261126_112405.csv
+
+
+===== CAU HINH par4: replica_parallel_workers = 4 =====
+>>> [par4] insert 5000 - lan 1
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.8s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 5000/5000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.8s  (1041 TPS)
+Do tre moi giao dich (ms): TB 33.0 | p95 73.6
+slave1: Seconds_Behind_Master max 13 | TB 5.89
+slave1: bat kip sau khi Master ghi xong: 13.43s
+slave2: Seconds_Behind_Master max 14 | TB 6.78
+slave2: bat kip sau khi Master ghi xong: 14.32s
+File CSV: lag_insert_20261126_112454.csv
+>>> [par4] insert 5000 - lan 2
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 5.0s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 5000/5000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 5.0s  (1001 TPS)
+Do tre moi giao dich (ms): TB 36.2 | p95 77.5
+slave1: Seconds_Behind_Master max 14 | TB 6.62
+slave1: bat kip sau khi Master ghi xong: 14.25s
+slave2: Seconds_Behind_Master max 15 | TB 7.54
+slave2: bat kip sau khi Master ghi xong: 15.42s
+File CSV: lag_insert_20261126_112533.csv
+>>> [par4] insert 5000 - lan 3
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.8s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 5000/5000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.8s  (1038 TPS)
+Do tre moi giao dich (ms): TB 34.7 | p95 82.5
+slave1: Seconds_Behind_Master max 14 | TB 5.87
+slave1: bat kip sau khi Master ghi xong: 13.64s
+slave2: Seconds_Behind_Master max 15 | TB 7.13
+slave2: bat kip sau khi Master ghi xong: 14.76s
+File CSV: lag_insert_20261126_112611.csv
+>>> [par4] update 3000 - lan 1
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 3.7s. Cho Slave bat kip...
+Da khoi phuc diem goc.
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 3.7s  (806 TPS)
+Do tre moi giao dich (ms): TB 39.6 | p95 94.2
+slave1: Seconds_Behind_Master max 8 | TB 3.48
+slave1: bat kip sau khi Master ghi xong: 8.45s
+slave2: Seconds_Behind_Master max 9 | TB 4.24
+slave2: bat kip sau khi Master ghi xong: 9.32s
+File CSV: lag_update_20261126_112719.csv
+>>> [par4] update 3000 - lan 2
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 3.9s. Cho Slave bat kip...
+Da khoi phuc diem goc.
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 3.9s  (773 TPS)
+Do tre moi giao dich (ms): TB 41.7 | p95 102.0
+slave1: Seconds_Behind_Master max 8 | TB 3.84
+slave1: bat kip sau khi Master ghi xong: 8.59s
+slave2: Seconds_Behind_Master max 9 | TB 4.24
+slave2: bat kip sau khi Master ghi xong: 9.43s
+File CSV: lag_update_20261126_112827.csv
+>>> [par4] update 3000 - lan 3
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 3.7s. Cho Slave bat kip...
+Da khoi phuc diem goc.
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 3.7s  (816 TPS)
+Do tre moi giao dich (ms): TB 38.7 | p95 92.0
+slave1: Seconds_Behind_Master max 9 | TB 3.64
+slave1: bat kip sau khi Master ghi xong: 8.61s
+slave2: Seconds_Behind_Master max 10 | TB 4.48
+slave2: bat kip sau khi Master ghi xong: 9.45s
+File CSV: lag_update_20261126_112936.csv
+
+
+
+nhom                so_lan trung_binh_giay
+----                ------ ---------------
+base4, insert, 5000      3            20.9
+base4, update, 3000      3              52
+par4, insert, 5000       3            20.8
+par4, update, 3000       3            51.2
+cau_hinh,che_do,so_giao_dich,lan,tong_giay
+base4,insert,5000,1,21.6
+base4,insert,5000,2,20.8
+base4,insert,5000,3,20.3
+base4,update,3000,1,52
+base4,update,3000,2,52.9
+base4,update,3000,3,51
+par4,insert,5000,1,20.2
+par4,insert,5000,2,21.5
+par4,insert,5000,3,20.6
+par4,update,3000,1,51.3
+par4,update,3000,2,50.7
+par4,update,3000,3,51.5
+
+################ CHUP ANH [6.7 song song] ################
+Chup: bang trung_binh_giay (base4 so voi par4) va checksum 3 node giong nhau. Chi tiet: evidence\lag_parallel\*.txt va *.csv (gui test\tong_hop.py de ve bieu do so sanh - xem README).
+
+========================================================================
+GIAI DOAN 16 - FAILOVER / FAILBACK THU CONG BANG GTID (kem kiem tra ProxySQL)
+========================================================================
+
+##### TRUOC SU CO
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+
+################ CHUP ANH [6.8a truoc su co] ################
+Chup: Master (read_only=0) va 2 Slave (read_only=1), t_fail 3 dong o ca 3 node; ProxySQL hostgroup 10 = mysql-master.
+##### MASTER DA DUNG: Slave1 IO = Connecting ; loi: Error reconnecting to source 'repl@mysql-master:3306'. This was attempt 1/86400, with a delay of 60 seconds between attempts. Message: Can't connect to MySQL server on 'mysql-master:3306' (111)
+GTID Slave1: 357a51d5-e94d-11f1-ae37-3eacfe818f94:1,35d1fe31-e94d-11f1-af1c-42c2854b321d:1-67116
+GTID Slave2: 357a51d5-e94d-11f1-ae37-3eacfe818f94:1,35d1fe31-e94d-11f1-af1c-42c2854b321d:1-67116
+Ung vien thang cap: mysql-slave1 ; Slave con lai: mysql-slave2
+
+
+
+
+
+
+################ CHUP ANH [6.8b thang cap] ################
+Chup: mysql-slave1 da thanh Master moi (read_only=0) va nhan lenh ghi; mysql-slave2 nhan ban tu mysql-slave1 (t_fail co 4 dong).
+
+docker : ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+At D:\HQTCSDL\uet-replication\lib\common.ps1:118 char:20
++ ... n ([string](docker exec -i -e MYSQL_PWD=$PW $c mysql -uroot --default ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR 1045 (280... password: YES):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+PS>TerminatingError(): "You cannot call a method on a null-valued expression."
+>> TerminatingError(): "You cannot call a method on a null-valued expression."
+>> TerminatingError(): "You cannot call a method on a null-valued expression."
+>> TerminatingError(): "You cannot call a method on a null-valued expression."
+>> TerminatingError(): "You cannot call a method on a null-valued expression."
+**********************
+Windows PowerShell transcript end
+End time: 20261126113109
+**********************

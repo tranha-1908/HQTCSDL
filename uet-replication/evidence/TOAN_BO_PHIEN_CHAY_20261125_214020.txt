@@ -1,0 +1,64 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261125214020
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -Only 10
+Process ID: 6724
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 10 - PHAN QUYEN THEO VAI TRO (phong dao tao / khoa / sinh vien / repl)
+========================================================================
+
+=== M ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+=== S1 ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+=== S2 ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+
+
+################ CHUP ANH [6.1 tai khoan] ################
+Chup: 5 tai khoan (repl, proxymon, app_pdt, app_khoa, app_sv) co mat O CA 3 NODE (quyen tu nhan ban qua binlog).
+PS>TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+**********************
+Windows PowerShell transcript end
+End time: 20261125214025
+**********************

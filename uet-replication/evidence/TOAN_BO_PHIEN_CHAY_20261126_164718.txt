@@ -1,0 +1,95 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126164718
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -NoSnap -Only 10
+Process ID: 2948
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 10 - PHAN QUYEN THEO VAI TRO (phong dao tao / khoa / sinh vien / repl)
+========================================================================
+
+=== M ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+=== S1 ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+=== S2 ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+
+
+################ CHUP ANH [6.1 tai khoan] ################
+Chup: 5 tai khoan (repl, proxymon, app_pdt, app_khoa, app_sv) co mat O CA 3 NODE (quyen tu nhan ban qua binlog).
++----------+---------------------------+--------------------+
+| MSSV     | HoTen                     | MaLop              |
++----------+---------------------------+--------------------+
+| 22020001 | Vũ Quang Thành            | QH-2022-I/CQ-E-CE3 |
+| 22020002 | Nguyễn Gia Tuấn Phúc      | QH-2022-I/CQ-C-CE2 |
+| 22020003 | Vũ Văn Dương              | QH-2022-I/CQ-I-IA1 |
++----------+---------------------------+--------------------+
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: SELECT command denied to user 'app_sv'@'172.19.0.3' for table 'sinhvien'
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: INSERT command denied to user 'app_sv'@'172.19.0.4' for table 't_khong_ton_tai'
+app_sv goi sp_xuat_bang_diem_hoc_ky tren Slave2 -> ma thoat 0
++---------+---------------------------------------+----------+--------+---------+-------------+---------+---------+
+| MaHP    | TenHP                                 | SoTinChi | DiemQT | DiemThi | DiemTongKet | DiemChu | DiemHe4 |
++---------+---------------------------------------+----------+--------+---------+-------------+---------+---------+
+| AIT2004 | Cơ sở trí tuệ nhân tạo                |        3 |   6.37 |    5.16 |        8.70 | A       |    3.70 |
+| ELT3047 | Kiến trúc máy tính                    |        3 |   5.98 |    5.79 |        5.87 | C       |    2.00 |
+| ELT3293 | Công nghệ vi cơ điện tử               |        3 |   7.38 |    6.32 |        6.74 | C+      |    2.50 |
+| INT2211 | Cơ sở dữ liệu                         |        4 |   6.44 |    5.46 |        5.85 | C       |    2.00 |
+| INT2291 | Nhập môn công nghệ phần mềm           |        3 |   6.22 |    7.07 |        6.73 | C+      |    2.50 |
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: DROP command denied to user 'app_pdt'@'172.19.0.4' for table 'sinhvien'
+  -> loi nhu mong doi: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the CREATE USER privilege(s) for this operation
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: DELETE command denied to user 'app_khoa'@'172.19.0.4' for table 'sinhvien'
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: SELECT command denied to user 'repl'@'172.19.0.4' for table 'sinhvien'
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [6.2 phan quyen] ################
+Chup: app_sv doc view duoc nhung bi ERROR 1142 khi doc bang goc/ghi; app_pdt goi procedure OK nhung bi ERROR 1142/1227 khi DROP/CREATE USER; app_khoa bi ERROR 1142 khi DELETE; repl bi tu choi SELECT; sinh vien 99990011 co o 3 node.
+
+
+HOAN TAT. Nhat ky: D:\HQTCSDL\uet-replication\evidence\TOAN_BO_PHIEN_CHAY_20261126_164718.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261126164731
+**********************

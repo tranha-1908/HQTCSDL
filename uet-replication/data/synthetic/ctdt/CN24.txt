@@ -1,0 +1,50 @@
+ten: Công nghệ thông tin định hướng thị trường Nhật Bản
+tong: 135
+@include _base_cntt
+@drop FLF1107,FLF1108
+@block Khối kiến thức chung
+JAP2080|Tiếng Nhật 1A|3|
+JAP2081|Tiếng Nhật 1B|3|
+@block Khối kiến thức ngành
+JAP2082|Tiếng Nhật 2A|3|JAP2080,JAP2081
+JAP2083|Tiếng Nhật 2B|3|JAP2080,JAP2081
+JAP2084|Tiếng Nhật 3A|3|JAP2082,JAP2083
+JAP2085|Tiếng Nhật 3B|3|JAP2082,JAP2083
+JAP2086|Tiếng Nhật 3C|3|JAP2082,JAP2083
+INT3510|Chuẩn kỹ năng của CNTT|2|
+INT3138|Chuyên đề Công nghệ Nhật Bản|3|INT1008
+INT3140|Tiếng Nhật trong Công nghệ thông tin 1|3|INT1008,JAP2083
+INT3141|Tiếng Nhật trong Công nghệ thông tin 2|3|INT3140
+INT4003|Thực tập doanh nghiệp Nhật Bản|3|INT1009
+@group Tự chọn|15
+INT3401|Trí tuệ nhân tạo|3|INT2210
+INT3306|Phát triển ứng dụng Web|3|INT2204,INT2211
+INT3202|Hệ quản trị cơ sở dữ liệu|3|INT2211
+INT3120|Phát triển ứng dụng di động|3|INT2204
+INT3139|Thực hành phát triển phần mềm|3|INT1008
+INT3320|Thực hành phát triển ứng dụng Web|3|INT3306
+INT3321|Thực hành phát triển ứng dụng di động|3|INT3120
+INT3110|Phân tích và thiết kế hướng đối tượng|3|INT2204
+INT3117|Kiểm thử và đảm bảo chất lượng phần mềm|3|INT2204
+INT3105|Kiến trúc phần mềm|3|INT2204
+INT3108|Lập trình nhúng và thời gian thực|3|INT2212,INT2215
+INT3109|Thu thập và phân tích yêu cầu|3|INT2208
+INT3111|Quản lý dự án phần mềm|3|INT2208
+INT3115|Thiết kế giao diện người dùng|3|INT2204
+INT3307|An toàn và an ninh mạng|3|INT2213
+INT3404|Xử lý ảnh|3|INT2210
+INT3406|Xử lý ngôn ngữ tự nhiên|3|INT2210
+INT3209|Khai phá dữ liệu|3|INT2211
+INT3506|Các hệ thống thương mại điện tử|3|INT1009
+INT2020|Phân tích thiết kế các HTTT|3|INT2211
+INT3422|Tin học y tế|3|INT2215
+@group Học phần bổ trợ|3
+UET1002|Kỹ năng khởi nghiệp|2|
+INT3418|Thuật toán nâng cao và ứng dụng|3|INT2210
+INT3102|Phương pháp tính|3|MAT1093,MAT1042
+INT3103|Tối ưu hóa|3|INT1050,INT2210
+JAP3063|Văn hóa kinh doanh Nhật Bản|3|
+@thesis
+INT4050|Khóa luận tốt nghiệp|7|
+@thesis_alt 3
+INT3509|Dự án|4|

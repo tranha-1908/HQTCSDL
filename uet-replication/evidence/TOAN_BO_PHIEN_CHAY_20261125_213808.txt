@@ -1,0 +1,130 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261125213808
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -From 10
+Process ID: 30044
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 10 - PHAN QUYEN THEO VAI TRO (phong dao tao / khoa / sinh vien / repl)
+========================================================================
+
+=== M ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+=== S1 ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+=== S2 ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+
+
+################ CHUP ANH [6.1 tai khoan] ################
+Chup: 5 tai khoan (repl, proxymon, app_pdt, app_khoa, app_sv) co mat O CA 3 NODE (quyen tu nhan ban qua binlog).
++----------+---------------------------+--------------------+
+| MSSV     | HoTen                     | MaLop              |
++----------+---------------------------+--------------------+
+| 22020001 | Vũ Quang Thành            | QH-2022-I/CQ-E-CE3 |
+| 22020002 | Nguyễn Gia Tuấn Phúc      | QH-2022-I/CQ-C-CE2 |
+| 22020003 | Vũ Văn Dương              | QH-2022-I/CQ-I-IA1 |
++----------+---------------------------+--------------------+
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: SELECT command denied to user 'app_sv'@'172.19.0.2' for table 'sinhvien'
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: INSERT command denied to user 'app_sv'@'172.19.0.4' for table 't_khong_ton_tai'
+app_sv goi sp_xuat_bang_diem_hoc_ky tren Slave2 -> ma thoat 0
++---------+-----------------------------+----------+--------+---------+-------------+---------+---------+
+| MaHP    | TenHP                       | SoTinChi | DiemQT | DiemThi | DiemTongKet | DiemChu | DiemHe4 |
++---------+-----------------------------+----------+--------+---------+-------------+---------+---------+
+| ELT2030 | Kỹ thuật điện               |        3 |   5.57 |    4.00 |        4.63 | D       |    1.00 |
+| ELT2041 | Điện tử số                  |        3 |   6.19 |    8.13 |        7.35 | B       |    3.00 |
+| EPN1095 | Vật lý đại cương 1          |        2 |   5.83 |    6.28 |        6.10 | C       |    2.00 |
+| INT1008 | Nhập môn lập trình          |        3 |   5.69 |    5.88 |        5.80 | C       |    2.00 |
+| MAT1041 | Giải tích 1                 |        4 |   7.59 |    6.82 |        7.13 | B       |    3.00 |
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: DROP command denied to user 'app_pdt'@'172.19.0.4' for table 'sinhvien'
+  -> loi nhu mong doi: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the CREATE USER privilege(s) for this operation
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: DELETE command denied to user 'app_khoa'@'172.19.0.4' for table 'sinhvien'
+  -> loi nhu mong doi: ERROR 1142 (42000) at line 1: SELECT command denied to user 'repl'@'172.19.0.4' for table 'sinhvien'
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [6.2 phan quyen] ################
+Chup: app_sv doc view duoc nhung bi ERROR 1142 khi doc bang goc/ghi; app_pdt goi procedure OK nhung bi ERROR 1142/1227 khi DROP/CREATE USER; app_khoa bi ERROR 1142 khi DELETE; repl bi tu choi SELECT; sinh vien 99990011 co o 3 node.
+
+
+========================================================================
+GIAI DOAN 11 - PROXYSQL: TACH DOC/GHI TU DONG VA CHIU LOI SLAVE
+========================================================================
++--------------+--------------+------+--------+
+| hostgroup_id | hostname     | port | status |
++--------------+--------------+------+--------+
+| 10           | mysql-master | 3306 | ONLINE |
+| 20           | mysql-slave1 | 3306 | ONLINE |
+| 20           | mysql-slave2 | 3306 | ONLINE |
++--------------+--------------+------+--------+
++---------+-----------------------+-----------------------+
+| rule_id | match_digest          | destination_hostgroup |
++---------+-----------------------+-----------------------+
+| 1       | ^SELECT .* FOR UPDATE | 10                    |
+| 2       | ^SELECT               | 20                    |
++---------+-----------------------+-----------------------+
+
+
+################ CHUP ANH [6.3 proxysql] ################
+Chup: hostgroup 10 (ghi) chi co mysql-master; hostgroup 20 (doc) co mysql-slave1, mysql-slave2; 2 query rule (SELECT -> 20, SELECT FOR UPDATE -> 10). ProxySQL tu xep nhom theo read_only.
+
+SELECT xu ly boi server_id = 3: 8 lan
+SELECT xu ly boi server_id = 2: 4 lan
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+
+################ CHUP ANH [6.3b tach doc/ghi] ################
+Chup: SELECT chia cho server_id 2 va 3 (khong co 1); bang stats_mysql_query_digest: INSERT o hostgroup 10, SELECT o hostgroup 20; dong ghi qua proxy co o 3 node.
+PS>TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+**********************
+Windows PowerShell transcript end
+End time: 20261125214005
+**********************

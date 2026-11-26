@@ -1,0 +1,639 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261125204137
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -From 5 -To 9
+Process ID: 2540
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 5 - MUC 5.1: DONG BO DDL / DML / CASCADE DELETE
+========================================================================
+
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [5.1-a DDL] ################
+Chup ket qua 3 node: co 3 bang t_cha/t_con/t_log, trigger trg_t_con_ad, DELETE_RULE=CASCADE, cot ghi_chu (ALTER) o ca 3 node.
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [5.1-b DML] ################
+Chup: t_cha co 2 dong (dong 1 da sua), t_con 3 dong, t_log 0 dong, giong nhau o 3 node.
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [5.1-c xoa truc tiep] ################
+Chup: t_con con 10,11; t_log co DUNG 1 dong "trigger xoa con 12" o ca 3 node (trigger chay).
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [5.1-d xoa cascade] ################
+Chup: t_cha con dong 2; t_con RONG (da xoa day chuyen); t_log VAN CHI 1 dong (trigger KHONG chay khi xoa cascade). Ca 3 node giong nhau.
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+(3 node deu rong = DROP cung dong bo)
+
+========================================================================
+GIAI DOAN 6 - MUC 5.2: TRIGGER VA STORED PROCEDURE TREN CUM
+========================================================================
+
+Ban ghi mau: 22020001 | ELT2040 1 | QT=7.01 | Thi goc=8.11
+KY VONG: Thi=0 -> TongKet 2.80 (F / 0.00) | Thi=10 -> TongKet 8.80 (A / 3.70) | Thi goc -> 7.67
+##### TRUOC KHI CALL
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+##### SAU CALL (Thi=0)
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+
+################ CHUP ANH [5.2.1-a] ################
+Chup: TRUOC va SAU CALL (Thi=0): DiemTongKet=2.80, DiemChu F, DiemHe4 0.00, so_dong_log tang dung 1 va BANG NHAU o 3 node; dong lichsudiem moi.
++------------------+----------+-------------+-----------+-------------+---------------------------------------------------------------------+
+| Log_name         | Pos      | Event_type  | Server_id | End_log_pos | Info                                                                |
++------------------+----------+-------------+-----------+-------------+---------------------------------------------------------------------+
+| mysql-bin.000003 | 21824529 | Gtid        |         1 |    21824608 | SET @@SESSION.GTID_NEXT= '251da470-e8d5-11f1-859e-bafb22c7f497:152' |
+| mysql-bin.000003 | 21824608 | Query       |         1 |    21824692 | BEGIN                                                               |
+| mysql-bin.000003 | 21824692 | Table_map   |         1 |    21824782 | table_id: 119 (uet_studentdb.ketquahoctap)                          |
+| mysql-bin.000003 | 21824782 | Table_map   |         1 |    21824886 | table_id: 142 (uet_studentdb.lichsudiem)                            |
+| mysql-bin.000003 | 21824886 | Update_rows |         1 |    21824982 | table_id: 119                                                       |
+| mysql-bin.000003 | 21824982 | Write_rows  |         1 |    21825084 | table_id: 142 flags: STMT_END_F                                     |
+| mysql-bin.000003 | 21825084 | Xid         |         1 |    21825115 | COMMIT /* xid=2279788 */                                            |
++------------------+----------+-------------+-----------+-------------+---------------------------------------------------------------------+
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| binlog_format | ROW   |
++---------------+-------+
+
+
+
+################ CHUP ANH [5.2.2 binlog] ################
+Chup: chuoi su kien Gtid, Query(BEGIN), Table_map ketquahoctap, Table_map lichsudiem, Update_rows, Write_rows, Xid COMMIT (khong co lenh CALL), binlog_format=ROW, va Slave1 van CO trigger nhung log khong bi nhan doi.
+
+##### SAU CALL (Thi=10)
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [5.2.1-b] ################
+Chup: SAU CALL (Thi=10): DiemTongKet=8.80 (A / 3.70); so_dong_log = 2, bang nhau o 3 node.
+
+
+##### SAU KHI HOAN LAI DIEM GOC
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+Da hoan lai dung diem goc.
+
+################ CHUP ANH [5.2.1-c] ################
+Chup: loi ERROR 1644 (45000) "Khong co ghi ket qua..." va ket qua sau khi hoan lai diem goc (so_dong_log = 3, giong nhau o 3 node).
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+
+################ CHUP ANH [5.2.3 tan SV] ################
+Chup: CALL thanh cong + sinh vien co o 3 node; goi lan 2 bao ERROR 1062 (so_dong van = 1 o 3 node); lop khong ton tai bao ERROR 1452.
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
++---------+---------------------------------------+----------+--------+---------+-------------+---------+---------+
+| MaHP    | TenHP                                 | SoTinChi | DiemQT | DiemThi | DiemTongKet | DiemChu | DiemHe4 |
++---------+---------------------------------------+----------+--------+---------+-------------+---------+---------+
+| AIT2004 | Cơ sở trí tuệ nhân tạo                |        3 |   6.37 |    5.16 |        8.70 | A       |    3.70 |
+| ELT3047 | Kiến trúc máy tính                    |        3 |   5.98 |    5.79 |        5.87 | C       |    2.00 |
+| ELT3293 | Công nghệ vi cơ điện tử               |        3 |   7.38 |    6.32 |        6.74 | C+      |    2.50 |
+| INT2211 | Cơ sở dữ liệu                         |        4 |   6.44 |    5.46 |        5.85 | C       |    2.00 |
+| INT2291 | Nhập môn công nghệ phần mềm           |        3 |   6.22 |    7.07 |        6.73 | C+      |    2.50 |
+| INT3412 | Thị giác máy                          |        3 |   5.58 |    6.64 |        6.22 | C       |    2.00 |
++---------+---------------------------------------+----------+--------+---------+-------------+---------+---------+
++------------+--------------+
+| gpa_hoc_ky | cpa_tich_luy |
++------------+--------------+
+|       2.43 |         2.00 |
++------------+--------------+
+Master = Slave1 ? True
+Master = Slave2 ? True
+
+################ CHUP ANH [5.2.4 bang diem] ################
+Chup: bang diem hoc ky + GPA/CPA va hai dong "Master = Slave1/2 ? True".
++----------+---------------------------------+--------------------+------+---------------+
+| MSSV     | HoTen                           | MaLop              | CPA  | TinChiChuaDat |
++----------+---------------------------------+--------------------+------+---------------+
+| 25021835 | Lý Hoàng Xuân Tùng              | QH-2025-I/CQ-I-CS4 | 1.23 |            10 |
+| 25020453 | Lê Mai Thủy                     | QH-2025-I/CQ-I-CS2 | 1.26 |             4 |
+| 25020523 | Phạm Lan Diễm Vân               | QH-2025-I/CQ-E-MS  | 1.28 |             5 |
+| 25022713 | Bùi Văn Bách                    | QH-2025-I/CQ-I-IA2 | 1.29 |            15 |
+| 24023404 | Đặng Bá Dương                   | QH-2024-I/CQ-M-AT1 | 1.33 |             6 |
+| 24023668 | Nguyễn Hoài Anh                 | QH-2024-I/CQ-I-CS1 | 1.33 |            12 |
+| 24020999 | Trần Văn Kiên                   | QH-2024-I/CQ-A-AI1 | 1.33 |            12 |
+| 25021721 | Lê Bá Đạt                       | QH-2025-I/CQ-I-IS2 | 1.36 |             2 |
+| 25023422 | Nguyễn Văn Thành                | QH-2025-I/CQ-I-IT4 | 1.37 |             7 |
+| 24024020 | Nguyễn Văn Hoàng                | QH-2024-I/CQ-M-MT3 | 1.38 |            18 |
+| 25021965 | Lê Thị Mai                      | QH-2025-I/CQ-I-IA1 | 1.38 |            10 |
+So dong ket qua: Master 1523 | Slave1 1523 | Slave2 1523
+Giong nhau: M=S1 True ; M=S2 True
+Thoi gian (s): Master 6.42 | Slave1 6.49 | Slave2 6.71
+
+################ CHUP ANH [5.2.5 canh bao] ################
+Chup: 14 dong dau danh sach canh bao (TinChiChuaDat khac 0), so dong + giong nhau o 3 node + thoi gian chay.
+
+
+========================================================================
+GIAI DOAN 7 - MUC 5.3: TINH TOAN VEN VA DO SAN SANG
+========================================================================
+
+##### MOC 1: truoc khi dung SQL thread (Slave1)
+
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 21827781
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+          Exec_Source_Log_Pos: 21827781
+        Seconds_Behind_Source: 0
+
+
+
+
+
+
+##### MOC 2: SQL thread dang dung
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 21829336
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: No
+          Exec_Source_Log_Pos: 21827781
+        Seconds_Behind_Source: NULL
+
+
+
+
+################ CHUP ANH [5.3-a moc 1+2] ################
+Chup MOC 1 va MOC 2: khi dung, Read_Source_Log_Pos TANG con Exec_Source_Log_Pos DUNG YEN, Replica_SQL_Running=No, Slave1 co 0 dong, Slave2 va Master co 5 dong.
+
+##### MOC 3: sau khi bat lai
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 21829336
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+          Exec_Source_Log_Pos: 21829336
+        Seconds_Behind_Source: 0
+
+
+################ CHUP ANH [5.3-a moc 3] ################
+Chup MOC 3: Exec_Source_Log_Pos = Read_Source_Log_Pos, lag 0, Slave1 bat kip du 5 dong.
+
+
+
+
+################ CHUP ANH [5.3-b super_read_only] ################
+Chup: read_only=ON, super_read_only=ON va hai loi ERROR 1290 o Slave1, Slave2.
+
+##### MASTER DA DUNG
+
+           Replica_IO_Running: Connecting
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: NULL
+                Last_IO_Error: Error reconnecting to source 'repl@mysql-master:3306'. This was attempt 1/86400, with a
+delay of 60 seconds between attempts. Message: Can't connect to MySQL server on 'mysql-master:3306' (111)
+
+
+################ CHUP ANH [5.3-c SPOF (Master dung)] ################
+Chup: Slave van SELECT duoc (5 dong); Replica_IO_Running=Connecting + Last_IO_Error mat ket noi; INSERT vao Slave van loi 1290 => khong con node nao ghi duoc (SPOF).
+##### MASTER DA BAT LAI
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: 0
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: 0
+
+
+################ CHUP ANH [5.3-c Master bat lai] ################
+Chup: 2 Slave tro lai Yes/Yes, lag 0; du lieu khong mat (5 dong).
+
+
+========================================================================
+GIAI DOAN 8 - MUC 5.4: DO REPLICATION LAG (insert 1000/3000/5000 va update 3000, moi muc 3 lan)
+========================================================================
+Dong trinh duyet nhieu tab / IDE nang truoc khi do. Giai doan nay mat khoang 15-25 phut.
+
+>>> insert 1000 - lan 1
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 2.6s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 1000/1000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 2.6s  (380 TPS)
+Do tre moi giao dich (ms): TB 59.6 | p95 134.2
+slave1: Seconds_Behind_Master max 2 | TB 0.62
+slave1: bat kip sau khi Master ghi xong: 2.06s
+slave2: Seconds_Behind_Master max 2 | TB 0.62
+slave2: bat kip sau khi Master ghi xong: 2.07s
+File CSV: lag_insert_20261125_204811.csv
+>>> insert 3000 - lan 1
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 3.9s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 3.9s  (765 TPS)
+Do tre moi giao dich (ms): TB 41.7 | p95 93.6
+slave1: Seconds_Behind_Master max 10 | TB 4.40
+slave1: bat kip sau khi Master ghi xong: 9.09s
+slave2: Seconds_Behind_Master max 10 | TB 4.44
+slave2: bat kip sau khi Master ghi xong: 9.09s
+File CSV: lag_insert_20261125_204843.csv
+>>> insert 5000 - lan 1
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 5.3s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 5000/5000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 5.3s  (948 TPS)
+Do tre moi giao dich (ms): TB 38.2 | p95 71.5
+slave1: Seconds_Behind_Master max 14 | TB 6.59
+slave1: bat kip sau khi Master ghi xong: 13.80s
+slave2: Seconds_Behind_Master max 14 | TB 6.19
+slave2: bat kip sau khi Master ghi xong: 13.59s
+File CSV: lag_insert_20261125_204921.csv
+>>> insert 1000 - lan 2
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 2.6s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 1000/1000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 2.6s  (381 TPS)
+Do tre moi giao dich (ms): TB 57.2 | p95 125.3
+slave1: Seconds_Behind_Master max 2 | TB 0.89
+slave1: bat kip sau khi Master ghi xong: 2.04s
+slave2: Seconds_Behind_Master max 2 | TB 0.89
+slave2: bat kip sau khi Master ghi xong: 2.10s
+File CSV: lag_insert_20261125_204945.csv
+>>> insert 3000 - lan 2
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.0s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.0s  (750 TPS)
+Do tre moi giao dich (ms): TB 42.8 | p95 101.5
+slave1: Seconds_Behind_Master max 8 | TB 3.22
+slave1: bat kip sau khi Master ghi xong: 7.75s
+slave2: Seconds_Behind_Master max 8 | TB 3.57
+slave2: bat kip sau khi Master ghi xong: 7.86s
+File CSV: lag_insert_20261125_205016.csv
+>>> insert 5000 - lan 2
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 5.1s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 5000/5000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 5.1s  (976 TPS)
+Do tre moi giao dich (ms): TB 39.7 | p95 74.7
+slave1: Seconds_Behind_Master max 13 | TB 6.42
+slave1: bat kip sau khi Master ghi xong: 13.53s
+slave2: Seconds_Behind_Master max 13 | TB 6.44
+slave2: bat kip sau khi Master ghi xong: 13.54s
+File CSV: lag_insert_20261125_205053.csv
+>>> insert 1000 - lan 3
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 2.6s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 1000/1000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 2.6s  (384 TPS)
+Do tre moi giao dich (ms): TB 57.2 | p95 136.9
+slave1: Seconds_Behind_Master max 2 | TB 0.75
+slave1: bat kip sau khi Master ghi xong: 1.99s
+slave2: Seconds_Behind_Master max 2 | TB 0.88
+slave2: bat kip sau khi Master ghi xong: 1.99s
+File CSV: lag_insert_20261125_205116.csv
+>>> insert 3000 - lan 3
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.0s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.0s  (743 TPS)
+Do tre moi giao dich (ms): TB 42.8 | p95 100.0
+slave1: Seconds_Behind_Master max 8 | TB 3.59
+slave1: bat kip sau khi Master ghi xong: 7.89s
+slave2: Seconds_Behind_Master max 7 | TB 3.59
+slave2: bat kip sau khi Master ghi xong: 7.79s
+File CSV: lag_insert_20261125_205146.csv
+>>> insert 5000 - lan 3
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 5.3s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 5000/5000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 5.3s  (940 TPS)
+Do tre moi giao dich (ms): TB 39.1 | p95 75.2
+slave1: Seconds_Behind_Master max 14 | TB 6.38
+slave1: bat kip sau khi Master ghi xong: 13.77s
+slave2: Seconds_Behind_Master max 14 | TB 6.38
+slave2: bat kip sau khi Master ghi xong: 13.82s
+File CSV: lag_insert_20261125_205223.csv
+>>> update 3000 - lan 1
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.3s. Cho Slave bat kip...
+Da khoi phuc diem goc.
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.3s  (701 TPS)
+Do tre moi giao dich (ms): TB 46.5 | p95 102.6
+slave1: Seconds_Behind_Master max 9 | TB 4.08
+slave1: bat kip sau khi Master ghi xong: 8.93s
+slave2: Seconds_Behind_Master max 9 | TB 4.08
+slave2: bat kip sau khi Master ghi xong: 8.82s
+File CSV: lag_update_20261125_205334.csv
+>>> update 3000 - lan 2
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.4s. Cho Slave bat kip...
+Da khoi phuc diem goc.
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.4s  (688 TPS)
+Do tre moi giao dich (ms): TB 46.4 | p95 112.3
+slave1: Seconds_Behind_Master max 8 | TB 3.83
+slave1: bat kip sau khi Master ghi xong: 8.43s
+slave2: Seconds_Behind_Master max 8 | TB 3.83
+slave2: bat kip sau khi Master ghi xong: 8.48s
+File CSV: lag_update_20261125_205444.csv
+>>> update 3000 - lan 3
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.3s. Cho Slave bat kip...
+Da khoi phuc diem goc.
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.3s  (696 TPS)
+Do tre moi giao dich (ms): TB 46.9 | p95 107.4
+slave1: Seconds_Behind_Master max 9 | TB 3.96
+slave1: bat kip sau khi Master ghi xong: 8.45s
+slave2: Seconds_Behind_Master max 8 | TB 3.58
+slave2: bat kip sau khi Master ghi xong: 8.29s
+File CSV: lag_update_20261125_205555.csv
+bench_lag       : 27200 dong (ky vong 27.000 = 3 x (1.000+3.000+5.000))
+lichsudiem      : 17978 dong (do 3 lan update 3.000: moi lan sua + khoi phuc, ~18.000)
+lech cong thuc  : 1 (ky vong 0)
+=== M ===
++----------------------------+------------+
+| Table                      | Checksum   |
++----------------------------+------------+
+| uet_studentdb.ketquahoctap | 1822431993 |
+| uet_studentdb.lichsudiem   | 1198255043 |
+| uet_studentdb.bench_lag    |   87425714 |
++----------------------------+------------+
+=== S1 ===
++----------------------------+------------+
+| Table                      | Checksum   |
++----------------------------+------------+
+| uet_studentdb.ketquahoctap | 1822431993 |
+| uet_studentdb.lichsudiem   | 1198255043 |
+| uet_studentdb.bench_lag    |   87425714 |
++----------------------------+------------+
+=== S2 ===
++----------------------------+------------+
+| Table                      | Checksum   |
++----------------------------+------------+
+| uet_studentdb.ketquahoctap | 1822431993 |
+| uet_studentdb.lichsudiem   | 1198255043 |
+| uet_studentdb.bench_lag    |   87425714 |
++----------------------------+------------+
+
+
+################ CHUP ANH [5.4 toan ven] ################
+Chup: so dong bench_lag/lichsudiem, lech_cong_thuc=0, CHECKSUM 3 node giong nhau.
+Anh docker stats: mo evidence\5.4_docker_stats_insert5000.txt, chup dong co CPU cao nhat (hoac chup truc tiep cua so docker stats).
+
+========================================================================
+GIAI DOAN 9 - MUC 5.4: READ SCALE-OUT (6 client va 32 client, moi muc 3 lan)
+========================================================================
++---------+------+-------------+----------+--------------+
+| KhoaHoc | SoSV | TB_TinChiNo | SoSVCoNo | No_NhieuNhat |
++---------+------+-------------+----------+--------------+
+| 2022    | 4871 |         5.9 |     4103 |           36 |
+| 2023    | 4871 |         4.6 |     3782 |           26 |
+| 2024    | 4871 |         3.1 |     3062 |           20 |
+| 2025    | 4871 |         1.5 |     1803 |           16 |
++---------+------+-------------+----------+--------------+
+Q1 giong nhau 3 node: True ; Q2 giong nhau 3 node: True
+
+################ CHUP ANH [5.4 Q1/Q2] ################
+Chup ket qua Q2 (cot TB_TinChiNo, SoSVCoNo khac 0) va hai dong "giong nhau o 3 node: True".
+>>> q1 - 6 client - lan 1
+== BASELINE (1 client, 1 lan) ==
+Master : 6.26s
+Slave1 : 6.15s
+Slave2 : 6.20s
+
+== PHAN TAI (6 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              12        16.83     8.15     8.37   0.71
+slaves_only              12        14.95     7.28     7.76   0.80
+master+slaves            12        16.75     8.03     8.39   0.72
+>>> q2 - 6 client - lan 1
+== BASELINE (1 client, 1 lan) ==
+Master : 4.65s
+Slave1 : 4.41s
+Slave2 : 4.55s
+
+== PHAN TAI (6 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              12        12.52     6.09     6.17   0.96
+slaves_only              12        12.64     6.15     6.51   0.95
+master+slaves            12        11.84     5.74     5.85   1.01
+>>> q1 - 6 client - lan 2
+== BASELINE (1 client, 1 lan) ==
+Master : 6.22s
+Slave1 : 5.89s
+Slave2 : 5.91s
+
+== PHAN TAI (6 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              12        16.49     8.00     8.23   0.73
+slaves_only              12        16.48     8.07     8.30   0.73
+master+slaves            12        16.26     7.88     8.08   0.74
+>>> q2 - 6 client - lan 2
+== BASELINE (1 client, 1 lan) ==
+Master : 4.81s
+Slave1 : 4.73s
+Slave2 : 4.62s
+
+== PHAN TAI (6 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              12        13.51     6.55     6.83   0.89
+slaves_only              12        12.17     5.89     5.98   0.99
+master+slaves            12        12.19     5.88     5.99   0.98
+>>> q1 - 6 client - lan 3
+== BASELINE (1 client, 1 lan) ==
+Master : 6.46s
+Slave1 : 6.09s
+Slave2 : 6.20s
+
+== PHAN TAI (6 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              12        16.38     8.00     8.09   0.73
+slaves_only              12        15.34     7.49     7.80   0.78
+master+slaves            12        14.20     6.92     7.59   0.85
+>>> q2 - 6 client - lan 3
+== BASELINE (1 client, 1 lan) ==
+Master : 4.77s
+Slave1 : 4.75s
+Slave2 : 4.49s
+
+== PHAN TAI (6 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              12        13.30     6.47     6.56   0.90
+slaves_only              12        12.23     5.97     6.05   0.98
+master+slaves            12        11.88     5.77     5.94   1.01
+>>> q1 - 32 client - lan 1
+== BASELINE (1 client, 1 lan) ==
+Master : 6.11s
+Slave1 : 6.15s
+Slave2 : 6.31s
+
+== PHAN TAI (32 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              64        57.01    26.70    30.30   1.12
+slaves_only              64        62.01    28.61    33.19   1.03
+master+slaves            64        56.84    26.27    32.87   1.13
+>>> q2 - 32 client - lan 1
+== BASELINE (1 client, 1 lan) ==
+Master : 4.63s
+Slave1 : 4.43s
+Slave2 : 4.63s
+
+== PHAN TAI (32 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              64        42.45    19.93    22.45   1.51
+slaves_only              64        44.80    21.09    24.97   1.43
+master+slaves            64        45.67    20.82    26.17   1.40
+>>> q1 - 32 client - lan 2
+== BASELINE (1 client, 1 lan) ==
+Master : 6.44s
+Slave1 : 6.05s
+Slave2 : 6.79s
+
+== PHAN TAI (32 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              64        59.81    27.78    33.02   1.07
+slaves_only              64        56.34    25.94    30.34   1.14
+master+slaves            64        57.07    26.18    30.60   1.12
+>>> q2 - 32 client - lan 2
+== BASELINE (1 client, 1 lan) ==
+Master : 4.26s
+Slave1 : 4.22s
+Slave2 : 4.29s
+
+== PHAN TAI (32 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              64        45.40    20.69    24.49   1.41
+slaves_only              64        45.44    20.70    23.48   1.41
+master+slaves            64        41.12    18.51    22.69   1.56
+>>> q1 - 32 client - lan 3
+== BASELINE (1 client, 1 lan) ==
+Master : 7.61s
+Slave1 : 6.90s
+Slave2 : 6.67s
+
+== PHAN TAI (32 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              64        53.90    24.98    29.98   1.19
+slaves_only              64        55.35    25.74    29.29   1.16
+master+slaves            64        57.44    26.70    29.98   1.11
+>>> q2 - 32 client - lan 3
+== BASELINE (1 client, 1 lan) ==
+Master : 4.58s
+Slave1 : 4.61s
+Slave2 : 4.40s
+
+== PHAN TAI (32 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              64        47.17    21.66    25.27   1.36
+slaves_only              64        42.28    19.38    21.60   1.51
+master+slaves            64        42.93    18.88    22.42   1.49
+
+################ CHUP ANH [5.4 docker stats (32 client)] ################
+Chup noi dung evidence\5.4_docker_stats_q1_c32.txt: giai doan master_only (CPU Master cao) va slaves_only (CPU 2 Slave cao, Master ~0%).
+
+HOAN TAT. Nhat ky: D:\HQTCSDL\uet-replication\evidence\TOAN_BO_PHIEN_CHAY_20261125_204137.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261125212818
+**********************

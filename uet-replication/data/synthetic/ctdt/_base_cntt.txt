@@ -1,0 +1,31 @@
+# Khối kiến thức dùng chung của các CTĐT họ CNTT (85 tín, chưa tính GDTC/GDQP-AN/Kỹ năng bổ trợ)
+@block Khối kiến thức chung
+PHI1006|Triết học Mác - Lênin|3|
+PEC1008|Kinh tế chính trị Mác - Lênin|2|PHI1006
+PHI1002|Chủ nghĩa xã hội khoa học|2|
+HIS1001|Lịch sử Đảng Cộng sản Việt Nam|2|
+POL1001|Tư tưởng Hồ Chí Minh|2|
+THL1057|Nhà nước và Pháp luật đại cương|2|
+FLF1107|Tiếng Anh B1|5|
+FLF1108|Tiếng Anh B2|5|
+INT1009|Tin học cơ sở|3|
+@block Khối kiến thức theo lĩnh vực
+MAT1093|Đại số|4|
+MAT1041|Giải tích 1|4|
+MAT1042|Giải tích 2|4|MAT1041
+EPN1095|Vật lý đại cương 1|2|
+EPN1096|Vật lý đại cương 2|2|EPN1095
+INT1008|Nhập môn lập trình|3|
+@block Khối kiến thức theo khối ngành
+ELT2035|Tín hiệu và hệ thống|3|MAT1041
+INT2210|Cấu trúc dữ liệu và giải thuật|4|INT1008
+MAT1101|Xác suất thống kê|3|MAT1041
+@block Khối kiến thức theo nhóm ngành
+INT2215|Lập trình nâng cao|4|INT1008
+INT2211|Cơ sở dữ liệu|4|
+INT2212|Kiến trúc máy tính|4|INT1008
+INT1050|Toán học rời rạc|4|
+INT2214|Nguyên lý hệ điều hành|4|INT2212
+INT2213|Mạng máy tính|4|INT1008
+INT2204|Lập trình hướng đối tượng|3|INT1008
+INT2208|Công nghệ phần mềm|3|INT1008

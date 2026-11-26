@@ -1,0 +1,61 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126114820
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -From 16 -To 16
+Process ID: 28100
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 16 - FAILOVER / FAILBACK THU CONG BANG GTID (kem kiem tra ProxySQL)
+========================================================================
+
+##### TRUOC SU CO
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+
+################ CHUP ANH [6.8a truoc su co] ################
+Chup: Master (read_only=0) va 2 Slave (read_only=1), t_fail 3 dong o ca 3 node; ProxySQL hostgroup 10 = mysql-master.
+##### MASTER DA DUNG: Slave1 IO = Connecting ; loi: Error reconnecting to source 'repl@mysql-master:3306'. This was attempt 1/86400, with a delay of 60 seconds between attempts. Message: Can't connect to MySQL server on 'mysql-master:3306' (111)
+GTID Slave1: 21c2fa4a-e953-11f1-b5cd-565a57b9df3e:1-126
+GTID Slave2: 21c2fa4a-e953-11f1-b5cd-565a57b9df3e:1-126
+Ung vien thang cap: mysql-slave1 ; Slave con lai: mysql-slave2
+
+
+
+
+
+
+################ CHUP ANH [6.8b thang cap] ################
+Chup: mysql-slave1 da thanh Master moi (read_only=0) va nhan lenh ghi; mysql-slave2 nhan ban tu mysql-slave1 (t_fail co 4 dong).
+
+PS>TerminatingError(): "QV truy van tren 'mysql-slave1' that bai (exit 1): SELECT REPLACE(@@global.gtid_executed, CHAR(10), '')
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)"
+>> TerminatingError(): "QV truy van tren 'mysql-slave1' that bai (exit 1): SELECT REPLACE(@@global.gtid_executed, CHAR(10), '')
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)"
+>> TerminatingError(): "QV truy van tren 'mysql-slave1' that bai (exit 1): SELECT REPLACE(@@global.gtid_executed, CHAR(10), '')
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)"
+>> TerminatingError(): "QV truy van tren 'mysql-slave1' that bai (exit 1): SELECT REPLACE(@@global.gtid_executed, CHAR(10), '')
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)"
+>> TerminatingError(): "QV truy van tren 'mysql-slave1' that bai (exit 1): SELECT REPLACE(@@global.gtid_executed, CHAR(10), '')
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)"
+**********************
+Windows PowerShell transcript end
+End time: 20261126114842
+**********************

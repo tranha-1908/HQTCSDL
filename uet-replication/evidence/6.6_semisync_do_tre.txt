@@ -1,0 +1,9 @@
+﻿300 giao dich tu dong xac nhan:
+  Bat dong bo : 3,632 ms (12.11 ms/giao dich)
+  Semi-sync   : 3,347 ms (11.16 ms/giao dich)
++-----------------------------+-------+
+| Variable_name               | Value |
++-----------------------------+-------+
+| Rpl_semi_sync_source_yes_tx | 300   |
++-----------------------------+-------+
+

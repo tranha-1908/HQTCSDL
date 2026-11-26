@@ -2,8 +2,10 @@
 -- 02_triggers.sql  (Ha - muc 4.1)  Chay tren MASTER, sau khi da import du lieu.
 -- Noi dung: bang LichSuDiem, 2 ham quy doi diem, 3 trigger tren KetQuaHocTap
 -- File viet khong dau (ASCII) de tranh loi ma hoa khi chay qua Windows.
--- Quy doi theo bang cua Ngan: >=8.5 A/4.0, >=8.0 B+/3.5, >=7.0 B/3.0, >=6.5 C+/2.5,
---                             >=5.5 C/2.0, >=5.0 D+/1.5, >=4.0 D/1.0, <4.0 F/0.0
+-- Thang diem (khop du lieu + thu tuc cua Ngan, co A+):
+--   >=9.0 A+/4.0, >=8.5 A/3.7, >=8.0 B+/3.5, >=7.0 B/3.0, >=6.5 C+/2.5,
+--   >=5.5 C/2.0,  >=5.0 D+/1.5, >=4.0 D/1.0, <4.0 F/0.0
+-- LUU Y: truoc khi chay, doi chieu bang cau GROUP BY trong 03_test_triggers.sql (khoi 0) voi du lieu that.
 -- ============================================================
 
 CREATE TABLE IF NOT EXISTS LichSuDiem (
@@ -37,6 +39,7 @@ DETERMINISTIC NO SQL
 BEGIN
   IF d IS NULL THEN RETURN NULL; END IF;
   RETURN CASE
+    WHEN d >= 9.0 THEN 'A+'
     WHEN d >= 8.5 THEN 'A'
     WHEN d >= 8.0 THEN 'B+'
     WHEN d >= 7.0 THEN 'B'
@@ -52,7 +55,8 @@ DETERMINISTIC NO SQL
 BEGIN
   IF d IS NULL THEN RETURN NULL; END IF;
   RETURN CASE
-    WHEN d >= 8.5 THEN 4.0
+    WHEN d >= 9.0 THEN 4.0
+    WHEN d >= 8.5 THEN 3.7
     WHEN d >= 8.0 THEN 3.5
     WHEN d >= 7.0 THEN 3.0
     WHEN d >= 6.5 THEN 2.5

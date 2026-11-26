@@ -1,0 +1,13 @@
+# Local credentials and generated ProxySQL config contain passwords.
+.env
+data/synthetic/.env
+data/uet_studentdb.sql.synthetic.tmp
+proxysql/proxysql.cnf
+
+# Local Python/build artifacts and distribution archives.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.zip

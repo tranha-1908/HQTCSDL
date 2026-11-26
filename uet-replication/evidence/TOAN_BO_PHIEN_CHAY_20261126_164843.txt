@@ -1,0 +1,77 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126164843
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -NoSnap -Only 16
+Process ID: 21544
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 16 - FAILOVER / FAILBACK THU CONG BANG GTID (kem kiem tra ProxySQL)
+========================================================================
+
+##### TRUOC SU CO
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+
+################ CHUP ANH [6.8a truoc su co] ################
+Chup: Master (read_only=0) va 2 Slave (read_only=1), t_fail 3 dong o ca 3 node; ProxySQL hostgroup 10 = mysql-master.
+##### MASTER DA DUNG: Slave1 IO = Connecting ; loi: Error reconnecting to source 'repl@mysql-master:3306'. This was attempt 1/86400, with a delay of 60 seconds between attempts. Message: Can't connect to MySQL server on 'mysql-master:3306' (111)
+GTID Slave1: baddc2cb-e97d-11f1-926f-2ac031c0340d:1-190
+GTID Slave2: baddc2cb-e97d-11f1-926f-2ac031c0340d:1-190
+Ung vien thang cap: mysql-slave1 ; Slave con lai: mysql-slave2
+
+
+
+
+
+
+################ CHUP ANH [6.8b thang cap] ################
+Chup: mysql-slave1 da thanh Master moi (read_only=0) va nhan lenh ghi; mysql-slave2 nhan ban tu mysql-slave1 (t_fail co 4 dong).
+
+
+################ CHUP ANH [6.8c proxysql] ################
+Chup: hostgroup 10 (ghi) da chuyen sang mysql-slave1, ung dung van ghi duoc qua cong 6033 ma khong doi cau hinh.
+
+
+
+################ CHUP ANH [6.8d failback] ################
+Chup: Master cu da tro thanh Slave (read_only=1) va co du 5 dong t_fail, gom ca dong ghi sau failover.
+
+
+
+
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+
+################ CHUP ANH [6.8e tra lai] ################
+Chup: topology tro ve ban dau (Master goc ghi duoc, 2 Slave read_only=1, Yes/Yes), t_fail giong nhau 3 node, ProxySQL hostgroup 10 = mysql-master.
+
+
+HOAN TAT. Nhat ky: D:\HQTCSDL\uet-replication\evidence\TOAN_BO_PHIEN_CHAY_20261126_164843.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261126164931
+**********************

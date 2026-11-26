@@ -1,0 +1,4 @@
+﻿Ban sao luu: D:\HQTCSDL\uet-replication\backup\full_20261126_165344.sql
+GTID tai sao luu: bab09a7e-e97d-11f1-b815-be3710ed1929:1-2,baddc2cb-e97d-11f1-926f-2ac031c0340d:1-202
+GTID lenh xoa nham: baddc2cb-e97d-11f1-926f-2ac031c0340d:204
+So dong t_pitr sau PITR: 10 (Master hien: 0)

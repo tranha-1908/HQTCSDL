@@ -1,0 +1,19 @@
+﻿RA SOAT TINH DU AN UET REPLICATION
+Ngay: 2026-11-25
+
+Phien ban co mot dump chuan: data/uet_studentdb.sql
+Kich thuoc: 33,104,634 bytes
+SHA-256: 43C9772FE3602FC489A6FABAA4529ACD95B69D7309258615F59355F67334FFC0
+Bang ketquahoctap: 569,601 dong du diem
+Sai lech DiemTongKet so voi ROUND(0.4*DiemQT + 0.6*DiemThi, 2): 0
+SET GTID_PURGED: khong co
+
+Kiem tra tu dong da qua:
+- PowerShell parser: tat ca file .ps1
+- Python AST, import thu vien va --help cua hai bai do
+- Docker Compose config: compose chinh va ba compose hai may/Toxiproxy
+
+Gioi han kiem thu:
+- Khong chay stage MySQL/ProxySQL that trong phien nay: Docker CLI khong duoc cap quyen ket noi Docker Engine (permission denied).
+- Chua the chay kich ban tren hai may vat ly; can hai may Windows trong cung mang LAN. Lam theo README muc 8.
+- Cac transcript trong evidence la ket qua cac phien truoc; file nay chi ghi ket qua ra soat tinh, khong thay the evidence chay lai stages 0-18.

@@ -1,0 +1,2282 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261122141348
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 29828
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\evidence\5.2_transcript.txt
+PS D:\HQTCSDL\uet-replication> function MQ { docker exec -i -e MYSQL_PWD=Root@12345 mysql-master mysql -uroot -N -B @args }   # dạng thô, dùng để lấy giá trị vào biến
+PS D:\HQTCSDL\uet-replication> # Trigger phải có trên Master VÀ trên Slave
+PS D:\HQTCSDL\uet-replication> All3 "SHOW TRIGGERS FROM uet_studentdb;"
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> $row   = (MQ -e "SELECT MSSV, MaLHP, DiemQT, DiemThi FROM uet_studentdb.ketquahoctap WHERE DiemChu='B' AND DiemQT IS NOT NULL LIMIT 1;") -split "`t"
+PS D:\HQTCSDL\uet-replication> $mssv  = $row[0]; $malhp = $row[1]; $qt = $row[2]; $thiCu = $row[3]
+PS D:\HQTCSDL\uet-replication> "Mau: $mssv | $malhp | QT=$qt | Thi cu=$thiCu"
+Mau: 22020001 | ELT2040 1 | QT=7.01 | Thi cu=8.11
+PS D:\HQTCSDL\uet-replication> $ct = "SELECT MSSV, MaLHP, DiemQT, DiemThi, DiemTongKet, DiemChu, DiemHe4 FROM uet_studentdb.ketquahoctap WHERE MSSV='$mssv' AND MaLHP='$malhp'; SELECT COUNT(*) AS so_dong_log FROM uet_studentdb.lichsudiem;"
+PS D:\HQTCSDL\uet-replication> "##### TRUOC khi CALL"; All3 $ct
+##### TRUOC khi CALL
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> M -e "CALL uet_studentdb.sp_cap_nhat_diem_thi('$mssv', '$malhp', 0);"
+
+PS D:\HQTCSDL\uet-replication> Start-Sleep 3
+PS D:\HQTCSDL\uet-replication> "##### SAU CALL (Thi=0)"; All3 $ct
+##### SAU CALL (Thi=0)
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> M -e "SELECT MaLS, MSSV, DiemThi_Cu, DiemThi_Moi, DiemTongKet_Cu, DiemTongKet_Moi, DiemChu_Cu, DiemChu_Moi, NguoiSua, ThoiGian FROM uet_studentdb.lichsudiem ORDER BY MaLS DESC LIMIT 3;"
+
+PS D:\HQTCSDL\uet-replication> M -e "CALL uet_studentdb.sp_cap_nhat_diem_thi('$mssv', '$malhp', 10);"
+
+PS D:\HQTCSDL\uet-replication> Start-Sleep 3
+PS D:\HQTCSDL\uet-replication> "##### SAU CALL (Thi=10)"; All3 $ct
+##### SAU CALL (Thi=10)
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> M -e "CALL uet_studentdb.sp_cap_nhat_diem_thi('KHONG_TON_TAI', 'XXX', 5);"
+
+PS D:\HQTCSDL\uet-replication> M -e "CALL uet_studentdb.sp_cap_nhat_diem_thi('$mssv', '$malhp', $thiCu);"
+
+PS D:\HQTCSDL\uet-replication> Start-Sleep 3
+PS D:\HQTCSDL\uet-replication> All3 $ct
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> $bl = (M -e "SHOW MASTER STATUS;" | Select-String "mysql-bin\.\d+").Matches.Value
+PS D:\HQTCSDL\uet-replication> $bl
+mysql-bin.000003
+PS D:\HQTCSDL\uet-replication> docker exec mysql-master sh -c "mysqlbinlog -v --base64-output=DECODE-ROWS /var/lib/mysql/$bl | tail -n 80" | Tee-Object evidence\5.2_binlog.txt
+PS D:\HQTCSDL\uet-replication> M -e "SELECT * FROM uet_studentdb.sinhvien LIMIT 2;"
+
+PS D:\HQTCSDL\uet-replication> M -e "SELECT MaLop FROM uet_studentdb.sinhvien GROUP BY MaLop LIMIT 3;"
+
+PS D:\HQTCSDL\uet-replication> M --default-character-set=utf8mb4 -e "SELECT MSSV, HoTen, HEX(HoTen) AS hex FROM uet_studentdb.sinhvien LIMIT 2;"
+
+PS D:\HQTCSDL\uet-replication> function M  { docker exec -i -e MYSQL_PWD=Root@12345 mysql-master mysql -uroot --default-character-set=utf8mb4 --table @args }
+PS D:\HQTCSDL\uet-replication> function S1 { docker exec -i -e MYSQL_PWD=Root@12345 mysql-slave1 mysql -uroot --default-character-set=utf8mb4 --table @args }
+PS D:\HQTCSDL\uet-replication> function S2 { docker exec -i -e MYSQL_PWD=Root@12345 mysql-slave2 mysql -uroot --default-character-set=utf8mb4 --table @args }
+PS D:\HQTCSDL\uet-replication> # Kiểm tra MSSV và CCCD chưa tồn tại
+PS D:\HQTCSDL\uet-replication> M -e "SELECT COUNT(*) AS da_ton_tai FROM uet_studentdb.sinhvien WHERE MSSV='99990001' OR CCCD='099999999001';"
+
+PS D:\HQTCSDL\uet-replication> M -e "CALL uet_studentdb.sp_thu_ly_ho_so_tan_sv('99990001','Nguyen Van Test','2005-01-15','Nam','099999999001','99990001@vnu.edu.vn','0900000001','QH-2022-I/CQ-A-AI1');"
+
+PS D:\HQTCSDL\uet-replication> Start-Sleep 2
+PS D:\HQTCSDL\uet-replication> All3 "SELECT MSSV, HoTen, NgaySinh, GioiTinh, CCCD, Email, MaLop FROM uet_studentdb.sinhvien WHERE MSSV='99990001';"
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> M -e "CALL uet_studentdb.sp_thu_ly_ho_so_tan_sv('99990001','Nguyen Van Test','2005-01-15','Nam','099999999001','99990001@vnu.edu.vn','0900000001','QH-2022-I/CQ-A-AI1');"
+
+PS D:\HQTCSDL\uet-replication> All3 "SELECT COUNT(*) AS so_dong FROM uet_studentdb.sinhvien WHERE MSSV='99990001';"
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> M -e "CALL uet_studentdb.sp_thu_ly_ho_so_tan_sv('99990002','Nguyen Van Test2','2005-01-15','Nam','099999999002','99990002@vnu.edu.vn','0900000002','LOP-KHONG-CO');"
+
+PS D:\HQTCSDL\uet-replication> M -e "DELETE FROM uet_studentdb.sinhvien WHERE MSSV IN ('99990001','99990002');"
+
+PS D:\HQTCSDL\uet-replication> Start-Sleep 2
+PS D:\HQTCSDL\uet-replication> All3 "SELECT COUNT(*) AS con_lai FROM uet_studentdb.sinhvien WHERE MSSV IN ('99990001','99990002');"
+=== M ===
++---------+
+| con_lai |
++---------+
+|       0 |
++---------+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> All3 "SELECT COUNT(*) AS con_lai FROM uet_studentdb.sinhvien WHERE MSSV IN ('99990001','99990002');"
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> M -e "CALL uet_studentdb.sp_cap_nhat_diem_thi('22020001', 'ELT2040 1', 0);"
+
+PS D:\HQTCSDL\uet-replication> Start-Sleep 3
+PS D:\HQTCSDL\uet-replication> All3 $ct
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> M -e "SELECT MaLS, DiemThi_Cu, DiemThi_Moi, DiemTongKet_Cu, DiemTongKet_Moi, DiemChu_Cu, DiemChu_Moi, ThoiGian FROM uet_studentdb.lichsudiem ORDER BY MaLS DESC LIMIT 3;"
+
+PS D:\HQTCSDL\uet-replication> M -e "SHOW BINLOG EVENTS IN 'mysql-bin.000003' LIMIT 40 OFFSET 0;"
+
+PS D:\HQTCSDL\uet-replication> M -e "SHOW BINLOG EVENTS IN 'mysql-bin.000003';" | Select-Object -Last 25 | Tee-Object evidence\5.2_binlog.txt
+| mysql-bin.000003 | 43617153 | Anonymous_Gtid |         1 |    43617232 | SET @@SESSION.GTID_NEXT= 'ANONYMOUS'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| mysql-bin.000003 | 43617232 | Query          |         1 |    43617316 | BEGIN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| mysql-bin.000003 | 43617316 | Table_map      |         1 |    43617406 | table_id: 142 (uet_studentdb.ketquahoctap)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| mysql-bin.000003 | 43617406 | Table_map      |         1 |    43617510 | table_id: 128 (uet_studentdb.lichsudiem)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| mysql-bin.000003 | 43617510 | Update_rows    |         1 |    43617607 | table_id: 142                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| mysql-bin.000003 | 43617607 | Write_rows     |         1 |    43617710 | table_id: 128 flags: STMT_END_F                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| mysql-bin.000003 | 43617710 | Xid            |         1 |    43617741 | COMMIT /* xid=1432 */                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| mysql-bin.000003 | 43617741 | Anonymous_Gtid |         1 |    43617820 | SET @@SESSION.GTID_NEXT= 'ANONYMOUS'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| mysql-bin.000003 | 43617820 | Query          |         1 |    43617906 | BEGIN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| mysql-bin.000003 | 43617906 | Table_map      |         1 |    43617990 | table_id: 125 (uet_studentdb.sinhvien)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| mysql-bin.000003 | 43617990 | Write_rows     |         1 |    43618123 | table_id: 125 flags: STMT_END_F                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| mysql-bin.000003 | 43618123 | Xid            |         1 |    43618154 | COMMIT /* xid=1529 */                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| mysql-bin.000003 | 43618154 | Anonymous_Gtid |         1 |    43618233 | SET @@SESSION.GTID_NEXT= 'ANONYMOUS'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| mysql-bin.000003 | 43618233 | Query          |         1 |    43618306 | BEGIN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| mysql-bin.000003 | 43618306 | Table_map      |         1 |    43618390 | table_id: 125 (uet_studentdb.sinhvien)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| mysql-bin.000003 | 43618390 | Delete_rows    |         1 |    43618523 | table_id: 125 flags: STMT_END_F                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| mysql-bin.000003 | 43618523 | Xid            |         1 |    43618554 | COMMIT /* xid=1568 */                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| mysql-bin.000003 | 43618554 | Anonymous_Gtid |         1 |    43618633 | SET @@SESSION.GTID_NEXT= 'ANONYMOUS'                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| mysql-bin.000003 | 43618633 | Query          |         1 |    43618717 | BEGIN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| mysql-bin.000003 | 43618717 | Table_map      |         1 |    43618807 | table_id: 142 (uet_studentdb.ketquahoctap)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| mysql-bin.000003 | 43618807 | Table_map      |         1 |    43618911 | table_id: 128 (uet_studentdb.lichsudiem)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| mysql-bin.000003 | 43618911 | Update_rows    |         1 |    43619007 | table_id: 142                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| mysql-bin.000003 | 43619007 | Write_rows     |         1 |    43619109 | table_id: 128 flags: STMT_END_F                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| mysql-bin.000003 | 43619109 | Xid            |         1 |    43619140 | COMMIT /* xid=1610 */                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
++------------------+----------+----------------+-----------+-------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+PS D:\HQTCSDL\uet-replication> M -e "SHOW VARIABLES LIKE 'binlog_format';"
+
+PS D:\HQTCSDL\uet-replication> M -e "SHOW MASTER STATUS;"
+
+PS D:\HQTCSDL\uet-replication> docker exec mysql-master sh -c "mysqlbinlog -v --base64-output=DECODE-ROWS /var/lib/mysql/<mysql-bin.000003> | tail -n 60"S1 -e
+
+PS D:\HQTCSDL\uet-replication> S1 -e "SHOW TRIGGERS FROM uet_studentdb;"
+
+PS D:\HQTCSDL\uet-replication> M -e "USE uet_studentdb; CREATE TABLE t_avail (id INT AUTO_INCREMENT PRIMARY KEY, ghi_chu VARCHAR(50));"
+
+PS D:\HQTCSDL\uet-replication> Start-Sleep 2
+PS D:\HQTCSDL\uet-replication> $f = "Source_Log_File|Read_Source_Log_Pos|Exec_Source_Log_Pos|Replica_IO_Running|Replica_SQL_Running|Seconds_Behind"
+PS D:\HQTCSDL\uet-replication> S1 -e "SHOW REPLICA STATUS\G" | Select-String $f
+
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 43619402
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+          Exec_Source_Log_Pos: 43619402
+        Seconds_Behind_Source: 0
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+
+
+PS D:\HQTCSDL\uet-replication> S1 -e "STOP REPLICA SQL_THREAD;"
+
+PS D:\HQTCSDL\uet-replication> 1..5 | ForEach-Object { M -e "INSERT INTO uet_studentdb.t_avail(ghi_chu) VALUES ('khi sql thread dung $_');" ; Start-Sleep 1 }
+
+
+
+
+
+PS D:\HQTCSDL\uet-replication> S1 -e "SHOW REPLICA STATUS\G" | Select-String $f
+
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 43620957
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: No
+          Exec_Source_Log_Pos: 43619402
+        Seconds_Behind_Source: NULL
+    Replica_SQL_Running_State:
+
+
+PS D:\HQTCSDL\uet-replication> S1 -e "SELECT COUNT(*) AS so_dong_slave1 FROM uet_studentdb.t_avail;"
+
+PS D:\HQTCSDL\uet-replication> S2 -e "SELECT COUNT(*) AS so_dong_slave2 FROM uet_studentdb.t_avail;"
+
+PS D:\HQTCSDL\uet-replication> M  -e "SELECT COUNT(*) AS so_dong_master FROM uet_studentdb.t_avail;"
+
+PS D:\HQTCSDL\uet-replication> S1 -e "START REPLICA SQL_THREAD;"
+
+PS D:\HQTCSDL\uet-replication> Start-Sleep 3
+PS D:\HQTCSDL\uet-replication> S1 -e "SHOW REPLICA STATUS\G" | Select-String $f
+
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 43620957
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+          Exec_Source_Log_Pos: 43620957
+        Seconds_Behind_Source: 0
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+
+
+PS D:\HQTCSDL\uet-replication> S1 -e "SELECT COUNT(*) AS so_dong_slave1 FROM uet_studentdb.t_avail;"
+
+PS D:\HQTCSDL\uet-replication> S1 -e "SHOW VARIABLES LIKE '%read_only';"
+
+PS D:\HQTCSDL\uet-replication> S1 -e "INSERT INTO uet_studentdb.t_avail(ghi_chu) VALUES ('ghi truc tiep len slave');"
+
+PS D:\HQTCSDL\uet-replication> S2 -e "INSERT INTO uet_studentdb.t_avail(ghi_chu) VALUES ('ghi truc tiep len slave');"
+
+PS D:\HQTCSDL\uet-replication> M -e "SHOW BINLOG EVENTS IN 'mysql-bin.000003' FROM 43619140 LIMIT 30;"
+| mysql-bin.000003 | 43620103 | Query          |         1 |    43620174 | BEGIN                                                                                                             |
+| mysql-bin.000003 | 43620174 | Table_map      |         1 |    43620242 | table_id: 160 (uet_studentdb.t_avail)                                                                             |
+| mysql-bin.000003 | 43620242 | Write_rows     |         1 |    43620304 | table_id: 160 flags: STMT_END_F                                                                                   |
+| mysql-bin.000003 | 43620304 | Xid            |         1 |    43620335 | COMMIT /* xid=1736 */                                                                                             |
+| mysql-bin.000003 | 43620335 | Anonymous_Gtid |         1 |    43620414 | SET @@SESSION.GTID_NEXT= 'ANONYMOUS'                                                                              |
+| mysql-bin.000003 | 43620414 | Query          |         1 |    43620485 | BEGIN                                                                                                             |
+| mysql-bin.000003 | 43620485 | Table_map      |         1 |    43620553 | table_id: 160 (uet_studentdb.t_avail)                                                                             |
+| mysql-bin.000003 | 43620553 | Write_rows     |         1 |    43620615 | table_id: 160 flags: STMT_END_F                                                                                   |
+| mysql-bin.000003 | 43620615 | Xid            |         1 |    43620646 | COMMIT /* xid=1739 */                                                                                             |
+| mysql-bin.000003 | 43620646 | Anonymous_Gtid |         1 |    43620725 | SET @@SESSION.GTID_NEXT= 'ANONYMOUS'                                                                              |
+| mysql-bin.000003 | 43620725 | Query          |         1 |    43620796 | BEGIN                                                                                                             |
+| mysql-bin.000003 | 43620796 | Table_map      |         1 |    43620864 | table_id: 160 (uet_studentdb.t_avail)                                                                             |
+| mysql-bin.000003 | 43620864 | Write_rows     |         1 |    43620926 | table_id: 160 flags: STMT_END_F                                                                                   |
+| mysql-bin.000003 | 43620926 | Xid            |         1 |    43620957 | COMMIT /* xid=1744 */                                                                                             |
++------------------+----------+----------------+-----------+-------------+-------------------------------------------------------------------------------------------------------------------+
+PS D:\HQTCSDL\uet-replication> M -e "SHOW BINLOG EVENTS IN 'mysql-bin.000003' FROM 43619140 LIMIT 30;"
+
+PS D:\HQTCSDL\uet-replication> $pos = (M -e "SHOW MASTER STATUS;" | Select-String "mysql-bin\.\d+\s*\|\s*(\d+)").Matches.Groups[1].Value
+PS D:\HQTCSDL\uet-replication> M -e "CALL uet_studentdb.sp_cap_nhat_diem_thi('22020001', 'ELT2040 1', 0);" | Out-Null
+PS D:\HQTCSDL\uet-replication> Start-Sleep 2
+PS D:\HQTCSDL\uet-replication> M -e "SHOW BINLOG EVENTS IN 'mysql-bin.000003' FROM $pos LIMIT 20;" | Tee-Object evidence\5.2_binlog.txt
+PS D:\HQTCSDL\uet-replication> M -e "CALL uet_studentdb.sp_cap_nhat_diem_thi('22020001', 'ELT2040 1', 8.11);" | Out-Null
+PS D:\HQTCSDL\uet-replication> Start-Sleep 3
+PS D:\HQTCSDL\uet-replication> All3 "SELECT DiemThi, DiemTongKet, DiemChu, DiemHe4 FROM uet_studentdb.ketquahoctap WHERE MSSV='22020001' AND MaLHP='ELT2040 1'; SELECT COUNT(*) AS so_dong_log FROM uet_studentdb.lichsudiem;"
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> docker stop mysql-master
+
+PS D:\HQTCSDL\uet-replication> Start-Sleep 5
+PS D:\HQTCSDL\uet-replication> S1 -e "SELECT COUNT(*) AS doc_duoc FROM uet_studentdb.t_avail;"
+
+PS D:\HQTCSDL\uet-replication> S1 -e "SHOW REPLICA STATUS\G" | Select-String "Replica_IO_Running|Replica_SQL_Running|Last_IO_Error|Seconds_Behind"
+
+           Replica_IO_Running: Connecting
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: NULL
+                Last_IO_Error: Error reconnecting to source 'repl@mysql-master:3306'. This was attempt 1/86400, with a delay of 60 seconds between attempts. Message: Can't connect to MySQL server on
+'mysql-master:3306' (111)
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+      Last_IO_Error_Timestamp: 261122 14:24:52
+
+
+PS D:\HQTCSDL\uet-replication> S1 -e "INSERT INTO uet_studentdb.t_avail(ghi_chu) VALUES ('thu ghi khi master chet');"
+
+PS D:\HQTCSDL\uet-replication> docker start mysql-master
+
+PS D:\HQTCSDL\uet-replication> Start-Sleep 70
+PS D:\HQTCSDL\uet-replication> S1 -e "SHOW REPLICA STATUS\G" | Select-String "Replica_IO_Running|Replica_SQL_Running|Seconds_Behind"
+
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: 0
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+
+
+PS D:\HQTCSDL\uet-replication> S2 -e "SHOW REPLICA STATUS\G" | Select-String "Replica_IO_Running|Replica_SQL_Running|Seconds_Behind"
+
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: 0
+    Replica_SQL_Running_State: Replica has read all relay log; waiting for more updates
+
+
+PS D:\HQTCSDL\uet-replication> M  -e "SELECT COUNT(*) FROM uet_studentdb.t_avail;"
+
+PS D:\HQTCSDL\uet-replication> M -e "DROP TABLE uet_studentdb.t_avail;"
+
+PS D:\HQTCSDL\uet-replication> Start-Sleep 2
+PS D:\HQTCSDL\uet-replication> All3 "SHOW TABLES LIKE 't\_%';"
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> M -e "SHOW BINLOG EVENTS IN 'mysql-bin.000003' FROM 43618554 LIMIT 7;" | Tee-Object evidence\5.2_binlog.txt
++------------------+----------+----------------+-----------+-------------+--------------------------------------------+
+| Log_name         | Pos      | Event_type     | Server_id | End_log_pos | Info                                       |
++------------------+----------+----------------+-----------+-------------+--------------------------------------------+
+| mysql-bin.000003 | 43618554 | Anonymous_Gtid |         1 |    43618633 | SET @@SESSION.GTID_NEXT= 'ANONYMOUS'       |
+| mysql-bin.000003 | 43618633 | Query          |         1 |    43618717 | BEGIN                                      |
+| mysql-bin.000003 | 43618717 | Table_map      |         1 |    43618807 | table_id: 142 (uet_studentdb.ketquahoctap) |
+| mysql-bin.000003 | 43618807 | Table_map      |         1 |    43618911 | table_id: 128 (uet_studentdb.lichsudiem)   |
+| mysql-bin.000003 | 43618911 | Update_rows    |         1 |    43619007 | table_id: 142                              |
+| mysql-bin.000003 | 43619007 | Write_rows     |         1 |    43619109 | table_id: 128 flags: STMT_END_F            |
+| mysql-bin.000003 | 43619109 | Xid            |         1 |    43619140 | COMMIT /* xid=1610 */                      |
++------------------+----------+----------------+-----------+-------------+--------------------------------------------+
+PS D:\HQTCSDL\uet-replication> All3 "SHOW TABLES FROM uet_studentdb LIKE 't\_%';"
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+PS D:\HQTCSDL\uet-replication> Get-ChildItem .\lag_*.csv | Sort-Object LastWriteTime | Select-Object -Last 1 | ForEach-Object { Get-Content $_.FullName -TotalCount 4 }
+PS D:\HQTCSDL\uet-replication> Select-String -Path .\test\lag_test.py,.\test\read_split_test.py -Pattern "add_argument|csv|print\(" | Select-Object -First 60
+
+test\lag_test.py:11:Ket qua: lag_<mode>_<thoi gian>.csv  (mau lay Seconds_Behind_Master moi --interval giay)
+test\lag_test.py:13:import argparse, csv, datetime, queue, statistics, threading, time
+test\lag_test.py:97:    p.add_argument("--host", default="127.0.0.1")
+test\lag_test.py:98:    p.add_argument("--password", required=True)
+test\lag_test.py:99:    p.add_argument("--db", default="uet_studentdb")
+test\lag_test.py:100:    p.add_argument("--master-port", type=int, default=3307)
+test\lag_test.py:101:    p.add_argument("--slave1-port", type=int, default=3308)
+test\lag_test.py:102:    p.add_argument("--slave2-port", type=int, default=3309)
+test\lag_test.py:103:    p.add_argument("--txn", type=int, default=4000)
+test\lag_test.py:104:    p.add_argument("--workers", type=int, default=50)
+test\lag_test.py:105:    p.add_argument("--interval", type=float, default=0.5)
+test\lag_test.py:106:    p.add_argument("--mode", choices=["insert", "update"], default="insert")
+test\lag_test.py:123:    print("Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...")
+test\lag_test.py:139:    print(f"Master ghi xong sau {load_time:.1f}s. Cho Slave bat kip...")
+test\lag_test.py:148:        print("Da khoi phuc diem goc.")
+test\lag_test.py:150:    fn = f"lag_{a.mode}_{datetime.datetime.now():%Y%m%d_%H%M%S}.csv"
+test\lag_test.py:152:        w = csv.writer(f)
+test\lag_test.py:156:    print("\n===== KET QUA =====")
+test\lag_test.py:157:    print(f"Giao dich thanh cong: {len(lat)}/{a.txn}  loi: {len(errs)}  workers: {a.workers}")
+test\lag_test.py:160:        print(f"Thoi gian ghi tren Master: {load_time:.1f}s  ({len(lat)/load_time:.0f} TPS)")
+test\lag_test.py:161:        print(f"Do tre moi giao dich (ms): TB {statistics.mean(lat)*1000:.1f} | p95 {s[int(len(s)*0.95)-1]*1000:.1f}")
+test\lag_test.py:165:            print(f"{name}: Seconds_Behind_Master max {max(v)} | TB {statistics.mean(v):.2f}")
+test\lag_test.py:166:        print(f"{name}: bat kip sau khi Master ghi xong: {catch.get(name, float('nan')):.2f}s")
+test\lag_test.py:168:        print("Loi mau:", errs[:3])
+test\lag_test.py:169:    print("File CSV:", fn)
+test\read_split_test.py:53:    p.add_argument("--host", default="127.0.0.1")
+test\read_split_test.py:54:    p.add_argument("--password", required=True)
+test\read_split_test.py:55:    p.add_argument("--db", default="uet_studentdb")
+test\read_split_test.py:56:    p.add_argument("--master-port", type=int, default=3307)
+test\read_split_test.py:57:    p.add_argument("--slave1-port", type=int, default=3308)
+test\read_split_test.py:58:    p.add_argument("--slave2-port", type=int, default=3309)
+test\read_split_test.py:59:    p.add_argument("--query-file", required=True)
+test\read_split_test.py:60:    p.add_argument("--clients", type=int, default=6)
+test\read_split_test.py:61:    p.add_argument("--rounds", type=int, default=2)
+test\read_split_test.py:67:    print("== BASELINE (1 client, 1 lan) ==")
+test\read_split_test.py:70:        print(f"{name:7s}: {lat[0]:.2f}s" if lat else f"{name}: LOI {errs}")
+test\read_split_test.py:72:    print(f"\n== PHAN TAI ({a.clients} client x {a.rounds} lan) ==")
+test\read_split_test.py:73:    print(f"{'Kich ban':15s} {'so truy van':>11s} {'tong TG (s)':>12s} {'TB (s)':>8s} {'p95 (s)':>8s} {'QPS':>6s}")
+test\read_split_test.py:79:            print(f"{name:15s} {len(lat):11d} {wall:12.2f} {statistics.mean(lat):8.2f} {p95:8.2f} {len(lat)/wall:6.2f}")
+test\read_split_test.py:81:            print("  loi:", errs[:2])
+
+
+PS D:\HQTCSDL\uet-replication> cd D:\HQTCSDL\uet-replication
+PS D:\HQTCSDL\uet-replication> $env:PYTHONIOENCODING = "utf-8"
+PS D:\HQTCSDL\uet-replication> python .\test\lag_test.py --password Root@12345 --mode insert --txn 200
+
+PS D:\HQTCSDL\uet-replication> mkdir evidence\lag -ErrorAction SilentlyContinue
+
+
+    Directory: D:\HQTCSDL\uet-replication\evidence
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        11/22/2026   2:31 PM                lag
+
+
+PS D:\HQTCSDL\uet-replication> function Run-Lag($mode, $n, $i) {
+  "--- chờ lag = 0 ---"
+  S1 -e "SHOW REPLICA STATUS\G" | Select-String "Seconds_Behind"
+  S2 -e "SHOW REPLICA STATUS\G" | Select-String "Seconds_Behind"
+  python .\test\lag_test.py --password Root@12345 --mode $mode --txn $n |
+    Tee-Object ".\evidence\lag\${mode}_${n}_lan${i}.txt"
+  Start-Sleep 20
+}
+PS D:\HQTCSDL\uet-replication> foreach ($i in 1..3) { foreach ($n in 1000,3000,5000) { Run-Lag insert $n $i } }
+--- chờ lag = 0 ---
+
+        Seconds_Behind_Source: 0
+        Seconds_Behind_Source: 0
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 2.4s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 1000/1000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 2.4s  (412 TPS)
+Do tre moi giao dich (ms): TB 51.1 | p95 115.1
+slave1: Seconds_Behind_Master max 2 | TB 0.78
+slave1: bat kip sau khi Master ghi xong: 2.44s
+slave2: Seconds_Behind_Master max 2 | TB 0.78
+slave2: bat kip sau khi Master ghi xong: 2.38s
+File CSV: lag_insert_20261122_143122.csv
+--- chờ lag = 0 ---
+        Seconds_Behind_Source: 0
+        Seconds_Behind_Source: 0
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 3.7s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 3.7s  (818 TPS)
+Do tre moi giao dich (ms): TB 37.7 | p95 90.8
+slave1: Seconds_Behind_Master max 9 | TB 4.12
+slave1: bat kip sau khi Master ghi xong: 8.93s
+slave2: Seconds_Behind_Master max 9 | TB 4.17
+slave2: bat kip sau khi Master ghi xong: 9.04s
+File CSV: lag_insert_20261122_143156.csv
+--- chờ lag = 0 ---
+        Seconds_Behind_Source: 0
+        Seconds_Behind_Source: 0
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 5.0s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 5000/5000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 5.0s  (1004 TPS)
+Do tre moi giao dich (ms): TB 35.7 | p95 72.4
+slave1: Seconds_Behind_Master max 15 | TB 7.15
+slave1: bat kip sau khi Master ghi xong: 15.56s
+slave2: Seconds_Behind_Master max 15 | TB 7.10
+slave2: bat kip sau khi Master ghi xong: 15.56s
+File CSV: lag_insert_20261122_143238.csv
+--- chờ lag = 0 ---
+        Seconds_Behind_Source: 0
+        Seconds_Behind_Source: 0
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 2.4s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 1000/1000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 2.4s  (410 TPS)
+Do tre moi giao dich (ms): TB 55.4 | p95 118.5
+slave1: Seconds_Behind_Master max 3 | TB 1.11
+slave1: bat kip sau khi Master ghi xong: 2.51s
+slave2: Seconds_Behind_Master max 3 | TB 1.22
+slave2: bat kip sau khi Master ghi xong: 2.57s
+File CSV: lag_insert_20261122_143304.csv
+--- chờ lag = 0 ---
+        Seconds_Behind_Source: 0
+        Seconds_Behind_Source: 0
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 3.7s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 3.7s  (820 TPS)
+Do tre moi giao dich (ms): TB 38.5 | p95 89.8
+slave1: Seconds_Behind_Master max 8 | TB 3.71
+slave1: bat kip sau khi Master ghi xong: 8.67s
+slave2: Seconds_Behind_Master max 9 | TB 4.04
+slave2: bat kip sau khi Master ghi xong: 8.78s
+File CSV: lag_insert_20261122_143338.csv
+--- chờ lag = 0 ---
+        Seconds_Behind_Source: 0
+        Seconds_Behind_Source: 0
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.9s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 5000/5000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.9s  (1021 TPS)
+Do tre moi giao dich (ms): TB 35.4 | p95 69.4
+slave1: Seconds_Behind_Master max 13 | TB 6.51
+slave1: bat kip sau khi Master ghi xong: 13.30s
+slave2: Seconds_Behind_Master max 13 | TB 6.54
+slave2: bat kip sau khi Master ghi xong: 13.53s
+File CSV: lag_insert_20261122_143418.csv
+--- chờ lag = 0 ---
+        Seconds_Behind_Source: 0
+        Seconds_Behind_Source: 0
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 2.4s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 1000/1000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 2.4s  (412 TPS)
+Do tre moi giao dich (ms): TB 53.3 | p95 126.2
+slave1: Seconds_Behind_Master max 2 | TB 0.88
+slave1: bat kip sau khi Master ghi xong: 2.09s
+slave2: Seconds_Behind_Master max 2 | TB 0.88
+slave2: bat kip sau khi Master ghi xong: 2.15s
+File CSV: lag_insert_20261122_143444.csv
+--- chờ lag = 0 ---
+        Seconds_Behind_Source: 0
+        Seconds_Behind_Source: 0
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 3.7s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 3.7s  (820 TPS)
+Do tre moi giao dich (ms): TB 38.3 | p95 87.9
+slave1: Seconds_Behind_Master max 8 | TB 3.45
+slave1: bat kip sau khi Master ghi xong: 7.90s
+slave2: Seconds_Behind_Master max 8 | TB 3.41
+slave2: bat kip sau khi Master ghi xong: 7.85s
+File CSV: lag_insert_20261122_143516.csv
+--- chờ lag = 0 ---
+        Seconds_Behind_Source: 0
+        Seconds_Behind_Source: 0
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 5.3s. Cho Slave bat kip...
+
+===== KET QUA =====
+Giao dich thanh cong: 5000/5000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 5.3s  (951 TPS)
+Do tre moi giao dich (ms): TB 37.8 | p95 72.2
+slave1: Seconds_Behind_Master max 13 | TB 6.56
+slave1: bat kip sau khi Master ghi xong: 13.79s
+slave2: Seconds_Behind_Master max 13 | TB 6.56
+slave2: bat kip sau khi Master ghi xong: 13.69s
+File CSV: lag_insert_20261122_143557.csv
+
+
+PS D:\HQTCSDL\uet-replication> foreach ($i in 1..3) { Run-Lag update 3000 $i }
+--- chờ lag = 0 ---
+
+        Seconds_Behind_Source: 0
+        Seconds_Behind_Source: 0
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.2s. Cho Slave bat kip...
+Da khoi phuc diem goc.
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.2s  (721 TPS)
+Do tre moi giao dich (ms): TB 44.6 | p95 95.9
+slave1: Seconds_Behind_Master max 8 | TB 3.72
+slave1: bat kip sau khi Master ghi xong: 8.66s
+slave2: Seconds_Behind_Master max 8 | TB 3.68
+slave2: bat kip sau khi Master ghi xong: 8.71s
+File CSV: lag_update_20261122_143721.csv
+--- chờ lag = 0 ---
+        Seconds_Behind_Source: 0
+        Seconds_Behind_Source: 0
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.1s. Cho Slave bat kip...
+Da khoi phuc diem goc.
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.1s  (728 TPS)
+Do tre moi giao dich (ms): TB 44.9 | p95 111.3
+slave1: Seconds_Behind_Master max 9 | TB 3.92
+slave1: bat kip sau khi Master ghi xong: 8.78s
+slave2: Seconds_Behind_Master max 9 | TB 3.96
+slave2: bat kip sau khi Master ghi xong: 8.50s
+File CSV: lag_update_20261122_143835.csv
+--- chờ lag = 0 ---
+        Seconds_Behind_Source: 0
+        Seconds_Behind_Source: 0
+Cho Slave dong bo xong truoc khi bat dau (trang thai nen)...
+Master ghi xong sau 4.2s. Cho Slave bat kip...
+Da khoi phuc diem goc.
+
+===== KET QUA =====
+Giao dich thanh cong: 3000/3000  loi: 0  workers: 50
+Thoi gian ghi tren Master: 4.2s  (714 TPS)
+Do tre moi giao dich (ms): TB 46.6 | p95 101.6
+slave1: Seconds_Behind_Master max 8 | TB 3.92
+slave1: bat kip sau khi Master ghi xong: 8.39s
+slave2: Seconds_Behind_Master max 8 | TB 3.58
+slave2: bat kip sau khi Master ghi xong: 8.34s
+File CSV: lag_update_20261122_144011.csv
+
+
+PS D:\HQTCSDL\uet-replication> M -e "SELECT COUNT(*) AS so_dong_lichsudiem FROM uet_studentdb.lichsudiem;"
+
+PS D:\HQTCSDL\uet-replication> M -e "SELECT COUNT(*) AS so_dong_bench FROM uet_studentdb.bench_lag;"
+
+PS D:\HQTCSDL\uet-replication> Get-Content .\test\read_split_test.py -TotalCount 52
+#!/usr/bin/env python3
+"""
+Do thoi gian dap ung truy van bao cao nang khi phan tai doc (muc 4.3 / 5.4).
+Cai thu vien:  pip install pymysql cryptography
+Chuan bi:      tao file chi chua 1 cau SELECT (vd test\\q1.sql = truy van hoc bong Q1 cua Ngan).
+Chay:
+  python test\\read_split_test.py --password MAT_KHAU --query-file test\\q1.sql --clients 6 --rounds 2
+
+Kich ban:
+  baseline        : 1 client, 1 lan, tren tung node (thoi gian goc cua truy van)
+  master_only     : N client chay dong thoi, tat ca vao Master
+  slaves_only     : N client chia deu cho Slave1 va Slave2 (Master chi lo ghi)
+  master+slaves   : N client chia deu cho ca 3 node
+Ket qua co the dua thang vao bang muc 5.4.
+"""
+import argparse, statistics, threading, time
+import pymysql
+
+
+def connect(a, port):
+    return pymysql.connect(host=a.host, port=port, user="root", password=a.password,
+                           database=a.db, charset="utf8mb4", autocommit=True)
+
+
+def run_clients(a, query, ports, clients, rounds):
+    lat, errs = [], []
+
+    def work(port):
+        try:
+            c = connect(a, port)
+            cur = c.cursor()
+            for _ in range(rounds):
+                t = time.perf_counter()
+                cur.execute(query)
+                cur.fetchall()
+                lat.append(time.perf_counter() - t)
+            c.close()
+        except Exception as e:
+            errs.append(str(e)[:80])
+
+    threads = [threading.Thread(target=work, args=(ports[i % len(ports)],)) for i in range(clients)]
+    t0 = time.perf_counter()
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    wall = time.perf_counter() - t0
+    return lat, errs, wall
+
+
+def main():
+    p = argparse.ArgumentParser()
+PS D:\HQTCSDL\uet-replication> Get-Content .\sql\06_queries.sql
+-- file nay em lam bo truy van bao cao nang (muc 4.3 / 10.4), phuc vu phan tai doc Master/Slave.
+-- hai cau duoi day deu aggregate tren toan bo ketquahoctap (~569k dong) nen chay nang ->
+-- day la loai truy van nen day sang Slave cho nhe Master.
+-- local 3306 bay gio; khi co cum thi chay tren 3 node roi ghi thoi gian tung node (muc 5.4).
+-- day la SELECT thuan doc nen chay tren Slave van ok (super_read_only chi chan ghi).
+
+use uet_studentdb;
+set names utf8mb4 collate utf8mb4_unicode_ci;
+
+-- ------------------- Q1: xet hoc bong khuyen khich hoc tap -------------------
+-- lay SV co CPA >= 3.2, khong co mon nao duoi 4.0 (khong no), va khong bi ky luat.
+-- sap xep theo CPA giam dan, lay top 20.
+
+explain
+select sv.MSSV, sv.HoTen, ng.TenNganh, lk.KhoaHoc,
+       round(agg.CPA, 2) as CPA, agg.TinChiDat, agg.TinChiNo
+from sinhvien sv
+join lopkhoahoc        lk on lk.MaLop   = sv.MaLop
+join chuongtrinhdaotao ct on ct.MaCTDT  = lk.MaCTDT
+join nganh             ng on ng.MaNganh = ct.MaNganh
+join (
+    select kq.MSSV,
+           sum(kq.DiemHe4 * hp.SoTinChi) / sum(hp.SoTinChi) as CPA,
+           sum(case when kq.DiemTongKet >= 4.0 then hp.SoTinChi else 0 end) as TinChiDat,
+           sum(case when kq.DiemTongKet <  4.0 then hp.SoTinChi else 0 end) as TinChiNo
+    from ketquahoctap kq
+    join lophocphan lhp on lhp.MaLHP = kq.MaLHP
+    join hocphan     hp on hp.MaHP   = lhp.MaHP
+    where kq.DiemHe4 is not null
+    group by kq.MSSV
+) agg on agg.MSSV = sv.MSSV
+left join (
+    select MSSV, count(*) as SoKyLuat
+    from khenthuongkyluat where Loai = 'Ky luat' group by MSSV
+) kl on kl.MSSV = sv.MSSV
+where agg.CPA >= 3.2
+  and agg.TinChiNo = 0
+  and ifnull(kl.SoKyLuat, 0) = 0
+order by agg.CPA desc, agg.TinChiDat desc
+limit 20;
+
+-- chay lay ket qua
+select sv.MSSV, sv.HoTen, ng.TenNganh, lk.KhoaHoc,
+       round(agg.CPA, 2) as CPA, agg.TinChiDat, agg.TinChiNo
+from sinhvien sv
+join lopkhoahoc        lk on lk.MaLop   = sv.MaLop
+join chuongtrinhdaotao ct on ct.MaCTDT  = lk.MaCTDT
+join nganh             ng on ng.MaNganh = ct.MaNganh
+join (
+    select kq.MSSV,
+           sum(kq.DiemHe4 * hp.SoTinChi) / sum(hp.SoTinChi) as CPA,
+           sum(case when kq.DiemTongKet >= 4.0 then hp.SoTinChi else 0 end) as TinChiDat,
+           sum(case when kq.DiemTongKet <  4.0 then hp.SoTinChi else 0 end) as TinChiNo
+    from ketquahoctap kq
+    join lophocphan lhp on lhp.MaLHP = kq.MaLHP
+    join hocphan     hp on hp.MaHP   = lhp.MaHP
+    where kq.DiemHe4 is not null
+    group by kq.MSSV
+) agg on agg.MSSV = sv.MSSV
+left join (
+    select MSSV, count(*) as SoKyLuat
+    from khenthuongkyluat where Loai = 'Ky luat' group by MSSV
+) kl on kl.MSSV = sv.MSSV
+where agg.CPA >= 3.2
+  and agg.TinChiNo = 0
+  and ifnull(kl.SoKyLuat, 0) = 0
+order by agg.CPA desc, agg.TinChiDat desc
+limit 20;
+
+-- ------------------- Q2: thong ke no tin chi toan khoa -------------------
+-- dem theo tung khoa hoc: bao nhieu SV, trung binh no bao nhieu tin chi,
+-- co bao nhieu SV dang con mon chua dat. phong dao tao dung de biet khoa/lop nao yeu.
+
+explain
+select lk.KhoaHoc,
+       count(*)                                            as SoSV,
+       round(avg(agg.TinChiNo), 1)                         as TB_TinChiNo,
+       sum(case when agg.TinChiNo > 0 then 1 else 0 end)   as SoSVCoNo,
+       max(agg.TinChiNo)                                   as No_NhieuNhat
+from sinhvien sv
+join lopkhoahoc lk on lk.MaLop = sv.MaLop
+join (
+    select kq.MSSV,
+           sum(case when kq.DiemTongKet < 4.0 then hp.SoTinChi else 0 end) as TinChiNo
+    from ketquahoctap kq
+    join lophocphan lhp on lhp.MaLHP = kq.MaLHP
+    join hocphan     hp on hp.MaHP   = lhp.MaHP
+    group by kq.MSSV
+) agg on agg.MSSV = sv.MSSV
+group by lk.KhoaHoc
+order by TB_TinChiNo desc;
+
+-- chay lay ket qua
+select lk.KhoaHoc,
+       count(*)                                            as SoSV,
+       round(avg(agg.TinChiNo), 1)                         as TB_TinChiNo,
+       sum(case when agg.TinChiNo > 0 then 1 else 0 end)   as SoSVCoNo,
+       max(agg.TinChiNo)                                   as No_NhieuNhat
+from sinhvien sv
+join lopkhoahoc lk on lk.MaLop = sv.MaLop
+join (
+    select kq.MSSV,
+           sum(case when kq.DiemTongKet < 4.0 then hp.SoTinChi else 0 end) as TinChiNo
+    from ketquahoctap kq
+    join lophocphan lhp on lhp.MaLHP = kq.MaLHP
+    join hocphan     hp on hp.MaHP   = lhp.MaHP
+    group by kq.MSSV
+) agg on agg.MSSV = sv.MSSV
+group by lk.KhoaHoc
+order by TB_TinChiNo desc;
+
+-- khi co cum thi chay y het tren 3 node roi doi chieu:
+--   Master 3307:  docker exec -it mysql-master mysql -uroot -p --default-character-set=utf8mb4 uet_studentdb
+--   Slave 1 3308: docker exec -it mysql-slave1  mysql -uroot -p --default-character-set=utf8mb4 uet_studentdb
+--   Slave 2 3309: docker exec -it mysql-slave2  mysql -uroot -p --default-character-set=utf8mb4 uet_studentdb
+--   -> 3 node phai ra cung mot ket qua (cung tap du lieu da nhan ban).
+--   -> Slave thuong chay nhanh hon vi Master dang phai guc them phan ghi.
+--   -> luu y: dum hien tai chua co mon nao duoi 4.0 nen cot no tin chi cua Q2 ra 0 het.
+PS D:\HQTCSDL\uet-replication> M -e "SELECT COUNT(*) AS so_dong_lichsudiem FROM uet_studentdb.lichsudiem; SELECT COUNT(*) AS so_dong_bench FROM uet_studentdb.bench_lag;"
+
+PS D:\HQTCSDL\uet-replication> M -e "SELECT DiemChu, COUNT(*) FROM uet_studentdb.ketquahoctap GROUP BY DiemChu ORDER BY 1;"
+
+PS D:\HQTCSDL\uet-replication> M -e "SELECT COUNT(*) AS lech_cong_thuc FROM uet_studentdb.ketquahoctap WHERE ABS(DiemTongKet - (0.3*DiemQT + 0.7*DiemThi)) > 0.051;"
+
+PS D:\HQTCSDL\uet-replication> $q = "CHECKSUM TABLE uet_studentdb.ketquahoctap, uet_studentdb.lichsudiem;"
+PS D:\HQTCSDL\uet-replication> "== MASTER ==", (M -e $q), "== SLAVE1 ==", (S1 -e $q), "== SLAVE2 ==", (S2 -e $q)
+== MASTER ==
++----------------------------+-----------+
+| Table                      | Checksum  |
++----------------------------+-----------+
+| uet_studentdb.ketquahoctap | 759035795 |
+| uet_studentdb.lichsudiem   | 386991801 |
++----------------------------+-----------+
+== SLAVE1 ==
++----------------------------+-----------+
+| Table                      | Checksum  |
++----------------------------+-----------+
+| uet_studentdb.ketquahoctap | 759035795 |
+| uet_studentdb.lichsudiem   | 386991801 |
++----------------------------+-----------+
+== SLAVE2 ==
++----------------------------+-----------+
+| Table                      | Checksum  |
++----------------------------+-----------+
+| uet_studentdb.ketquahoctap | 759035795 |
+| uet_studentdb.lichsudiem   | 386991801 |
++----------------------------+-----------+
+PS D:\HQTCSDL\uet-replication> $q1 = @'
+select sv.MSSV, sv.HoTen, ng.TenNganh, lk.KhoaHoc,
+       round(agg.CPA, 2) as CPA, agg.TinChiDat, agg.TinChiNo
+from sinhvien sv
+join lopkhoahoc        lk on lk.MaLop   = sv.MaLop
+join chuongtrinhdaotao ct on ct.MaCTDT  = lk.MaCTDT
+join nganh             ng on ng.MaNganh = ct.MaNganh
+join (
+    select kq.MSSV,
+           sum(kq.DiemHe4 * hp.SoTinChi) / sum(hp.SoTinChi) as CPA,
+           sum(case when kq.DiemTongKet >= 4.0 then hp.SoTinChi else 0 end) as TinChiDat,
+           sum(case when kq.DiemTongKet <  4.0 then hp.SoTinChi else 0 end) as TinChiNo
+    from ketquahoctap kq
+    join lophocphan lhp on lhp.MaLHP = kq.MaLHP
+    join hocphan     hp on hp.MaHP   = lhp.MaHP
+    where kq.DiemHe4 is not null
+    group by kq.MSSV
+) agg on agg.MSSV = sv.MSSV
+left join (
+    select MSSV, count(*) as SoKyLuat
+    from khenthuongkyluat where Loai = 'Ky luat' group by MSSV
+) kl on kl.MSSV = sv.MSSV
+where agg.CPA >= 3.2
+  and agg.TinChiNo = 0
+  and ifnull(kl.SoKyLuat, 0) = 0
+order by agg.CPA desc, agg.TinChiDat desc
+limit 20
+'@
+PS D:\HQTCSDL\uet-replication> $q2 = @'
+select lk.KhoaHoc,
+       count(*)                                            as SoSV,
+       round(avg(agg.TinChiNo), 1)                         as TB_TinChiNo,
+       sum(case when agg.TinChiNo > 0 then 1 else 0 end)   as SoSVCoNo,
+       max(agg.TinChiNo)                                   as No_NhieuNhat
+from sinhvien sv
+join lopkhoahoc lk on lk.MaLop = sv.MaLop
+join (
+    select kq.MSSV,
+           sum(case when kq.DiemTongKet < 4.0 then hp.SoTinChi else 0 end) as TinChiNo
+    from ketquahoctap kq
+    join lophocphan lhp on lhp.MaLHP = kq.MaLHP
+    join hocphan     hp on hp.MaHP   = lhp.MaHP
+    group by kq.MSSV
+) agg on agg.MSSV = sv.MSSV
+group by lk.KhoaHoc
+order by TB_TinChiNo desc
+'@
+PS D:\HQTCSDL\uet-replication> $utf8 = New-Object System.Text.UTF8Encoding($false)
+PS D:\HQTCSDL\uet-replication> [IO.File]::WriteAllText("$PWD\test\files\q1.sql", $q1, $utf8)
+Exception calling "WriteAllText" with "3" argument(s): "Could not find a part of the path 
+'D:\HQTCSDL\uet-replication\test\files\q1.sql'."
+At line:1 char:1
++ [IO.File]::WriteAllText("$PWD\test\files\q1.sql", $q1, $utf8)
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllText" with "3"
+argument(s): "Could not find a part of the path
+'D:\HQTCSDL\uet-replication\test\files\q1.sql'."
+At line:1 char:1
++ [IO.File]::WriteAllText("$PWD\test\files\q1.sql",
+$q1, $utf8)
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [],
+   MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundExcep
+   tion
+
+PS D:\HQTCSDL\uet-replication> [IO.File]::WriteAllText("$PWD\test\files\q2.sql", $q2, $utf8)
+Exception calling "WriteAllText" with "3" argument(s): "Could not find a part of the path 
+'D:\HQTCSDL\uet-replication\test\files\q2.sql'."
+At line:1 char:1
++ [IO.File]::WriteAllText("$PWD\test\files\q2.sql", $q2, $utf8)
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllText" with "3"
+argument(s): "Could not find a part of the path
+'D:\HQTCSDL\uet-replication\test\files\q2.sql'."
+At line:1 char:1
++ [IO.File]::WriteAllText("$PWD\test\files\q2.sql",
+$q2, $utf8)
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [],
+   MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundExcep
+   tion
+
+PS D:\HQTCSDL\uet-replication> mkdir .\test\files -ErrorAction SilentlyContinue
+
+
+    Directory: D:\HQTCSDL\uet-replication\test
+
+
+Mode                 LastWriteTime         Length Nam
+                                                  e
+----                 -------------         ------ ---
+d-----        11/22/2026   8:18 PM                fil
+                                                  es
+
+
+PS D:\HQTCSDL\uet-replication> [IO.File]::WriteAllText("$PWD\test\files\q1.sql", $q1, $utf8)
+PS D:\HQTCSDL\uet-replication> [IO.File]::WriteAllText("$PWD\test\files\q2.sql", $q2, $utf8)
+PS D:\HQTCSDL\uet-replication> # Kiểm tra file đã có và không bị BOM (3 byte đầu không được là 239 187 191)
+PS D:\HQTCSDL\uet-replication> Get-ChildItem .\test\files
+
+
+    Directory: D:\HQTCSDL\uet-replication\test\files
+
+
+Mode                 LastWriteTime         Length Nam
+                                                  e
+----                 -------------         ------ ---
+-a----        11/22/2026   8:18 PM           1027 q1.
+                                                  sql
+-a----        11/22/2026   8:18 PM            697 q2.
+                                                  sql
+
+
+PS D:\HQTCSDL\uet-replication> [IO.File]::ReadAllBytes("$PWD\test\files\q1.sql")[0..2]
+115
+101
+108
+PS D:\HQTCSDL\uet-replication> M uet_studentdb -e (Get-Content .\test\files\q1.sql -Raw)
+
+PS D:\HQTCSDL\uet-replication> M uet_studentdb -e (Get-Content .\test\files\q2.sql -Raw)
+
+PS D:\HQTCSDL\uet-replication> mkdir evidence\rs -ErrorAction SilentlyContinue
+
+
+    Directory: D:\HQTCSDL\uet-replication\evidence
+
+
+Mode                 LastWriteTime         Length Nam
+                                                  e
+----                 -------------         ------ ---
+d-----        11/22/2026   8:18 PM                rs
+
+
+PS D:\HQTCSDL\uet-replication> foreach ($i in 1..3) {
+  python .\test\read_split_test.py --password Root@12345 --query-file .\test\files\q1.sql | Tee-Object ".\evidence\rs\q1_lan$i.txt"
+  python .\test\read_split_test.py --password Root@12345 --query-file .\test\files\q2.sql | Tee-Object ".\evidence\rs\q2_lan$i.txt"
+}
+== BASELINE (1 client, 1 lan) ==
+Master : 5.56s
+Slave1 : 8.25s
+Slave2 : 7.80s
+
+== PHAN TAI (6 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              12        15.90     7.77     8.71   0.75
+slaves_only              12        18.10     8.79     9.53   0.66
+master+slaves            12        17.37     8.46     8.65   0.69
+== BASELINE (1 client, 1 lan) ==
+Master : 5.27s
+Slave1 : 5.11s
+Slave2 : 4.84s
+
+== PHAN TAI (6 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              12        13.51     6.53     6.63   0.89
+slaves_only              12        13.04     6.28     6.38   0.92
+master+slaves            12        12.78     6.18     6.29   0.94
+== BASELINE (1 client, 1 lan) ==
+Master : 6.54s
+Slave1 : 6.47s
+Slave2 : 6.66s
+
+== PHAN TAI (6 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              12        17.60     8.57     8.73   0.68
+slaves_only              12        17.15     8.34     8.47   0.70
+master+slaves            12        16.58     8.12     8.21   0.72
+== BASELINE (1 client, 1 lan) ==
+Master : 4.88s
+Slave1 : 4.90s
+Slave2 : 5.02s
+
+== PHAN TAI (6 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              12        13.23     6.43     6.58   0.91
+slaves_only              12        13.01     6.30     6.38   0.92
+master+slaves            12        12.70     6.16     6.27   0.94
+== BASELINE (1 client, 1 lan) ==
+Master : 6.45s
+Slave1 : 6.47s
+Slave2 : 6.44s
+
+== PHAN TAI (6 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              12        17.21     8.43     8.56   0.70
+slaves_only              12        17.05     8.26     8.44   0.70
+master+slaves            12        16.58     8.09     8.23   0.72
+== BASELINE (1 client, 1 lan) ==
+Master : 4.83s
+Slave1 : 4.97s
+Slave2 : 4.92s
+
+== PHAN TAI (6 client x 2 lan) ==
+Kich ban        so truy van  tong TG (s)   TB (s)  p95 (s)    QPS
+master_only              12        13.41     6.51     6.65   0.89
+slaves_only              12        12.90     6.26     6.34   0.93
+master+slaves            12        12.73     6.19     6.27   0.94
+PS D:\HQTCSDL\uet-replication> Get-ChildItem .\lag_*.csv | Sort-Object LastWriteTime | Select-Object -Last 1 | ForEach-Object { Get-Content $_.FullName -TotalCount 4 }
+giay,slave,Seconds_Behind_Master,IO_Running,SQL_Running
+0.69,slave1,0,Yes,Yes
+0.69,slave2,0,Yes,Yes
+1.27,slave1,0,Yes,Yes
+PS D:\HQTCSDL\uet-replication> docker info | Select-String "CPUs|Total Memory"
+
+ CPUs: 16
+ Total Memory: 7.603GiB
+
+
+PS D:\HQTCSDL\uet-replication> import os
+import : The term 'import' is not recognized as the name of a cmdlet, function, script file, or operable program. Check 
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ import os
++ ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (import:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+import : The term 'import' is not recognized as the name of a
+cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the
+path is correct and try again.
+At line:1 char:1
++ import os
++ ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (import:String) [],
+    CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> import pandas as pd
+import : The term 'import' is not recognized as the name of a cmdlet, function, script file, or operable program. Check 
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ import pandas as pd
++ ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (import:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+import : The term 'import' is not recognized as the name of a
+cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the
+path is correct and try again.
+At line:1 char:1
++ import pandas as pd
++ ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (import:String) [],
+    CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> import matplotlib.pyplot as plt
+import : The term 'import' is not recognized as the name of a cmdlet, function, script file, or operable program. Check 
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ import matplotlib.pyplot as plt
++ ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (import:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+import : The term 'import' is not recognized as the name of a
+cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the
+path is correct and try again.
+At line:1 char:1
++ import matplotlib.pyplot as plt
++ ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (import:String) [],
+    CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> OUT = "evidence/charts"
+OUT : The term 'OUT' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ OUT = "evidence/charts"
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (OUT:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+OUT : The term 'OUT' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is
+correct and try again.
+At line:1 char:1
++ OUT = "evidence/charts"
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (OUT:String) [], Co
+   mmandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> os.makedirs(OUT, exist_ok=True)
+At line:1 char:16
++ os.makedirs(OUT, exist_ok=True)
++                ~
+Missing argument in parameter list.
+At line:1 char:16
++ os.makedirs(OUT, exist_ok=True)
++                ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication> # 3 lần chạy của mỗi kịch bản (timestamp lấy từ output của lag_test.py)
+PS D:\HQTCSDL\uet-replication> RUNS = {
+    "Insert 1.000":  ["20261122_143122", "20261122_143304", "20261122_143444"],
+    "Insert 3.000":  ["20261122_143156", "20261122_143338", "20261122_143516"],
+    "Insert 5.000":  ["20261122_143238", "20261122_143418", "20261122_143557"],
+    "Update 3.000":  ["20261122_143721", "20261122_143835", "20261122_144011"],
+}
+At line:2 char:19
++     "Insert 1.000":  ["20261122_143122", "20261122_143304", "20261122 ...
++                   ~
+Unexpected token ':' in expression or statement.
+
+At line:5 char:80
++ ... e 3.000":  ["20261122_143721", "20261122_143835", "20261122_144011"],
++                                                                          ~
+Missing expression after ',' in pipeline element.
+At line:2 char:19
++     "Insert 1.000":  ["20261122_143122", "20261122_143304",
+"20261122 ...
++                   ~
+Unexpected token ':' in expression or statement.
+
+At line:5 char:80
++ ... e 3.000":  ["20261122_143721", "20261122_143835",
+"20261122_144011"],
++
+         ~
+Missing expression after ',' in pipeline element.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+
+PS D:\HQTCSDL\uet-replication> MODE = {"Insert": "insert", "Update": "update"}
+At line:1 char:17
++ MODE = {"Insert": "insert", "Update": "update"}
++                 ~
+Unexpected token ':' in expression or statement.
+At line:1 char:17
++ MODE = {"Insert": "insert", "Update": "update"}
++                 ~
+Unexpected token ':' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+
+PS D:\HQTCSDL\uet-replication> def csv_path(label, ts):
+At line:1 char:19
++ def csv_path(label, ts):
++                   ~
+Missing argument in parameter list.
+At line:1 char:19
++ def csv_path(label, ts):
++                   ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication>     return f"lag_{MODE[label.split()[0]]}_{ts}.csv"
+flag_{MODE[label.split()[0]]}_{ts}.csv : The term 'flag_{MODE[label.split()[0]]}_{ts}.csv' is not recognized as the 
+name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path is correct and try again.
+At line:1 char:12
++     return f"lag_{MODE[label.split()[0]]}_{ts}.csv"
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (flag_{MODE[label.split()[0]]}_{ts}.csv:String) [], 
+CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+flag_{MODE[label.split()[0]]}_{ts}.csv : The term
+'flag_{MODE[label.split()[0]]}_{ts}.csv' is not recognized as the
+name of a cmdlet, function, script file, or operable program.
+Check the spelling of the name, or if a path was included, verify
+that the path is correct and try again.
+At line:1 char:12
++     return f"lag_{MODE[label.split()[0]]}_{ts}.csv"
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (flag_{MODE[label.s
+   plit()[0]]}_{ts}.csv:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> # ---- Biểu đồ 1: lag của Slave1 theo thời gian (lần 1 của mỗi kịch bản) ----
+PS D:\HQTCSDL\uet-replication> plt.figure(figsize=(9, 5))
+figsize= : The term 'figsize=' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:12
++ plt.figure(figsize=(9, 5))
++            ~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (figsize=:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+figsize= : The term 'figsize=' is not recognized as the name of a
+cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the
+path is correct and try again.
+At line:1 char:12
++ plt.figure(figsize=(9, 5))
++            ~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (figsize=:String) [
+   ], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> for label, tss in RUNS.items():
+At line:1 char:4
++ for label, tss in RUNS.items():
++    ~
+Missing opening '(' after keyword 'for'.
+
+At line:1 char:10
++ for label, tss in RUNS.items():
++          ~
+Missing argument in parameter list.
+
+At line:1 char:30
++ for label, tss in RUNS.items():
++                              ~
+An expression was expected after '('.
+At line:1 char:4
++ for label, tss in RUNS.items():
++    ~
+Missing opening '(' after keyword 'for'.
+
+At line:1 char:10
++ for label, tss in RUNS.items():
++          ~
+Missing argument in parameter list.
+
+At line:1 char:30
++ for label, tss in RUNS.items():
++                              ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingOpenParenthesisAfterKeyword
+
+PS D:\HQTCSDL\uet-replication>     df = pd.read_csv(csv_path(label, tss[0]))
+At line:1 char:36
++     df = pd.read_csv(csv_path(label, tss[0]))
++                                    ~
+Missing argument in parameter list.
+At line:1 char:36
++     df = pd.read_csv(csv_path(label, tss[0]))
++                                    ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication>     s1 = df[df["slave"] == "slave1"]
+
+PS D:\HQTCSDL\uet-replication>     plt.plot(s1["giay"], s1["Seconds_Behind_Master"], marker=".", label=label)
+At line:1 char:24
++     plt.plot(s1["giay"], s1["Seconds_Behind_Master"], marker=".", lab ...
++                        ~
+Missing argument in parameter list.
+At line:1 char:24
++     plt.plot(s1["giay"], s1["Seconds_Behind_Master"],
+marker=".", lab ...
++                        ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication> plt.xlabel("Thời gian từ lúc bắt đầu lấy mẫu (giây)")
+plt.xlabel : The term 'plt.xlabel' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ plt.xlabel("Thời gian từ lúc bắt đầu lấy mẫu (giây)")
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (plt.xlabel:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+plt.xlabel : The term 'plt.xlabel' is not recognized as the name
+of a cmdlet, function, script file, or operable program. Check
+the spelling of the name, or if a path was included, verify that
+the path is correct and try again.
+At line:1 char:1
++ plt.xlabel("Thời gian từ lúc bắt đầu lấy mẫu (giây)")
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (plt.xlabel:String)
+    [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> plt.ylabel("Seconds_Behind_Master (giây)")
+plt.ylabel : The term 'plt.ylabel' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ plt.ylabel("Seconds_Behind_Master (giây)")
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (plt.ylabel:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+plt.ylabel : The term 'plt.ylabel' is not recognized as the name
+of a cmdlet, function, script file, or operable program. Check
+the spelling of the name, or if a path was included, verify that
+the path is correct and try again.
+At line:1 char:1
++ plt.ylabel("Seconds_Behind_Master (giây)")
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (plt.ylabel:String)
+    [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> plt.title("Replication lag của Slave1 theo thời gian (lần đo 1)")
+plt.title : The term 'plt.title' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ plt.title("Replication lag của Slave1 theo thời gian (lần đo 1)")
++ ~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (plt.title:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+plt.title : The term 'plt.title' is not recognized as the name of
+a cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the
+path is correct and try again.
+At line:1 char:1
++ plt.title("Replication lag của Slave1 theo thời gian (lần đo
+1)")
++ ~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (plt.title:String)
+   [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> plt.grid(alpha=0.3)
+alpha=0.3 : The term 'alpha=0.3' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:10
++ plt.grid(alpha=0.3)
++          ~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (alpha=0.3:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+alpha=0.3 : The term 'alpha=0.3' is not recognized as the name of
+a cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the
+path is correct and try again.
+At line:1 char:10
++ plt.grid(alpha=0.3)
++          ~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (alpha=0.3:String)
+   [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> plt.legend()
+At line:1 char:12
++ plt.legend()
++            ~
+An expression was expected after '('.
+At line:1 char:12
++ plt.legend()
++            ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+
+PS D:\HQTCSDL\uet-replication> plt.tight_layout()
+At line:1 char:18
++ plt.tight_layout()
++                  ~
+An expression was expected after '('.
+At line:1 char:18
++ plt.tight_layout()
++                  ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+
+PS D:\HQTCSDL\uet-replication> plt.savefig(f"{OUT}/lag_theo_thoi_gian.png", dpi=150)
+At line:1 char:44
++ plt.savefig(f"{OUT}/lag_theo_thoi_gian.png", dpi=150)
++                                            ~
+Missing argument in parameter list.
+At line:1 char:44
++ plt.savefig(f"{OUT}/lag_theo_thoi_gian.png", dpi=150)
++                                            ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication> plt.close()
+At line:1 char:11
++ plt.close()
++           ~
+An expression was expected after '('.
+At line:1 char:11
++ plt.close()
++           ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+
+PS D:\HQTCSDL\uet-replication> # ---- Biểu đồ 2: lag trung bình + lag lớn nhất của cả 3 lần, 2 slave ----
+PS D:\HQTCSDL\uet-replication> rows = []
+rows : The term 'rows' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ rows = []
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (rows:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+rows : The term 'rows' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is
+correct and try again.
+At line:1 char:1
++ rows = []
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (rows:String) [], C
+   ommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> for label, tss in RUNS.items():
+At line:1 char:4
++ for label, tss in RUNS.items():
++    ~
+Missing opening '(' after keyword 'for'.
+
+At line:1 char:10
++ for label, tss in RUNS.items():
++          ~
+Missing argument in parameter list.
+
+At line:1 char:30
++ for label, tss in RUNS.items():
++                              ~
+An expression was expected after '('.
+At line:1 char:4
++ for label, tss in RUNS.items():
++    ~
+Missing opening '(' after keyword 'for'.
+
+At line:1 char:10
++ for label, tss in RUNS.items():
++          ~
+Missing argument in parameter list.
+
+At line:1 char:30
++ for label, tss in RUNS.items():
++                              ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingOpenParenthesisAfterKeyword
+
+PS D:\HQTCSDL\uet-replication>     for ts in tss:
+At line:1 char:8
++     for ts in tss:
++        ~
+Missing opening '(' after keyword 'for'.
+At line:1 char:8
++     for ts in tss:
++        ~
+Missing opening '(' after keyword 'for'.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingOpenParenthesisAfterKeyword
+
+PS D:\HQTCSDL\uet-replication>         df = pd.read_csv(csv_path(label, ts))
+At line:1 char:40
++         df = pd.read_csv(csv_path(label, ts))
++                                        ~
+Missing argument in parameter list.
+At line:1 char:40
++         df = pd.read_csv(csv_path(label, ts))
++                                        ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication>         for sl, g in df.groupby("slave"):
+At line:1 char:12
++         for sl, g in df.groupby("slave"):
++            ~
+Missing opening '(' after keyword 'for'.
+
+At line:1 char:15
++         for sl, g in df.groupby("slave"):
++               ~
+Missing argument in parameter list.
+At line:1 char:12
++         for sl, g in df.groupby("slave"):
++            ~
+Missing opening '(' after keyword 'for'.
+
+At line:1 char:15
++         for sl, g in df.groupby("slave"):
++               ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingOpenParenthesisAfterKeyword
+
+PS D:\HQTCSDL\uet-replication>             rows.append({"kb": label, "slave": sl,
+                         "max": g["Seconds_Behind_Master"].max(),
+                         "tb": g["Seconds_Behind_Master"].mean()})
+At line:1 char:30
++             rows.append({"kb": label, "slave": sl,
++                              ~
+Unexpected token ':' in expression or statement.
+
+At line:2 char:64
++                          "max": g["Seconds_Behind_Master"].max(),
++                                                                ~
+An expression was expected after '('.
+
+At line:3 char:64
++                          "tb": g["Seconds_Behind_Master"].mean()})
++                                                                ~
+An expression was expected after '('.
+At line:1 char:30
++             rows.append({"kb": label, "slave": sl,
++                              ~
+Unexpected token ':' in expression or statement.
+
+At line:2 char:64
++                          "max":
+g["Seconds_Behind_Master"].max(),
++                                                                ~
+An expression was expected after '('.
+
+At line:3 char:64
++                          "tb":
+g["Seconds_Behind_Master"].mean()})
++                                                                ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+
+PS D:\HQTCSDL\uet-replication> r = pd.DataFrame(rows).groupby("kb", sort=False)[["max", "tb"]].mean()
+At line:1 char:37
++ r = pd.DataFrame(rows).groupby("kb", sort=False)[["max", "tb"]].mean( ...
++                                     ~
+Missing expression after ','.
+
+At line:1 char:48
++ r = pd.DataFrame(rows).groupby("kb", sort=False)[["max", "tb"]].mean( ...
++                                                ~
+Unexpected token ')' in expression or statement.
+
+At line:1 char:50
++ r = pd.DataFrame(rows).groupby("kb", sort=False)[["max", "tb"]].mean( ...
++                                                  ~
+Missing type name after '['.
+
+At line:1 char:56
++ r = pd.DataFrame(rows).groupby("kb", sort=False)[["max", "tb"]].mean( ...
++                                                        ~
+Missing argument in parameter list.
+
+At line:1 char:70
++ ...  = pd.DataFrame(rows).groupby("kb", sort=False)[["max", "tb"]].mean()
++                                                                         ~
+An expression was expected after '('.
+At line:1 char:37
++ r = pd.DataFrame(rows).groupby("kb", sort=False)[["max",
+"tb"]].mean( ...
++                                     ~
+Missing expression after ','.
+
+At line:1 char:48
++ r = pd.DataFrame(rows).groupby("kb", sort=False)[["max",
+"tb"]].mean( ...
++                                                ~
+Unexpected token ')' in expression or statement.
+
+At line:1 char:50
++ r = pd.DataFrame(rows).groupby("kb", sort=False)[["max",
+"tb"]].mean( ...
++                                                  ~
+Missing type name after '['.
+
+At line:1 char:56
++ r = pd.DataFrame(rows).groupby("kb", sort=False)[["max",
+"tb"]].mean( ...
++                                                        ~
+Missing argument in parameter list.
+
+At line:1 char:70
++ ...  = pd.DataFrame(rows).groupby("kb", sort=False)[["max",
+"tb"]].mean()
++
+        ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingExpressionAfterToken
+
+PS D:\HQTCSDL\uet-replication> ax = r.plot(kind="bar", figsize=(8, 5), rot=0)
+At line:1 char:23
++ ax = r.plot(kind="bar", figsize=(8, 5), rot=0)
++                       ~
+Missing argument in parameter list.
+At line:1 char:23
++ ax = r.plot(kind="bar", figsize=(8, 5), rot=0)
++                       ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication> ax.set_ylabel("giây")
+ax.set_ylabel : The term 'ax.set_ylabel' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ ax.set_ylabel("giây")
++ ~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ax.set_ylabel:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ax.set_ylabel : The term 'ax.set_ylabel' is not recognized as the
+name of a cmdlet, function, script file, or operable program.
+Check the spelling of the name, or if a path was included, verify
+that the path is correct and try again.
+At line:1 char:1
++ ax.set_ylabel("giây")
++ ~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ax.set_ylabel:Stri
+   ng) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> ax.set_title("Lag lớn nhất và trung bình (TB 3 lần × 2 slave)")
+ax.set_title : The term 'ax.set_title' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ ax.set_title("Lag lớn nhất và trung bình (TB 3 lần × 2 slave)")
++ ~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ax.set_title:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ax.set_title : The term 'ax.set_title' is not recognized as the
+name of a cmdlet, function, script file, or operable program.
+Check the spelling of the name, or if a path was included, verify
+that the path is correct and try again.
+At line:1 char:1
++ ax.set_title("Lag lớn nhất và trung bình (TB 3 lần × 2 slave)")
++ ~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ax.set_title:Strin
+   g) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> ax.legend(["Lớn nhất", "Trung bình"])
+At line:1 char:12
++ ax.legend(["Lớn nhất", "Trung bình"])
++            ~
+Missing type name after '['.
+
+At line:1 char:22
++ ax.legend(["Lớn nhất", "Trung bình"])
++                      ~
+Missing argument in parameter list.
+At line:1 char:12
++ ax.legend(["Lớn nhất", "Trung bình"])
++            ~
+Missing type name after '['.
+
+At line:1 char:22
++ ax.legend(["Lớn nhất", "Trung bình"])
++                      ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingTypename
+
+PS D:\HQTCSDL\uet-replication> plt.tight_layout()
+At line:1 char:18
++ plt.tight_layout()
++                  ~
+An expression was expected after '('.
+At line:1 char:18
++ plt.tight_layout()
++                  ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+
+PS D:\HQTCSDL\uet-replication> plt.savefig(f"{OUT}/lag_max_tb.png", dpi=150)
+At line:1 char:36
++ plt.savefig(f"{OUT}/lag_max_tb.png", dpi=150)
++                                    ~
+Missing argument in parameter list.
+At line:1 char:36
++ plt.savefig(f"{OUT}/lag_max_tb.png", dpi=150)
++                                    ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication> plt.close()
+At line:1 char:11
++ plt.close()
++           ~
+An expression was expected after '('.
+At line:1 char:11
++ plt.close()
++           ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+
+PS D:\HQTCSDL\uet-replication> # ---- Biểu đồ 3: TPS Master và thời gian Slave bắt kịp (số từ output) ----
+PS D:\HQTCSDL\uet-replication> kb  = ["Insert 1.000", "Insert 3.000", "Insert 5.000", "Update 3.000"]
+kb : The term 'kb' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ kb  = ["Insert 1.000", "Insert 3.000", "Insert 5.000", "Update 3.000" ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (kb:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+kb : The term 'kb' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is
+correct and try again.
+At line:1 char:1
++ kb  = ["Insert 1.000", "Insert 3.000", "Insert 5.000", "Update
+3.000" ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (kb:String) [], Com
+   mandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> tps = [411, 819, 992, 721]
+tps : The term 'tps' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ tps = [411, 819, 992, 721]
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (tps:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+tps : The term 'tps' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is
+correct and try again.
+At line:1 char:1
++ tps = [411, 819, 992, 721]
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (tps:String) [], Co
+   mmandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> bk  = [2.36, 8.53, 14.24, 8.57]          # TB bắt kịp của 2 slave
+bk : The term 'bk' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ bk  = [2.36, 8.53, 14.24, 8.57]          # TB bắt kịp của 2 slave
++ ~~
+    + CategoryInfo          : ObjectNotFound: (bk:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+bk : The term 'bk' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is
+correct and try again.
+At line:1 char:1
++ bk  = [2.36, 8.53, 14.24, 8.57]          # TB bắt kịp của 2
+slave
++ ~~
+    + CategoryInfo          : ObjectNotFound: (bk:String) [], Com
+   mandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> fig, ax1 = plt.subplots(figsize=(8, 5))
+At line:1 char:4
++ fig, ax1 = plt.subplots(figsize=(8, 5))
++    ~
+Missing argument in parameter list.
+At line:1 char:4
++ fig, ax1 = plt.subplots(figsize=(8, 5))
++    ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication> ax1.bar(kb, tps, color="#4c78a8")
+At line:1 char:11
++ ax1.bar(kb, tps, color="#4c78a8")
++           ~
+Missing argument in parameter list.
+At line:1 char:11
++ ax1.bar(kb, tps, color="#4c78a8")
++           ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication> ax1.set_ylabel("TPS trên Master")
+ax1.set_ylabel : The term 'ax1.set_ylabel' is not recognized as the name of a cmdlet, function, script file, or 
+operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try 
+again.
+At line:1 char:1
++ ax1.set_ylabel("TPS trên Master")
++ ~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ax1.set_ylabel:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ax1.set_ylabel : The term 'ax1.set_ylabel' is not recognized as
+the name of a cmdlet, function, script file, or operable program.
+Check the spelling of the name, or if a path was included, verify
+that the path is correct and try again.
+At line:1 char:1
++ ax1.set_ylabel("TPS trên Master")
++ ~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ax1.set_ylabel:Str
+   ing) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> ax2 = ax1.twinx()
+At line:1 char:17
++ ax2 = ax1.twinx()
++                 ~
+An expression was expected after '('.
+At line:1 char:17
++ ax2 = ax1.twinx()
++                 ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+
+PS D:\HQTCSDL\uet-replication> ax2.plot(kb, bk, color="#e45756", marker="o")
+At line:1 char:12
++ ax2.plot(kb, bk, color="#e45756", marker="o")
++            ~
+Missing argument in parameter list.
+At line:1 char:12
++ ax2.plot(kb, bk, color="#e45756", marker="o")
++            ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication> ax2.set_ylabel("Thời gian Slave bắt kịp (giây)")
+ax2.set_ylabel : The term 'ax2.set_ylabel' is not recognized as the name of a cmdlet, function, script file, or 
+operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try 
+again.
+At line:1 char:1
++ ax2.set_ylabel("Thời gian Slave bắt kịp (giây)")
++ ~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ax2.set_ylabel:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ax2.set_ylabel : The term 'ax2.set_ylabel' is not recognized as
+the name of a cmdlet, function, script file, or operable program.
+Check the spelling of the name, or if a path was included, verify
+that the path is correct and try again.
+At line:1 char:1
++ ax2.set_ylabel("Thời gian Slave bắt kịp (giây)")
++ ~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ax2.set_ylabel:Str
+   ing) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> ax1.set_title("TPS Master và thời gian Slave bắt kịp")
+ax1.set_title : The term 'ax1.set_title' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ ax1.set_title("TPS Master và thời gian Slave bắt kịp")
++ ~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ax1.set_title:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ax1.set_title : The term 'ax1.set_title' is not recognized as the
+name of a cmdlet, function, script file, or operable program.
+Check the spelling of the name, or if a path was included, verify
+that the path is correct and try again.
+At line:1 char:1
++ ax1.set_title("TPS Master và thời gian Slave bắt kịp")
++ ~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (ax1.set_title:Stri
+   ng) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> plt.tight_layout()
+At line:1 char:18
++ plt.tight_layout()
++                  ~
+An expression was expected after '('.
+At line:1 char:18
++ plt.tight_layout()
++                  ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+
+PS D:\HQTCSDL\uet-replication> plt.savefig(f"{OUT}/tps_va_bat_kip.png", dpi=150)
+At line:1 char:40
++ plt.savefig(f"{OUT}/tps_va_bat_kip.png", dpi=150)
++                                        ~
+Missing argument in parameter list.
+At line:1 char:40
++ plt.savefig(f"{OUT}/tps_va_bat_kip.png", dpi=150)
++                                        ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication> plt.close()
+At line:1 char:11
++ plt.close()
++           ~
+An expression was expected after '('.
+At line:1 char:11
++ plt.close()
++           ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+
+PS D:\HQTCSDL\uet-replication> # ---- Biểu đồ 4: Read Scale-Out (tổng thời gian 12 truy vấn) ----
+PS D:\HQTCSDL\uet-replication> cfg = ["Chỉ Master", "Chỉ 2 Slave", "Master + Slave"]
+cfg : The term 'cfg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ cfg = ["Chỉ Master", "Chỉ 2 Slave", "Master + Slave"]
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (cfg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+cfg : The term 'cfg' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is
+correct and try again.
+At line:1 char:1
++ cfg = ["Chỉ Master", "Chỉ 2 Slave", "Master + Slave"]
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (cfg:String) [], Co
+   mmandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> q1 = [16.90, 17.43, 16.84]
+q1 : The term 'q1' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ q1 = [16.90, 17.43, 16.84]
++ ~~
+    + CategoryInfo          : ObjectNotFound: (q1:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+q1 : The term 'q1' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is
+correct and try again.
+At line:1 char:1
++ q1 = [16.90, 17.43, 16.84]
++ ~~
+    + CategoryInfo          : ObjectNotFound: (q1:String) [], Com
+   mandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> q2 = [13.38, 12.98, 12.74]
+q2 : The term 'q2' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ q2 = [13.38, 12.98, 12.74]
++ ~~
+    + CategoryInfo          : ObjectNotFound: (q2:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+q2 : The term 'q2' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is
+correct and try again.
+At line:1 char:1
++ q2 = [13.38, 12.98, 12.74]
++ ~~
+    + CategoryInfo          : ObjectNotFound: (q2:String) [], Com
+   mandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> x = range(len(cfg))
+cfg : The term 'cfg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:15
++ x = range(len(cfg))
++               ~~~
+    + CategoryInfo          : ObjectNotFound: (cfg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+cfg : The term 'cfg' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is
+correct and try again.
+At line:1 char:15
++ x = range(len(cfg))
++               ~~~
+    + CategoryInfo          : ObjectNotFound: (cfg:String) [], Co
+   mmandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> plt.figure(figsize=(8, 5))
+figsize= : The term 'figsize=' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:12
++ plt.figure(figsize=(8, 5))
++            ~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (figsize=:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+figsize= : The term 'figsize=' is not recognized as the name of a
+cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the
+path is correct and try again.
+At line:1 char:12
++ plt.figure(figsize=(8, 5))
++            ~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (figsize=:String) [
+   ], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> plt.bar([i - 0.2 for i in x], q1, width=0.4, label="Q1")
+At line:1 char:11
++ plt.bar([i - 0.2 for i in x], q1, width=0.4, label="Q1")
++           ~
+Missing ] at end of attribute or type literal.
+
+At line:1 char:18
++ plt.bar([i - 0.2 for i in x], q1, width=0.4, label="Q1")
++                  ~~~
+Unexpected token 'for' in expression or statement.
+
+At line:1 char:17
++ plt.bar([i - 0.2 for i in x], q1, width=0.4, label="Q1")
++                 ~
+Missing closing ')' in expression.
+
+At line:1 char:56
++ plt.bar([i - 0.2 for i in x], q1, width=0.4, label="Q1")
++                                                        ~
+Unexpected token ')' in expression or statement.
+At line:1 char:11
++ plt.bar([i - 0.2 for i in x], q1, width=0.4, label="Q1")
++           ~
+Missing ] at end of attribute or type literal.
+
+At line:1 char:18
++ plt.bar([i - 0.2 for i in x], q1, width=0.4, label="Q1")
++                  ~~~
+Unexpected token 'for' in expression or statement.
+
+At line:1 char:17
++ plt.bar([i - 0.2 for i in x], q1, width=0.4, label="Q1")
++                 ~
+Missing closing ')' in expression.
+
+At line:1 char:56
++ plt.bar([i - 0.2 for i in x], q1, width=0.4, label="Q1")
++                                                        ~
+Unexpected token ')' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : EndSquareBracketExpectedAtEndOfAttr
+   ibute
+
+PS D:\HQTCSDL\uet-replication> plt.bar([i + 0.2 for i in x], q2, width=0.4, label="Q2")
+At line:1 char:11
++ plt.bar([i + 0.2 for i in x], q2, width=0.4, label="Q2")
++           ~
+Missing ] at end of attribute or type literal.
+
+At line:1 char:18
++ plt.bar([i + 0.2 for i in x], q2, width=0.4, label="Q2")
++                  ~~~
+Unexpected token 'for' in expression or statement.
+
+At line:1 char:17
++ plt.bar([i + 0.2 for i in x], q2, width=0.4, label="Q2")
++                 ~
+Missing closing ')' in expression.
+
+At line:1 char:56
++ plt.bar([i + 0.2 for i in x], q2, width=0.4, label="Q2")
++                                                        ~
+Unexpected token ')' in expression or statement.
+At line:1 char:11
++ plt.bar([i + 0.2 for i in x], q2, width=0.4, label="Q2")
++           ~
+Missing ] at end of attribute or type literal.
+
+At line:1 char:18
++ plt.bar([i + 0.2 for i in x], q2, width=0.4, label="Q2")
++                  ~~~
+Unexpected token 'for' in expression or statement.
+
+At line:1 char:17
++ plt.bar([i + 0.2 for i in x], q2, width=0.4, label="Q2")
++                 ~
+Missing closing ')' in expression.
+
+At line:1 char:56
++ plt.bar([i + 0.2 for i in x], q2, width=0.4, label="Q2")
++                                                        ~
+Unexpected token ')' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : EndSquareBracketExpectedAtEndOfAttr
+   ibute
+
+PS D:\HQTCSDL\uet-replication> plt.xticks(list(x), cfg)
+x : The term 'x' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:17
++ plt.xticks(list(x), cfg)
++                 ~
+    + CategoryInfo          : ObjectNotFound: (x:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+x : The term 'x' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is
+correct and try again.
+At line:1 char:17
++ plt.xticks(list(x), cfg)
++                 ~
+    + CategoryInfo          : ObjectNotFound: (x:String) [], Comm
+   andNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> plt.ylabel("Tổng thời gian 12 truy vấn (giây)")
+plt.ylabel : The term 'plt.ylabel' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ plt.ylabel("Tổng thời gian 12 truy vấn (giây)")
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (plt.ylabel:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+plt.ylabel : The term 'plt.ylabel' is not recognized as the name
+of a cmdlet, function, script file, or operable program. Check
+the spelling of the name, or if a path was included, verify that
+the path is correct and try again.
+At line:1 char:1
++ plt.ylabel("Tổng thời gian 12 truy vấn (giây)")
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (plt.ylabel:String)
+    [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> plt.title("Read Scale-Out (6 client × 2 lần, TB 3 lần đo)")
+plt.title : The term 'plt.title' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ plt.title("Read Scale-Out (6 client × 2 lần, TB 3 lần đo)")
++ ~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (plt.title:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+plt.title : The term 'plt.title' is not recognized as the name of
+a cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the
+path is correct and try again.
+At line:1 char:1
++ plt.title("Read Scale-Out (6 client × 2 lần, TB 3 lần đo)")
++ ~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (plt.title:String)
+   [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\HQTCSDL\uet-replication> plt.legend()
+At line:1 char:12
++ plt.legend()
++            ~
+An expression was expected after '('.
+At line:1 char:12
++ plt.legend()
++            ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+
+PS D:\HQTCSDL\uet-replication> plt.tight_layout()
+At line:1 char:18
++ plt.tight_layout()
++                  ~
+An expression was expected after '('.
+At line:1 char:18
++ plt.tight_layout()
++                  ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+
+PS D:\HQTCSDL\uet-replication> plt.savefig(f"{OUT}/read_scale_out.png", dpi=150)
+At line:1 char:40
++ plt.savefig(f"{OUT}/read_scale_out.png", dpi=150)
++                                        ~
+Missing argument in parameter list.
+At line:1 char:40
++ plt.savefig(f"{OUT}/read_scale_out.png", dpi=150)
++                                        ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingArgument
+
+PS D:\HQTCSDL\uet-replication> plt.close()
+At line:1 char:11
++ plt.close()
++           ~
+An expression was expected after '('.
+At line:1 char:11
++ plt.close()
++           ~
+An expression was expected after '('.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+
+PS D:\HQTCSDL\uet-replication> print("Xong, xem thư mục", OUT)
+At line:1 char:27
++ print("Xong, xem thư mục", OUT)
++                           ~
+Missing expression after ','.
+
+At line:1 char:28
++ print("Xong, xem thư mục", OUT)
++                            ~~~
+Unexpected token 'OUT' in expression or statement.
+
+At line:1 char:27
++ print("Xong, xem thư mục", OUT)
++                           ~
+Missing closing ')' in expression.
+
+At line:1 char:31
++ print("Xong, xem thư mục", OUT)
++                               ~
+Unexpected token ')' in expression or statement.
+At line:1 char:27
++ print("Xong, xem thư mục", OUT)
++                           ~
+Missing expression after ','.
+
+At line:1 char:28
++ print("Xong, xem thư mục", OUT)
++                            ~~~
+Unexpected token 'OUT' in expression or statement.
+
+At line:1 char:27
++ print("Xong, xem thư mục", OUT)
++                           ~
+Missing closing ')' in expression.
+
+At line:1 char:31
++ print("Xong, xem thư mục", OUT)
++                               ~
+Unexpected token ')' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContains
+   ErrorRecordException
+    + FullyQualifiedErrorId : MissingExpressionAfterToken
+
+PS D:\HQTCSDL\uet-replication> python .\test\plot_charts.py
+
+PS D:\HQTCSDL\uet-replication> Get-History | Export-Csv -Path "C:\log\history.csv" -NoTypeInformation
+>> TerminatingError(Export-Csv): "Could not find a part of the path 'C:\log\history.csv'."
+Export-Csv : Could not find a part of the path 'C:\log\history.csv'.
+At line:1 char:15
++ ... et-History | Export-Csv -Path "C:\log\history.csv" -NoTypeInformation
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Export-Csv], DirectoryNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.ExportCsvCommand
+Export-Csv : Could not find a part of the path 'C:\log\history.csv'.
+At line:1 char:15
++ ... et-History | Export-Csv -Path "C:\log\history.csv" -NoTypeInformation
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Export-Csv], DirectoryNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.ExportCsvCommand
+
+PS D:\HQTCSDL\uet-replication> Get-History | Export-Csv -Path "D:\HQTCSDL\history.csv" -NoTypeInformation

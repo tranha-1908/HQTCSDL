@@ -1,0 +1,13 @@
+# Mang gia lap (Toxiproxy) de gia lap "hai may" tren MOT may: Slave -> toxiproxy:3316 -> Master (cong 3306 tren may chu).
+# Do hai_may.ps1 -Role Mang tu goi. Cong 8474 la API dieu khien (loi la TCP: tre, bang thong, dut mang; khong co "mat goi" that).
+name: uet-mang-gia-lap
+
+services:
+  toxiproxy:
+    image: ${TOXIPROXY_IMAGE:-ghcr.io/shopify/toxiproxy:2.9.0}
+    container_name: toxiproxy
+    hostname: toxiproxy
+    restart: unless-stopped
+    ports:
+      - "${TOXI_API_PORT:-8474}:8474"
+      - "${TOXI_PORT:-3316}:3316"

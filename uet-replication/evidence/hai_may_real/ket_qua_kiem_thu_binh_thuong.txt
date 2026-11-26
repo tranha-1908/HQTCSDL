@@ -1,0 +1,11 @@
+﻿T1 OK: IO=Yes SQL=Yes lag=0
+Master (may A) tra loi: 1	mysql-master
+T2 OK: dong ghi o may A xuat hien o may B sau 601 ms (gom ca thoi gian goi lenh)
+T3 1000 giao dich, lan 1: ghi xong sau 31.7s, Slave bat kip sau 32.0s (tre them 0.0s)
+T3 1000 giao dich, lan 2: ghi xong sau 34.1s, Slave bat kip sau 34.4s (tre them 0.0s)
+T3 1000 giao dich, lan 3: ghi xong sau 30.7s, Slave bat kip sau 31.0s (tre them 0.0s)
+T3 3000 giao dich, lan 1: ghi xong sau 86.2s, Slave bat kip sau 86.4s (tre them 0.0s)
+T3 3000 giao dich, lan 2: ghi xong sau 91.1s, Slave bat kip sau 91.4s (tre them 0.0s)
+T3 3000 giao dich, lan 3: ghi xong sau 92.8s, Slave bat kip sau 93.1s (tre them 0.0s)
+T4 OK: checksum hai_may giong nhau o hai may (uet_studentdb.hai_may	1071928943)
+T4 OK: checksum ketquahoctap giong nhau o hai may

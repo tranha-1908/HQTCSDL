@@ -1,0 +1,242 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126163315
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -Only 0
+Process ID: 31904
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 0 - KIEM TRA TRUOC KHI CHAY
+========================================================================
+
+Docker dang duoc cap 7.6 GiB RAM (khuyen nghi >= 6 GiB)
+Cong host: OK
+Cong thuc diem 0.4/0.6: OK.
+Giai doan 0 xong.
+
+========================================================================
+GIAI DOAN 1 - DUNG LAI CUM (1 Master + 2 Slave + ProxySQL, GTID) VA NAP DU LIEU
+========================================================================
+
+
+
+
+
+
+NAME           IMAGE                     COMMAND                  SERVICE        CREATED              STATUS                        PORTS
+mysql-master   mysql:8.0                 "docker-entrypoint.s…"   mysql-master   About a minute ago   Up About a minute (healthy)   0.0.0.0:3307->3306/tcp, [::]:3307->3306/tcp
+mysql-slave1   mysql:8.0                 "docker-entrypoint.s…"   mysql-slave1   About a minute ago   Up About a minute (healthy)   0.0.0.0:3308->3306/tcp, [::]:3308->3306/tcp
+mysql-slave2   mysql:8.0                 "docker-entrypoint.s…"   mysql-slave2   About a minute ago   Up About a minute (healthy)   0.0.0.0:3309->3306/tcp, [::]:3309->3306/tcp
+proxysql       proxysql/proxysql:2.6.2   "proxysql -f --idle-…"   proxysql       About a minute ago   Up 45 seconds                 0.0.0.0:6032-6033->6032-6033/tcp, [::]:6032-6033->6032-6033/tcp
+=== M ===
++---------+
+| version |
++---------+
+| 8.0.46  |
++---------+
++-------------------------------+---------------+
+| Variable_name                 | Value         |
++-------------------------------+---------------+
+| binlog_format                 | ROW           |
+| enforce_gtid_consistency      | ON            |
+| gtid_mode                     | ON            |
+| log_bin                       | ON            |
+| read_only                     | OFF           |
+| replica_parallel_type         | LOGICAL_CLOCK |
+| replica_parallel_workers      | 4             |
+| replica_preserve_commit_order | ON            |
+| server_id                     | 1             |
+| super_read_only               | OFF           |
++-------------------------------+---------------+
+=== S1 ===
++---------+
+| version |
++---------+
+| 8.0.46  |
++---------+
++-------------------------------+---------------+
+| Variable_name                 | Value         |
++-------------------------------+---------------+
+| binlog_format                 | ROW           |
+| enforce_gtid_consistency      | ON            |
+| gtid_mode                     | ON            |
+| log_bin                       | ON            |
+| read_only                     | ON            |
+| replica_parallel_type         | LOGICAL_CLOCK |
+| replica_parallel_workers      | 4             |
+| replica_preserve_commit_order | ON            |
+| server_id                     | 2             |
+| super_read_only               | ON            |
++-------------------------------+---------------+
+=== S2 ===
++---------+
+| version |
++---------+
+| 8.0.46  |
++---------+
++-------------------------------+---------------+
+| Variable_name                 | Value         |
++-------------------------------+---------------+
+| binlog_format                 | ROW           |
+| enforce_gtid_consistency      | ON            |
+| gtid_mode                     | ON            |
+| log_bin                       | ON            |
+| read_only                     | ON            |
+| replica_parallel_type         | LOGICAL_CLOCK |
+| replica_parallel_workers      | 4             |
+| replica_preserve_commit_order | ON            |
+| server_id                     | 3             |
+| super_read_only               | ON            |
++-------------------------------+---------------+
+=== TRANG THAI S1 ===
+
+                  Source_Host: mysql-master
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 21806569
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+          Exec_Source_Log_Pos: 21806569
+        Seconds_Behind_Source: 0
+                Last_IO_Error: 
+               Last_SQL_Error: 
+            Executed_Gtid_Set: 6d3884c3-e97c-11f1-b774-3a5dd24fd6cf:1-111
+                Auto_Position: 1
+=== TRANG THAI S2 ===
+
+                  Source_Host: mysql-master
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 21806569
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+          Exec_Source_Log_Pos: 21806569
+        Seconds_Behind_Source: 0
+                Last_IO_Error: 
+               Last_SQL_Error: 
+            Executed_Gtid_Set: 6d3884c3-e97c-11f1-b774-3a5dd24fd6cf:1-111
+                Auto_Position: 1
+
+################ CHUP ANH [2.x] ################
+Chup: docker compose ps (3 MySQL + proxysql, healthy), binlog_format=ROW, gtid_mode=ON, super_read_only=ON o 2 Slave, trang thai 2 Slave (Yes/Yes, lag 0, Auto_Position=1).
+File luu: evidence\2.3_trang_thai_cum.txt, env_docker.txt, env_docker_info.txt
+
+========================================================================
+GIAI DOAN 2 - KIEM TRA VA CHUAN HOA DU LIEU DIEM (cong thuc 0,4 QT + 0,6 Thi)
+========================================================================
+=== M ===
++------------------+--------+
+| t                | n      |
++------------------+--------+
+| sinhvien         |  19484 |
+| lophocphan       |  11818 |
+| ketquahoctap     | 569601 |
+| khenthuongkyluat |    200 |
++------------------+--------+
+=== S1 ===
++------------------+--------+
+| t                | n      |
++------------------+--------+
+| sinhvien         |  19484 |
+| lophocphan       |  11818 |
+| ketquahoctap     | 569601 |
+| khenthuongkyluat |    200 |
++------------------+--------+
+=== S2 ===
++------------------+--------+
+| t                | n      |
++------------------+--------+
+| sinhvien         |  19484 |
+| lophocphan       |  11818 |
+| ketquahoctap     | 569601 |
+| khenthuongkyluat |    200 |
++------------------+--------+
+So dong lech cong thuc 0,4/0,6 truoc khi chuan hoa: 0 (ky vong: xap xi so dong diem F cu)
+
++----------------------+
+| lech_cong_thuc_04_06 |
++----------------------+
+|                    0 |
++----------------------+
++---------------+
+| lech_diem_chu |
++---------------+
+|             0 |
++---------------+
++-------+-------------+
+| so_F  | ty_le_F_pct |
++-------+-------------+
+| 22877 |        4.02 |
++-------+-------------+
+
++---------+---------+------+-------+---------+
+| DiemChu | DiemHe4 | tu   | den   | so_dong |
++---------+---------+------+-------+---------+
+| A+      |    4.00 | 9.00 | 10.00 |   45500 |
+| A       |    3.70 | 8.50 |  8.99 |   50966 |
+| B+      |    3.50 | 8.00 |  8.49 |   73611 |
+| B       |    3.00 | 7.00 |  7.99 |  182561 |
+| C+      |    2.50 | 6.50 |  6.99 |   78451 |
+| C       |    2.00 | 5.50 |  6.49 |   91913 |
+| D+      |    1.50 | 5.00 |  5.49 |   17038 |
+| D       |    1.00 | 4.40 |  4.99 |    6684 |
+| F       |    0.00 | 1.60 |  3.40 |   22877 |
++---------+---------+------+-------+---------+
+
+=== M ===
++----------------------------+------------+
+| Table                      | Checksum   |
++----------------------------+------------+
+| uet_studentdb.ketquahoctap | 1154855130 |
++----------------------------+------------+
++---------+-------+
+| so_dong | so_F  |
++---------+-------+
+|  569601 | 22877 |
++---------+-------+
+=== S1 ===
++----------------------------+------------+
+| Table                      | Checksum   |
++----------------------------+------------+
+| uet_studentdb.ketquahoctap | 1154855130 |
++----------------------------+------------+
++---------+-------+
+| so_dong | so_F  |
++---------+-------+
+|  569601 | 22877 |
++---------+-------+
+=== S2 ===
++----------------------------+------------+
+| Table                      | Checksum   |
++----------------------------+------------+
+| uet_studentdb.ketquahoctap | 1154855130 |
++----------------------------+------------+
++---------+-------+
+| so_dong | so_F  |
++---------+-------+
+|  569601 | 22877 |
++---------+-------+
+
+
+################ CHUP ANH [3.4] ################
+Chup: so dong 3 node (569.601), phan bo diem co F (~4%), lech_cong_thuc=0 va lech_diem_chu=0, CHECKSUM 3 node giong nhau.
+Thu cong: cap nhat ERD + file DDL cho bang LichSuDiem tu evidence\4.1_lichsudiem_ddl.txt (muc 3.2) va chup ERD moi.
+PS>TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+**********************
+Windows PowerShell transcript end
+End time: 20261126163624
+**********************

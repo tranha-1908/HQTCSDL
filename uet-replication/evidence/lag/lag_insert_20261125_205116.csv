@@ -1,0 +1,17 @@
+giay,slave,Seconds_Behind_Master,IO_Running,SQL_Running
+0.59,slave1,0,Yes,Yes
+0.59,slave2,0,Yes,Yes
+1.13,slave1,0,Yes,Yes
+1.13,slave2,0,Yes,Yes
+1.8,slave1,0,Yes,Yes
+1.8,slave2,1,Yes,Yes
+2.45,slave1,0,Yes,Yes
+2.45,slave2,0,Yes,Yes
+2.97,slave1,1,Yes,Yes
+2.97,slave2,1,Yes,Yes
+3.48,slave1,1,Yes,Yes
+3.48,slave2,1,Yes,Yes
+3.99,slave1,2,Yes,Yes
+3.99,slave2,2,Yes,Yes
+4.49,slave1,2,Yes,Yes
+4.49,slave2,2,Yes,Yes

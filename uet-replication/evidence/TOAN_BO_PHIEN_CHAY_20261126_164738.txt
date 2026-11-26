@@ -1,0 +1,81 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126164738
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -NoSnap -Only 11
+Process ID: 22676
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 11 - PROXYSQL: TACH DOC/GHI TU DONG VA CHIU LOI SLAVE
+========================================================================
++--------------+--------------+------+--------+
+| hostgroup_id | hostname     | port | status |
++--------------+--------------+------+--------+
+| 10           | mysql-master | 3306 | ONLINE |
+| 20           | mysql-slave1 | 3306 | ONLINE |
+| 20           | mysql-slave2 | 3306 | ONLINE |
++--------------+--------------+------+--------+
++---------+-----------------------+-----------------------+
+| rule_id | match_digest          | destination_hostgroup |
++---------+-----------------------+-----------------------+
+| 1       | ^SELECT .* FOR UPDATE | 10                    |
+| 2       | ^SELECT               | 20                    |
++---------+-----------------------+-----------------------+
++-------------------------------------+----------------+
+| variable_name                       | variable_value |
++-------------------------------------+----------------+
+| mysql-monitor_writer_is_also_reader | false          |
++-------------------------------------+----------------+
++----------+-------------------+--------+
+| username | default_hostgroup | active |
++----------+-------------------+--------+
+| app_khoa | 20                | 1      |
+| app_khoa | 20                | 1      |
+| app_pdt  | 10                | 1      |
+| app_pdt  | 10                | 1      |
+| app_sv   | 20                | 1      |
+| app_sv   | 20                | 1      |
++----------+-------------------+--------+
+
+
+################ CHUP ANH [6.3 proxysql] ################
+Chup: hostgroup 10 chi co mysql-master; hostgroup 20 chi co 2 Slave; writer_is_also_reader=false; 2 query rule (SELECT -> 20, SELECT FOR UPDATE -> 10).
+
+SELECT xu ly boi server_id = 2: 8 lan
+SELECT xu ly boi server_id = 3: 4 lan
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+
+################ CHUP ANH [6.3b tach doc/ghi] ################
+Chup: SELECT chia cho server_id 2 va 3 (khong co 1); bang stats_mysql_query_digest: INSERT o hostgroup 10, SELECT o hostgroup 20; dong ghi qua proxy co o 3 node.
+  -> loi nhu mong doi: ERROR 1290 (HY000) at line 1: The MySQL server is running with the --read-only option so it cannot execute this statement
+
+So truy van loi khi Slave2 chet: 0 / 15
+
+################ CHUP ANH [6.3c slave chet] ################
+Chup: Slave2 o trang thai SHUNNED/OFFLINE trong runtime_mysql_servers, 15 truy van SELECT qua proxy van chay (so loi = 0 hoac rat it).
+
+
+
+HOAN TAT. Nhat ky: D:\HQTCSDL\uet-replication\evidence\TOAN_BO_PHIEN_CHAY_20261126_164738.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261126164836
+**********************

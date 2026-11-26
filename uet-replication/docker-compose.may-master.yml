@@ -1,0 +1,37 @@
+# MAY A (Master). Dung cung file .env voi may B.
+#   docker compose -f docker-compose.may-master.yml up -d      (hai_may.ps1 -Role Master tu goi)
+name: uet-hai-may-master
+
+services:
+  mysql-master:
+    image: ${MYSQL_IMAGE:-mysql:8.0}
+    container_name: mysql-master
+    hostname: mysql-master
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+      MYSQLD_ARGS: >-
+        --character-set-server=utf8mb4
+        --lower-case-table-names=1
+        --log-bin=mysql-bin
+        --binlog-format=ROW
+        --gtid-mode=ON
+        --enforce-gtid-consistency=ON
+        --log-replica-updates=ON
+        --binlog-expire-logs-seconds=604800
+        --max-connections=500
+        --innodb-buffer-pool-size=${INNODB_BUFFER_POOL_SIZE:-512M}
+        --binlog-transaction-dependency-tracking=WRITESET
+    command: ["sh", "-c", "exec docker-entrypoint.sh mysqld --server-id=1 $$MYSQLD_ARGS"]
+    ports: ["${MASTER_PORT:-3306}:3306"]       # mo cong ra mang LAN de may B ket noi
+    volumes: ["master-data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+
+volumes:
+  master-data:

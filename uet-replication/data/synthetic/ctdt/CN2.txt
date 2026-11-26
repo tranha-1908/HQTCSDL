@@ -1,0 +1,65 @@
+ten: Kỹ thuật máy tính
+tong: 150
+@include _base_cntt
+@drop FLF1108,INT2215,INT2211,INT2212,INT1050,INT2214,INT2213,INT2204,INT2208
+@block Khối kiến thức theo nhóm ngành
+ELT1007|Nhập môn kỹ thuật công nghệ|2|
+ELT2032|Linh kiện điện tử|3|
+ELT2030|Kỹ thuật điện|3|
+ELT2040|Điện tử tương tự|3|ELT2030
+ELT2041|Điện tử số|3|
+ELT3102|Thực tập điện tử tương tự|2|ELT2040
+ELT3103|Thực tập điện tử số|2|ELT2041
+ELT3144|Xử lý tín hiệu số|4|ELT2035
+ELT3051|Kỹ thuật điều khiển|3|ELT2035
+ELT3290|Thiết kế số và vi xử lý|3|ELT2041
+ELT3240|Nhập môn hệ thống nhúng|3|INT1008,ELT2041
+@block Khối kiến thức ngành bắt buộc
+ELT3296|Kỹ thuật lập trình nâng cao|3|INT1008
+INT2213|Mạng máy tính|4|INT1008
+INT2291|Nhập môn công nghệ phần mềm|3|INT1008
+INT2211|Cơ sở dữ liệu|4|
+INT2214|Nguyên lý hệ điều hành|4|
+AIT2004|Cơ sở trí tuệ nhân tạo|3|INT2210
+ELT3047|Kiến trúc máy tính|3|INT1008,ELT3290
+ELT3297|Lập trình điều khiển thiết bị|3|INT1008,INT2214
+ELT3207|Cơ sở đo lường và điều khiển số|3|ELT2041,ELT3051
+INT2204|Lập trình hướng đối tượng|3|INT1008
+ELT3241|Các vấn đề hiện đại của Kỹ thuật Máy tính|2|
+ELT3298|Đồ án ngành Kỹ thuật máy tính|3|
+ELT4001|Thực tập ngành Kỹ thuật máy tính|3|
+@group Lựa chọn theo định hướng|12
+ELT3203|Thiết kế mạch tích hợp tương tự|3|ELT2040
+ELT3202|Thiết kế mạch tích hợp số|3|ELT2041
+ELT3294|Cơ sở chế tạo, đóng gói linh kiện vi điện tử|3|
+ELT3246|Lập trình DSP|3|INT1008,ELT3144
+ELT3293|Công nghệ vi cơ điện tử|3|
+ELT3291|Thiết kế hệ thống nhúng trên chip|3|ELT3240
+ELT3299|Công nghệ máy tính quang học|3|EPN1096,MAT1042
+AIT3017|Thiết kế phần cứng cho học sâu|3|
+ELT3244|IoT và ứng dụng|3|
+AIT3003|Khai phá và phân tích dữ liệu|3|MAT1101,INT2210
+ELT3292|Điều khiển logic và PLC|3|ELT3051
+INT3405|Học máy|3|MAT1101
+INT3412|Thị giác máy|3|INT2210
+ELT3077|Hệ thống robot thông minh|3|ELT3051
+ELT3097|Lập trình cho thiết bị di động|3|INT1008
+ELT3231|Kỹ thuật xử lý và truyền thông đa phương tiện|3|
+ELT3300|Nguyên lý truyền thông và mã hóa|3|
+ELT3295|Mạng không dây|3|INT2213
+INT3319|Điện toán đám mây|3|INT1008
+INT3306|Phát triển ứng dụng web|3|INT2204,INT2211
+INT3307|An toàn và an ninh mạng|3|INT2213
+INT3317|Thực hành an ninh mạng|3|INT2213
+@group Khối kiến thức bổ trợ|6
+UET1002|Kỹ năng khởi nghiệp|2|
+INT3103|Tối ưu hóa|3|
+PSY1050|Tâm lý học đại cương|2|
+INE1050|Kinh tế vi mô|3|
+INE1051|Kinh tế vĩ mô|3|
+HIS1056|Cơ sở văn hóa Việt Nam|3|
+HIS1053|Lịch sử văn minh thế giới|3|
+@thesis
+ELT4068|Đồ án tốt nghiệp|10|
+@thesis_alt 6
+ELT4007|Dự án ngành Kỹ thuật máy tính|4|

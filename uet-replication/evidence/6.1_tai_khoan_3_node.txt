@@ -1,0 +1,31 @@
+﻿=== M ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+=== S1 ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+=== S2 ===
++----------+------+-----------------------+
+| user     | host | plugin                |
++----------+------+-----------------------+
+| app_khoa | %    | mysql_native_password |
+| app_pdt  | %    | mysql_native_password |
+| app_sv   | %    | mysql_native_password |
+| proxymon | %    | mysql_native_password |
+| repl     | %    | caching_sha2_password |
++----------+------+-----------------------+
+

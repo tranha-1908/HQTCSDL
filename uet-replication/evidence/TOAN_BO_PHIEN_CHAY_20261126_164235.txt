@@ -1,0 +1,664 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126164235
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -NoSnap -To 7
+Process ID: 6084
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 0 - KIEM TRA TRUOC KHI CHAY
+========================================================================
+
+Docker dang duoc cap 7.6 GiB RAM (khuyen nghi >= 6 GiB)
+Cong host: OK
+Cong thuc diem 0.4/0.6: OK.
+Giai doan 0 xong.
+
+========================================================================
+GIAI DOAN 1 - DUNG LAI CUM (1 Master + 2 Slave + ProxySQL, GTID) VA NAP DU LIEU
+========================================================================
+
+
+
+
+
+
+NAME           IMAGE                     COMMAND                  SERVICE        CREATED              STATUS                        PORTS
+mysql-master   mysql:8.0                 "docker-entrypoint.s…"   mysql-master   About a minute ago   Up About a minute (healthy)   0.0.0.0:3307->3306/tcp, [::]:3307->3306/tcp
+mysql-slave1   mysql:8.0                 "docker-entrypoint.s…"   mysql-slave1   About a minute ago   Up About a minute (healthy)   0.0.0.0:3308->3306/tcp, [::]:3308->3306/tcp
+mysql-slave2   mysql:8.0                 "docker-entrypoint.s…"   mysql-slave2   About a minute ago   Up About a minute (healthy)   0.0.0.0:3309->3306/tcp, [::]:3309->3306/tcp
+proxysql       proxysql/proxysql:2.6.2   "proxysql -f --idle-…"   proxysql       About a minute ago   Up 44 seconds                 0.0.0.0:6032-6033->6032-6033/tcp, [::]:6032-6033->6032-6033/tcp
+=== M ===
++---------+
+| version |
++---------+
+| 8.0.46  |
++---------+
++-------------------------------+---------------+
+| Variable_name                 | Value         |
++-------------------------------+---------------+
+| binlog_format                 | ROW           |
+| enforce_gtid_consistency      | ON            |
+| gtid_mode                     | ON            |
+| log_bin                       | ON            |
+| read_only                     | OFF           |
+| replica_parallel_type         | LOGICAL_CLOCK |
+| replica_parallel_workers      | 4             |
+| replica_preserve_commit_order | ON            |
+| server_id                     | 1             |
+| super_read_only               | OFF           |
++-------------------------------+---------------+
+=== S1 ===
++---------+
+| version |
++---------+
+| 8.0.46  |
++---------+
++-------------------------------+---------------+
+| Variable_name                 | Value         |
++-------------------------------+---------------+
+| binlog_format                 | ROW           |
+| enforce_gtid_consistency      | ON            |
+| gtid_mode                     | ON            |
+| log_bin                       | ON            |
+| read_only                     | ON            |
+| replica_parallel_type         | LOGICAL_CLOCK |
+| replica_parallel_workers      | 4             |
+| replica_preserve_commit_order | ON            |
+| server_id                     | 2             |
+| super_read_only               | ON            |
++-------------------------------+---------------+
+=== S2 ===
++---------+
+| version |
++---------+
+| 8.0.46  |
++---------+
++-------------------------------+---------------+
+| Variable_name                 | Value         |
++-------------------------------+---------------+
+| binlog_format                 | ROW           |
+| enforce_gtid_consistency      | ON            |
+| gtid_mode                     | ON            |
+| log_bin                       | ON            |
+| read_only                     | ON            |
+| replica_parallel_type         | LOGICAL_CLOCK |
+| replica_parallel_workers      | 4             |
+| replica_preserve_commit_order | ON            |
+| server_id                     | 3             |
+| super_read_only               | ON            |
++-------------------------------+---------------+
+=== TRANG THAI S1 ===
+
+                  Source_Host: mysql-master
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 21806571
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+          Exec_Source_Log_Pos: 21806571
+        Seconds_Behind_Source: 0
+                Last_IO_Error: 
+               Last_SQL_Error: 
+            Executed_Gtid_Set: baddc2cb-e97d-11f1-926f-2ac031c0340d:1-111
+                Auto_Position: 1
+=== TRANG THAI S2 ===
+
+                  Source_Host: mysql-master
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 21806571
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+          Exec_Source_Log_Pos: 21806571
+        Seconds_Behind_Source: 0
+                Last_IO_Error: 
+               Last_SQL_Error: 
+            Executed_Gtid_Set: baddc2cb-e97d-11f1-926f-2ac031c0340d:1-111
+                Auto_Position: 1
+
+################ CHUP ANH [2.x] ################
+Chup: docker compose ps (3 MySQL + proxysql, healthy), binlog_format=ROW, gtid_mode=ON, super_read_only=ON o 2 Slave, trang thai 2 Slave (Yes/Yes, lag 0, Auto_Position=1).
+File luu: evidence\2.3_trang_thai_cum.txt, env_docker.txt, env_docker_info.txt
+
+========================================================================
+GIAI DOAN 2 - KIEM TRA VA CHUAN HOA DU LIEU DIEM (cong thuc 0,4 QT + 0,6 Thi)
+========================================================================
+=== M ===
++------------------+--------+
+| t                | n      |
++------------------+--------+
+| sinhvien         |  19484 |
+| lophocphan       |  11818 |
+| ketquahoctap     | 569601 |
+| khenthuongkyluat |    200 |
++------------------+--------+
+=== S1 ===
++------------------+--------+
+| t                | n      |
++------------------+--------+
+| sinhvien         |  19484 |
+| lophocphan       |  11818 |
+| ketquahoctap     | 569601 |
+| khenthuongkyluat |    200 |
++------------------+--------+
+=== S2 ===
++------------------+--------+
+| t                | n      |
++------------------+--------+
+| sinhvien         |  19484 |
+| lophocphan       |  11818 |
+| ketquahoctap     | 569601 |
+| khenthuongkyluat |    200 |
++------------------+--------+
+So dong lech cong thuc 0,4/0,6 truoc khi chuan hoa: 0 (ky vong: xap xi so dong diem F cu)
+
++----------------------+
+| lech_cong_thuc_04_06 |
++----------------------+
+|                    0 |
++----------------------+
++---------------+
+| lech_diem_chu |
++---------------+
+|             0 |
++---------------+
++-------+-------------+
+| so_F  | ty_le_F_pct |
++-------+-------------+
+| 22877 |        4.02 |
++-------+-------------+
+
++---------+---------+------+-------+---------+
+| DiemChu | DiemHe4 | tu   | den   | so_dong |
++---------+---------+------+-------+---------+
+| A+      |    4.00 | 9.00 | 10.00 |   45500 |
+| A       |    3.70 | 8.50 |  8.99 |   50966 |
+| B+      |    3.50 | 8.00 |  8.49 |   73611 |
+| B       |    3.00 | 7.00 |  7.99 |  182561 |
+| C+      |    2.50 | 6.50 |  6.99 |   78451 |
+| C       |    2.00 | 5.50 |  6.49 |   91913 |
+| D+      |    1.50 | 5.00 |  5.49 |   17038 |
+| D       |    1.00 | 4.40 |  4.99 |    6684 |
+| F       |    0.00 | 1.60 |  3.40 |   22877 |
++---------+---------+------+-------+---------+
+
+=== M ===
++----------------------------+------------+
+| Table                      | Checksum   |
++----------------------------+------------+
+| uet_studentdb.ketquahoctap | 1154855130 |
++----------------------------+------------+
++---------+-------+
+| so_dong | so_F  |
++---------+-------+
+|  569601 | 22877 |
++---------+-------+
+=== S1 ===
++----------------------------+------------+
+| Table                      | Checksum   |
++----------------------------+------------+
+| uet_studentdb.ketquahoctap | 1154855130 |
++----------------------------+------------+
++---------+-------+
+| so_dong | so_F  |
++---------+-------+
+|  569601 | 22877 |
++---------+-------+
+=== S2 ===
++----------------------------+------------+
+| Table                      | Checksum   |
++----------------------------+------------+
+| uet_studentdb.ketquahoctap | 1154855130 |
++----------------------------+------------+
++---------+-------+
+| so_dong | so_F  |
++---------+-------+
+|  569601 | 22877 |
++---------+-------+
+
+
+################ CHUP ANH [3.4] ################
+Chup: so dong 3 node (569.601), phan bo diem co F (~4%), lech_cong_thuc=0 va lech_diem_chu=0, CHECKSUM 3 node giong nhau.
+Thu cong: cap nhat ERD + file DDL cho bang LichSuDiem tu evidence\4.1_lichsudiem_ddl.txt (muc 3.2) va chup ERD moi.
+
+========================================================================
+GIAI DOAN 3 - CAI TRIGGER, INDEX, PROCEDURE LEN MASTER (tu nhan ban sang Slave)
+========================================================================
+
+
+
+
+
+
+
+=== M ===
++------------+
+| so_trigger |
++------------+
+|          3 |
++------------+
++--------+
+| so_ham |
++--------+
+|      2 |
++--------+
++--------------+
+| so_procedure |
++--------------+
+|            4 |
++--------------+
++--------------+
+| so_index_idx |
++--------------+
+|            7 |
++--------------+
+=== S1 ===
++------------+
+| so_trigger |
++------------+
+|          3 |
++------------+
++--------+
+| so_ham |
++--------+
+|      2 |
++--------+
++--------------+
+| so_procedure |
++--------------+
+|            4 |
++--------------+
++--------------+
+| so_index_idx |
++--------------+
+|            7 |
++--------------+
+=== S2 ===
++------------+
+| so_trigger |
++------------+
+|          3 |
++------------+
++--------+
+| so_ham |
++--------+
+|      2 |
++--------+
++--------------+
+| so_procedure |
++--------------+
+|            4 |
++--------------+
++--------------+
+| so_index_idx |
++--------------+
+|            7 |
++--------------+
+
+################ CHUP ANH [3.3 / 4.x] ################
+Chup: (1) so trigger=3, ham=2, procedure=4 giong nhau o 3 node.
+(2) Mo evidence\3.3_indexes_output.txt, chup cac doan EXPLAIN TRUOC va SAU khi tao index (cot key, rows).
+(3) Mo evidence\4.2_procedures_output.txt neu can chup ket qua test trong file 05.
+
+Da cap nhat dump chuan data\uet_studentdb.sql: 33104634 bytes
+-- MySQL dump 10.13  Distrib 8.0.46, for Linux (x86_64)
+--
+-- Host: localhost    Database: uet_studentdb
+-- ------------------------------------------------------
+-- Server version	8.0.46
+
+========================================================================
+GIAI DOAN 4 - BO TEST TRIGGER (03_test_triggers.sql: khoi 0, A, B, C, D, D2)
+========================================================================
+
+WARNING: Bo test da thay doi du lieu ketquahoctap (kiem tra file test co tu hoan lai khong).
+Sau test: lech_cong_thuc = 1 ; checksum truoc/sau: [uet_studentdb.ketquahoctap	1154855130] / [uet_studentdb.ketquahoctap	1822431993]
++---------+---------+------+-------+---------+
+| DiemChu | DiemHe4 | tu   | den   | so_dong |
++---------+---------+------+-------+---------+
+| A+      |    4.00 | 9.00 | 10.00 |   45500 |
+| A       |    3.70 | 8.50 |  8.99 |   50966 |
+| B+      |    3.50 | 8.00 |  8.49 |   73611 |
+| B       |    3.00 | 7.00 |  7.99 |  182561 |
+| C+      |    2.50 | 6.50 |  6.99 |   78451 |
+| C       |    2.00 | 5.50 |  6.49 |   91913 |
+| D+      |    1.50 | 5.00 |  5.49 |   17038 |
+| D       |    1.00 | 4.40 |  4.99 |    6684 |
+| F       |    0.00 | 1.60 |  3.40 |   22877 |
++---------+---------+------+-------+---------+
++----------------+
+| lech_cong_thuc |
++----------------+
+|              0 |
++----------------+
++--------------+
+| so_dong_lech |
++--------------+
+|            0 |
++--------------+
++-------+------+------+
+| d     | chu  | he4  |
++-------+------+------+
+|  3.99 | F    | 0.00 |
+|  4.00 | D    | 1.00 |
+|  4.99 | D    | 1.00 |
+|  5.00 | D+   | 1.50 |
+|  7.99 | B    | 3.00 |
+|  8.00 | B+   | 3.50 |
+|  8.49 | B+   | 3.50 |
+|  8.50 | A    | 3.70 |
+|  8.99 | A    | 3.70 |
+|  9.00 | A+   | 4.00 |
+| 10.00 | A+   | 4.00 |
++-------+------+------+
++----------+-----------+-------------+---------+---------+
+| MSSV     | MaLHP     | DiemTongKet | DiemChu | DiemHe4 |
++----------+-----------+-------------+---------+---------+
+| 22020001 | AIT2004 5 |        5.64 | C       |    2.00 |
++----------+-----------+-------------+---------+---------+
++----------+-----------+-------------+---------+---------+
+| MSSV     | MaLHP     | DiemTongKet | DiemChu | DiemHe4 |
++----------+-----------+-------------+---------+---------+
+| 22020001 | AIT2004 5 |        8.70 | A       |    3.70 |
++----------+-----------+-------------+---------+---------+
++------+----------+-----------+-----------+------------+------------+-------------+----------------+-----------------+------------+-------------+----------------+---------------------+
+| MaLS | MSSV     | MaLHP     | DiemQT_Cu | DiemQT_Moi | DiemThi_Cu | DiemThi_Moi | DiemTongKet_Cu | DiemTongKet_Moi | DiemChu_Cu | DiemChu_Moi | NguoiSua       | ThoiGian            |
++------+----------+-----------+-----------+------------+------------+-------------+----------------+-----------------+------------+-------------+----------------+---------------------+
+|    1 | 22020001 | AIT2004 5 |      6.37 |       6.37 |       5.16 |        5.16 |           5.64 |            8.70 | C          | A           | root@localhost | 2026-11-26 16:44:22 |
++------+----------+-----------+-----------+------------+------------+-------------+----------------+-----------------+------------+-------------+----------------+---------------------+
++----------+--------------+-----------+
+| hoc_phan | lop_hoc_phan | sinh_vien |
++----------+--------------+-----------+
+| RBE3056  | RBE3056 1    | 24020919  |
++----------+--------------+-----------+
+ERROR 1644 (45000) at line 46: Chua dat mon tien quyet cua hoc phan RBE3056
+
+################ CHUP ANH [4.1] ################
+Chup TUNG KHOI 0, A, B, C, D, D2 (bam Space de lat trang khi xem lai: Get-Content evidence\4.1_test_triggers.txt -Encoding UTF8 | Out-Host -Paging).
+Khoi 0 phai cho lech_cong_thuc = 0. Neu co khoi bao loi bat thuong hoac checksum bi doi, dan ket qua cho minh truoc khi chay tiep.
+
+========================================================================
+GIAI DOAN 5 - MUC 5.1: DONG BO DDL / DML / CASCADE DELETE
+========================================================================
+
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [5.1-a DDL] ################
+Chup ket qua 3 node: co 3 bang t_cha/t_con/t_log, trigger trg_t_con_ad, DELETE_RULE=CASCADE, cot ghi_chu (ALTER) o ca 3 node.
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [5.1-b DML] ################
+Chup: t_cha co 2 dong (dong 1 da sua), t_con 3 dong, t_log 0 dong, giong nhau o 3 node.
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [5.1-c xoa truc tiep] ################
+Chup: t_con con 10,11; t_log co DUNG 1 dong "trigger xoa con 12" o ca 3 node (trigger chay).
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [5.1-d xoa cascade] ################
+Chup: t_cha con dong 2; t_con RONG (da xoa day chuyen); t_log VAN CHI 1 dong (trigger KHONG chay khi xoa cascade). Ca 3 node giong nhau.
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+(3 node deu rong = DROP cung dong bo)
+
+========================================================================
+GIAI DOAN 6 - MUC 5.2: TRIGGER VA STORED PROCEDURE TREN CUM
+========================================================================
+
+Ban ghi mau: 22020001 | ELT2040 1 | QT=7.01 | Thi goc=8.11
+KY VONG: Thi=0 -> TongKet 2.80 (F / 0.00) | Thi=10 -> TongKet 8.80 (A / 3.70) | Thi goc -> 7.67
+##### TRUOC KHI CALL
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+##### SAU CALL (Thi=0)
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+
+################ CHUP ANH [5.2.1-a] ################
+Chup: TRUOC va SAU CALL (Thi=0): DiemTongKet=2.80, DiemChu F, DiemHe4 0.00, so_dong_log tang dung 1 va BANG NHAU o 3 node; dong lichsudiem moi.
++------------------+----------+-------------+-----------+-------------+---------------------------------------------------------------------+
+| Log_name         | Pos      | Event_type  | Server_id | End_log_pos | Info                                                                |
++------------------+----------+-------------+-----------+-------------+---------------------------------------------------------------------+
+| mysql-bin.000003 | 21826136 | Gtid        |         1 |    21826215 | SET @@SESSION.GTID_NEXT= 'baddc2cb-e97d-11f1-926f-2ac031c0340d:159' |
+| mysql-bin.000003 | 21826215 | Query       |         1 |    21826299 | BEGIN                                                               |
+| mysql-bin.000003 | 21826299 | Table_map   |         1 |    21826389 | table_id: 128 (uet_studentdb.ketquahoctap)                          |
+| mysql-bin.000003 | 21826389 | Table_map   |         1 |    21826493 | table_id: 149 (uet_studentdb.lichsudiem)                            |
+| mysql-bin.000003 | 21826493 | Update_rows |         1 |    21826589 | table_id: 128                                                       |
+| mysql-bin.000003 | 21826589 | Write_rows  |         1 |    21826691 | table_id: 149 flags: STMT_END_F                                     |
+| mysql-bin.000003 | 21826691 | Xid         |         1 |    21826722 | COMMIT /* xid=2279452 */                                            |
++------------------+----------+-------------+-----------+-------------+---------------------------------------------------------------------+
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| binlog_format | ROW   |
++---------------+-------+
+
+
+
+################ CHUP ANH [5.2.2 binlog] ################
+Chup: chuoi su kien Gtid, Query(BEGIN), Table_map ketquahoctap, Table_map lichsudiem, Update_rows, Write_rows, Xid COMMIT (khong co lenh CALL), binlog_format=ROW, va Slave1 van CO trigger nhung log khong bi nhan doi.
+
+##### SAU CALL (Thi=10)
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+################ CHUP ANH [5.2.1-b] ################
+Chup: SAU CALL (Thi=10): DiemTongKet=8.80 (A / 3.70); so_dong_log = 2, bang nhau o 3 node.
+
+
+##### SAU KHI HOAN LAI DIEM GOC
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+Da hoan lai dung diem goc.
+
+################ CHUP ANH [5.2.1-c] ################
+Chup: loi ERROR 1644 (45000) "Khong co ghi ket qua..." va ket qua sau khi hoan lai diem goc (so_dong_log = 3, giong nhau o 3 node).
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
+
+
+################ CHUP ANH [5.2.3 tan SV] ################
+Chup: CALL thanh cong + sinh vien co o 3 node; goi lan 2 bao ERROR 1062 (so_dong van = 1 o 3 node); lop khong ton tai bao ERROR 1452.
+
+=== M ===
+
+=== S1 ===
+
+=== S2 ===
+
++---------+---------------------------------------+----------+--------+---------+-------------+---------+---------+
+| MaHP    | TenHP                                 | SoTinChi | DiemQT | DiemThi | DiemTongKet | DiemChu | DiemHe4 |
++---------+---------------------------------------+----------+--------+---------+-------------+---------+---------+
+| AIT2004 | Cơ sở trí tuệ nhân tạo                |        3 |   6.37 |    5.16 |        8.70 | A       |    3.70 |
+| ELT3047 | Kiến trúc máy tính                    |        3 |   5.98 |    5.79 |        5.87 | C       |    2.00 |
+| ELT3293 | Công nghệ vi cơ điện tử               |        3 |   7.38 |    6.32 |        6.74 | C+      |    2.50 |
+| INT2211 | Cơ sở dữ liệu                         |        4 |   6.44 |    5.46 |        5.85 | C       |    2.00 |
+| INT2291 | Nhập môn công nghệ phần mềm           |        3 |   6.22 |    7.07 |        6.73 | C+      |    2.50 |
+| INT3412 | Thị giác máy                          |        3 |   5.58 |    6.64 |        6.22 | C       |    2.00 |
++---------+---------------------------------------+----------+--------+---------+-------------+---------+---------+
++------------+--------------+
+| gpa_hoc_ky | cpa_tich_luy |
++------------+--------------+
+|       2.43 |         2.00 |
++------------+--------------+
+Master = Slave1 ? True
+Master = Slave2 ? True
+
+################ CHUP ANH [5.2.4 bang diem] ################
+Chup: bang diem hoc ky + GPA/CPA va hai dong "Master = Slave1/2 ? True".
++----------+---------------------------------+--------------------+------+---------------+
+| MSSV     | HoTen                           | MaLop              | CPA  | TinChiChuaDat |
++----------+---------------------------------+--------------------+------+---------------+
+| 25021835 | Lý Hoàng Xuân Tùng              | QH-2025-I/CQ-I-CS4 | 1.23 |            10 |
+| 25020453 | Lê Mai Thủy                     | QH-2025-I/CQ-I-CS2 | 1.26 |             4 |
+| 25020523 | Phạm Lan Diễm Vân               | QH-2025-I/CQ-E-MS  | 1.28 |             5 |
+| 25022713 | Bùi Văn Bách                    | QH-2025-I/CQ-I-IA2 | 1.29 |            15 |
+| 24023404 | Đặng Bá Dương                   | QH-2024-I/CQ-M-AT1 | 1.33 |             6 |
+| 24023668 | Nguyễn Hoài Anh                 | QH-2024-I/CQ-I-CS1 | 1.33 |            12 |
+| 24020999 | Trần Văn Kiên                   | QH-2024-I/CQ-A-AI1 | 1.33 |            12 |
+| 25021721 | Lê Bá Đạt                       | QH-2025-I/CQ-I-IS2 | 1.36 |             2 |
+| 25023422 | Nguyễn Văn Thành                | QH-2025-I/CQ-I-IT4 | 1.37 |             7 |
+| 24024020 | Nguyễn Văn Hoàng                | QH-2024-I/CQ-M-MT3 | 1.38 |            18 |
+| 25021965 | Lê Thị Mai                      | QH-2025-I/CQ-I-IA1 | 1.38 |            10 |
+So dong ket qua: Master 1523 | Slave1 1523 | Slave2 1523
+Giong nhau: M=S1 True ; M=S2 True
+Thoi gian (s): Master 6.04 | Slave1 6.01 | Slave2 5.86
+
+################ CHUP ANH [5.2.5 canh bao] ################
+Chup: 14 dong dau danh sach canh bao (TinChiChuaDat khac 0), so dong + giong nhau o 3 node + thoi gian chay.
+
+
+========================================================================
+GIAI DOAN 7 - MUC 5.3: TINH TOAN VEN VA DO SAN SANG
+========================================================================
+
+##### MOC 1: truoc khi dung SQL thread (Slave1)
+
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 21829388
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+          Exec_Source_Log_Pos: 21829388
+        Seconds_Behind_Source: 0
+
+
+
+
+
+
+##### MOC 2: SQL thread dang dung
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 21830943
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: No
+          Exec_Source_Log_Pos: 21829388
+        Seconds_Behind_Source: NULL
+
+
+
+
+################ CHUP ANH [5.3-a moc 1+2] ################
+Chup MOC 1 va MOC 2: khi dung, Read_Source_Log_Pos TANG con Exec_Source_Log_Pos DUNG YEN, Replica_SQL_Running=No, Slave1 co 0 dong, Slave2 va Master co 5 dong.
+
+##### MOC 3: sau khi bat lai
+              Source_Log_File: mysql-bin.000003
+          Read_Source_Log_Pos: 21830943
+        Relay_Source_Log_File: mysql-bin.000003
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+          Exec_Source_Log_Pos: 21830943
+        Seconds_Behind_Source: 0
+
+
+################ CHUP ANH [5.3-a moc 3] ################
+Chup MOC 3: Exec_Source_Log_Pos = Read_Source_Log_Pos, lag 0, Slave1 bat kip du 5 dong.
+
+
+
+
+################ CHUP ANH [5.3-b super_read_only] ################
+Chup: read_only=ON, super_read_only=ON va hai loi ERROR 1290 o Slave1, Slave2.
+
+##### MASTER DA DUNG
+
+           Replica_IO_Running: Connecting
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: NULL
+                Last_IO_Error: Error reconnecting to source 'repl@mysql-master:3306'. This was attempt 1/86400, with a delay of 60
+seconds between attempts. Message: Can't connect to MySQL server on 'mysql-master:3306' (111)
+
+
+################ CHUP ANH [5.3-c SPOF (Master dung)] ################
+Chup: Slave van SELECT duoc (5 dong); Replica_IO_Running=Connecting + Last_IO_Error mat ket noi; INSERT vao Slave van loi 1290 => khong con node nao ghi duoc (SPOF).
+##### MASTER DA BAT LAI
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: 0
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+        Seconds_Behind_Source: 0
+
+
+################ CHUP ANH [5.3-c Master bat lai] ################
+Chup: 2 Slave tro lai Yes/Yes, lag 0; du lieu khong mat (5 dong).
+
+
+HOAN TAT. Nhat ky: D:\HQTCSDL\uet-replication\evidence\TOAN_BO_PHIEN_CHAY_20261126_164235.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261126164659
+**********************

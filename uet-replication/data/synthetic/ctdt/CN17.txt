@@ -1,0 +1,57 @@
+ten: Kỹ thuật Robot
+tong: 150
+@include _base_cntt
+@drop FLF1108,INT2215,INT2211,INT2212,INT1050,INT2214,INT2213,INT2204,INT2208
+@block Khối kiến thức theo nhóm ngành
+ELT1007|Nhập môn kỹ thuật công nghệ|2|
+ELT2201|Nguyên lý Kỹ thuật điện tử|3|EPN1096
+ELT3134|Thực tập Kỹ thuật điện tử|2|ELT2201
+ELT3144|Xử lý tín hiệu số|4|ELT2035
+ELT3051|Kỹ thuật điều khiển|3|ELT2035
+ELT3290|Thiết kế số và vi xử lý|3|
+ELT3240|Nhập môn hệ thống nhúng|3|
+RBE2001|Vẽ kỹ thuật|2|
+RBE3002|Gia công và thiết kế CAD/CAM/CAE|2|RBE2001
+RBE2031|Toán ứng dụng trong Kỹ thuật Robot|2|MAT1093
+ELT3295|Mạng không dây|3|
+RBE1001|Trải nghiệm và khám phá về Robot|2|
+@block Khối kiến thức ngành bắt buộc
+RBE3017|Lập trình Robot với ROS|3|INT1008
+RBE2021|Thực hành Thiết kế và xây dựng Robot 1|2|RBE2001
+RBE2022|Thực hành Thiết kế và xây dựng Robot 2|2|ELT3051
+RBE2003|Động học và động lực học|3|
+RBE3012|Các cơ cấu chấp hành Robot|3|
+RBE3013|Các cơ cấu truyền động|3|
+RBE3050|Cơ học và kết cấu Robot|3|
+RBE3042|Cảm biến và Đo lường cho Robot|3|
+ELT3292|Điều khiển logic và PLC|3|ELT3051
+RBE3015|Xử lý ảnh và thị giác Robot|3|
+AIT2004|Cơ sở trí tuệ nhân tạo|3|
+RBE3030|An toàn lao động và môi trường công nghiệp|2|
+RBE3051|Cơ học hệ nhiều vật|2|
+RBE3052|Đồ án ngành Kỹ thuật robot|3|
+RBE4004|Thực tập ngành kỹ thuật Robot|3|
+@group Lựa chọn theo định hướng|12
+RBE3053|Tương tác người - Robot|3|RBE3015
+ELT3996|Điện tử công suất và điều khiển|3|ELT2201
+RBE3054|Mạng truyền thông công nghiệp và điều khiển phân tán|3|
+RBE3016|Thiết kế kiểu dáng công nghiệp|3|
+RBE3057|Các vấn đề hiện đại trong Kỹ thuật Robot|2|
+RBE3055|Hệ thống sản xuất tích hợp máy tính (CIM)|3|
+RBE3056|Học máy ứng dụng|3|AIT2004
+RBE3046|Khoa học nhận thức|3|INT2210
+RBE3047|Giải thuật cho robot thông minh|3|
+RBE3045|Robot phân tán|3|RBE3051
+RBE3043|Các thuật toán thích nghi|3|INT2210
+@group Khối kiến thức bổ trợ|6
+UET1002|Kỹ năng khởi nghiệp|2|
+INT3103|Tối ưu hóa|3|
+PSY1050|Tâm lý học đại cương|2|
+INE1050|Kinh tế vi mô|3|
+INE1051|Kinh tế vĩ mô|3|
+HIS1056|Cơ sở văn hóa Việt Nam|3|
+HIS1053|Lịch sử văn minh thế giới|3|
+@thesis
+RBE4001|Đồ án tốt nghiệp|10|
+@thesis_alt 6
+RBE4003|Dự án ngành kỹ thuật robot|4|

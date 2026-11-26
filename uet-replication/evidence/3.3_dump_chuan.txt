@@ -1,0 +1,6 @@
+﻿File: data\uet_studentdb.sql
+Kich thuoc (bytes): 33104634
+SHA256: 11D59AD13F9ED463E56A1686A0C963C6214A36027C56550CFCB9CCA42A0D6B1B
+So dong ketquahoctap tren Master: 569601
+Cong thuc: ROUND(0.4 * DiemQT + 0.6 * DiemThi, 2)
+GTID_PURGED: khong co

@@ -1,0 +1,4 @@
+pymysql
+cryptography
+matplotlib
+pandas

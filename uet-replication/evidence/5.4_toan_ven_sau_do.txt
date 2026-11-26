@@ -1,0 +1,28 @@
+﻿bench_lag       : 27200 dong (ky vong 27.000 = 3 x (1.000+3.000+5.000))
+lichsudiem      : 17978 dong (do 3 lan update 3.000: moi lan sua + khoi phuc, ~18.000)
+lech cong thuc  : 1 (ky vong 0)
+=== M ===
++----------------------------+------------+
+| Table                      | Checksum   |
++----------------------------+------------+
+| uet_studentdb.ketquahoctap | 1822431993 |
+| uet_studentdb.lichsudiem   | 1198255043 |
+| uet_studentdb.bench_lag    |   87425714 |
++----------------------------+------------+
+=== S1 ===
++----------------------------+------------+
+| Table                      | Checksum   |
++----------------------------+------------+
+| uet_studentdb.ketquahoctap | 1822431993 |
+| uet_studentdb.lichsudiem   | 1198255043 |
+| uet_studentdb.bench_lag    |   87425714 |
++----------------------------+------------+
+=== S2 ===
++----------------------------+------------+
+| Table                      | Checksum   |
++----------------------------+------------+
+| uet_studentdb.ketquahoctap | 1822431993 |
+| uet_studentdb.lichsudiem   | 1198255043 |
+| uet_studentdb.bench_lag    |   87425714 |
++----------------------------+------------+
+

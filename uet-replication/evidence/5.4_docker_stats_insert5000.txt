@@ -1,0 +1,55 @@
+﻿20:49:02
+NAME           CPU %     MEM USAGE / LIMIT
+proxysql       0.85%     15.64MiB / 7.603GiB
+mysql-slave2   118.15%   602.4MiB / 7.603GiB
+mysql-master   53.40%    457.8MiB / 7.603GiB
+mysql-slave1   28.68%    634.8MiB / 7.603GiB
+20:49:04
+NAME           CPU %     MEM USAGE / LIMIT
+proxysql       1.05%     15.86MiB / 7.603GiB
+mysql-slave2   150.35%   601.9MiB / 7.603GiB
+mysql-master   169.49%   460.2MiB / 7.603GiB
+mysql-slave1   140.90%   634.9MiB / 7.603GiB
+20:49:06
+NAME           CPU %     MEM USAGE / LIMIT
+proxysql       1.03%     15.99MiB / 7.603GiB
+mysql-slave2   135.22%   602.4MiB / 7.603GiB
+mysql-master   52.64%    461.1MiB / 7.603GiB
+mysql-slave1   133.87%   635.2MiB / 7.603GiB
+20:49:09
+NAME           CPU %     MEM USAGE / LIMIT
+proxysql       0.77%     16.01MiB / 7.603GiB
+mysql-slave2   130.09%   602.9MiB / 7.603GiB
+mysql-master   4.71%     461.1MiB / 7.603GiB
+mysql-slave1   138.61%   637.8MiB / 7.603GiB
+20:49:11
+NAME           CPU %     MEM USAGE / LIMIT
+proxysql       0.86%     16.11MiB / 7.603GiB
+mysql-slave2   131.68%   602.8MiB / 7.603GiB
+mysql-master   4.85%     460.4MiB / 7.603GiB
+mysql-slave1   130.34%   635.4MiB / 7.603GiB
+20:49:13
+NAME           CPU %     MEM USAGE / LIMIT
+proxysql       0.89%     15.86MiB / 7.603GiB
+mysql-slave2   132.43%   603.8MiB / 7.603GiB
+mysql-master   1.10%     460.4MiB / 7.603GiB
+mysql-slave1   131.24%   636.6MiB / 7.603GiB
+20:49:15
+NAME           CPU %     MEM USAGE / LIMIT
+proxysql       0.92%     15.86MiB / 7.603GiB
+mysql-slave2   139.65%   603.9MiB / 7.603GiB
+mysql-master   8.58%     460.6MiB / 7.603GiB
+mysql-slave1   134.14%   636.7MiB / 7.603GiB
+20:49:17
+NAME           CPU %     MEM USAGE / LIMIT
+proxysql       0.94%     15.64MiB / 7.603GiB
+mysql-slave2   132.38%   604.3MiB / 7.603GiB
+mysql-master   0.66%     460.6MiB / 7.603GiB
+mysql-slave1   131.78%   636.9MiB / 7.603GiB
+20:49:19
+NAME           CPU %     MEM USAGE / LIMIT
+proxysql       0.78%     15.43MiB / 7.603GiB
+mysql-slave2   132.46%   604MiB / 7.603GiB
+mysql-master   0.65%     460.6MiB / 7.603GiB
+mysql-slave1   135.62%   641.4MiB / 7.603GiB
+20:49:21

@@ -1,0 +1,102 @@
+Mã chương trình
+24I/CQ-CNTT
+Tổng tín chỉ
+136
+Tên chương trình
+Công nghệ thông tin
+GPA tối thiểu
+2.00
+Số TT	Mã Học phần	Học phần	Học phần tiên quyết	Số tín chỉ	Bắt buộc
+Khối kiến thức chung
+0
+1	PHI1002	Chủ nghĩa xã hội khoa học		2	
+2	PEC1008	Kinh tế chính trị Mác - Lênin	PHI1006	2	
+3	HIS1001	Lịch sử Đảng Cộng sản Việt Nam		2	
+4	THL1057	Nhà nước và pháp luật đại cương		2	
+5	FLF1107	Tiếng Anh B1		5	
+6	FLF1108	Tiếng Anh B2		5	
+7	INT1009	Tin học cơ sở		3	
+8	PHI1006	Triết học Mác - Lênin		3	
+9	POL1001	Tư tưởng Hồ Chí Minh		2	
+Khối kiến thức theo khối ngành
+0
+1	INT2210	Cấu trúc dữ liệu và giải thuật	INT1008	4	
+2	ELT2035	Tín hiệu và hệ thống	MAT1041, MAT1041	3	
+3	MAT1101	Xác suất thống kê	MAT1041,MAT1041	3	
+Khối kiến thức định hướng chuyên sâu
+Lựa chọn 34 tín trong các tín không bắt buộc
+1	INT3307	An toàn và an ninh mạng	INT2213	3	-
+2	INT3506	Các hệ thống thương mại điện tử	INT1009	3	-
+3	INT3402	Chương trình dịch	INT2210	3	-
+4	INT3509	Dự án		4	-
+5	INT3319	Điện toán đám mây	INT1008	3	-
+6	INT3202	Hệ quản trị cơ sở dữ liệu	INT2211	3	-
+7	INT3405	Học máy	MAT1101	3	-
+8	INT3209	Khai phá dữ liệu	INT2211	3	-
+9	INT3501	Khoa học dịch vụ	INT2211	3	-
+10	INT4050	Khóa luận tốt nghiệp		7	-
+11	INT3117	Kiểm thử và đảm bảo chất lượng phần mềm	INT2204	3	-
+12	INT3505	Kiến trúc hướng dịch vụ	INT2204	3	-
+13	INT3105	Kiến trúc phần mềm	INT2204	3	-
+14	INT3229	Kỹ thuật và công nghệ dữ liệu lớn	INT2211	4	-
+15	INT3304	Lập trình mạng	INT2213	3	-
+16	INT3108	Lập trình nhúng và thời gian thực	INT2215	3	-
+17	INT3303	Mạng không dây	INT2213	3	-
+18	INT3230	Mật mã và an toàn thông tin	INT1050	4	-
+19	INT 2020	Phân tích thiết kế các hệ thống thông tin		3	-
+20	INT3110	Phân tích và thiết kế hướng đối tượng	INT2204	3	-
+21	INT3120	Phát triển ứng dụng di động	INT2204	3	-
+22	INT3323	Phát triển ứng dụng Internet of Things	INT2204,INT2213	3	-
+23	INT3306	Phát triển ứng dụng Web	INT2204,INT2211	3	-
+24	INT3106	Phương pháp hình thức	INT1050	3	-
+25	INT3111	Quản lý dự án phần mềm	INT2208	3	-
+26	INT3310	Quản trị mạng	INT2213	3	-
+27	INT3115	Thiết kế giao diện người dùng	INT2204	3	-
+28	INT3228	Thiết kế và phân tích thực nghiệm	MAT1101	4	-
+29	INT3109	Thu thập và phân tích yêu cầu	INT2208	3	-
+30	INT3301	Thực hành hệ điều hành mạng	INT1008	3	-
+31	INT3422	Tin học y tế	INT2215	3	-
+32	INT3423	Tin sinh học ứng dụng	INT2215	3	-
+33	INT3225	Trí tuệ kinh doanh	INT2211	4	-
+34	INT3305	Truyền thông đa phương tiện	INT2213	3	-
+35	INT3404	Xử lý ảnh	INT2210	3	-
+36	INT3406	Xử lý ngôn ngữ tự nhiên	INT2210	3	-
+Khối kiến thức theo nhóm ngành
+0
+1	INT2211	Cơ sở dữ liệu		4	
+2	INT2208	Công nghệ phần mềm	INT1008	3	
+3	INT2212	Kiến trúc máy tính	INT1009	4	
+4	INT2204	Lập trình hướng đối tượng	INT1008	3	
+5	INT2215	Lập trình nâng cao	INT1008	4	
+6	INT2213	Mạng máy tính	INT1008	4	
+7	INT2214	Nguyên lý hệ điều hành	INT2212	4	
+8	INT1050	Toán học rời rạc		4	
+Khối kiến thức ngành
+0
+1	INT3507	Các vấn đề hiện đại của Công nghệ thông tin	INT1009	3	
+2	INT3508	Thực tập chuyên ngành	INT1009	3	
+3	INT3401	Trí tuệ nhân tạo	INT2210	3	
+4	INT3132	Dự án công nghệ	INT2215	3	-
+5	INT3131	Dự án khoa học	INT2215	3	-
+Khối kiến thức theo lĩnh vực
+0
+1	MAT1093	Đại số		4	
+2	MAT1041	Giải tích 1		4	
+3	MAT1042	Giải tích 2	MAT1041	4	
+4	INT1008	Nhập môn lập trình		3	
+5	EPN1095	Vật lý đại cương 1		2	
+6	EPN1096	Vật lý đại cương 2	EPN1095	2	
+Khối kiến thức bổ trợ
+1	UET1002	Kỹ năng khởi nghiệp		2	-
+2	BSA2002	Nguyên lý marketing		3	-
+3	INT3102	Phương pháp tính	MAT1042,MAT1093	3	-
+4	INT3418	Thuật toán nâng cao và ứng dụng	INT2210	3	-
+5	INT 3103	Tối ưu hóa		3	-
+Khối kiến thức Giáo dục Quốc phòng - An ninh
+1	GDQPAN	Giáo dục quốc phòng - an ninh		8	-
+Khối kiến thức Giáo dục thể chất
+1	PES 1003	Giáo dục thể chất cơ bản		1	
+2	PES1001	Giáo dục thể chất 1		2	-
+3	PES1002	Giáo dục thể chất 2		2	-
+Khối Kỹ năng bổ trợ chung
+1	KNBT1001	Kỹ năng bổ trợ

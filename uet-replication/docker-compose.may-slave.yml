@@ -1,0 +1,39 @@
+# MAY B (Slave). Dung cung file .env voi may A (dien MASTER_HOST_IP = dia chi IPv4 cua may A).
+#   docker compose -f docker-compose.may-slave.yml up -d       (hai_may.ps1 -Role Slave tu goi)
+name: uet-hai-may-slave
+
+services:
+  mysql-slave-b:
+    image: ${MYSQL_IMAGE:-mysql:8.0}
+    container_name: mysql-slave-b
+    hostname: mysql-slave-b
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+      SERVER_ID: ${SLAVE_SERVER_ID:-2}
+      MYSQLD_ARGS: >-
+        --character-set-server=utf8mb4
+        --lower-case-table-names=1
+        --log-bin=mysql-bin
+        --binlog-format=ROW
+        --gtid-mode=ON
+        --enforce-gtid-consistency=ON
+        --log-replica-updates=ON
+        --max-connections=500
+        --innodb-buffer-pool-size=${INNODB_BUFFER_POOL_SIZE:-512M}
+        --replica-parallel-type=LOGICAL_CLOCK
+        --replica-parallel-workers=${BASE_PARALLEL_WORKERS:-0}
+        --replica-preserve-commit-order=ON
+    command: ["sh", "-c", "exec docker-entrypoint.sh mysqld --server-id=$$SERVER_ID $$MYSQLD_ARGS"]
+    ports: ["${SLAVE1_PORT:-3307}:3306"]
+    volumes: ["slave-data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+
+volumes:
+  slave-data:

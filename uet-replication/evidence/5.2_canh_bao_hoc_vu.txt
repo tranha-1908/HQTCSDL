@@ -1,0 +1,17 @@
+﻿+----------+---------------------------------+--------------------+------+---------------+
+| MSSV     | HoTen                           | MaLop              | CPA  | TinChiChuaDat |
++----------+---------------------------------+--------------------+------+---------------+
+| 25021835 | Lý Hoàng Xuân Tùng              | QH-2025-I/CQ-I-CS4 | 1.23 |            10 |
+| 25020453 | Lê Mai Thủy                     | QH-2025-I/CQ-I-CS2 | 1.26 |             4 |
+| 25020523 | Phạm Lan Diễm Vân               | QH-2025-I/CQ-E-MS  | 1.28 |             5 |
+| 25022713 | Bùi Văn Bách                    | QH-2025-I/CQ-I-IA2 | 1.29 |            15 |
+| 24023404 | Đặng Bá Dương                   | QH-2024-I/CQ-M-AT1 | 1.33 |             6 |
+| 24023668 | Nguyễn Hoài Anh                 | QH-2024-I/CQ-I-CS1 | 1.33 |            12 |
+| 24020999 | Trần Văn Kiên                   | QH-2024-I/CQ-A-AI1 | 1.33 |            12 |
+| 25021721 | Lê Bá Đạt                       | QH-2025-I/CQ-I-IS2 | 1.36 |             2 |
+| 25023422 | Nguyễn Văn Thành                | QH-2025-I/CQ-I-IT4 | 1.37 |             7 |
+| 24024020 | Nguyễn Văn Hoàng                | QH-2024-I/CQ-M-MT3 | 1.38 |            18 |
+| 25021965 | Lê Thị Mai                      | QH-2025-I/CQ-I-IA1 | 1.38 |            10 |
+So dong ket qua: Master 1523 | Slave1 1523 | Slave2 1523
+Giong nhau: M=S1 True ; M=S2 True
+Thoi gian (s): Master 6.04 | Slave1 6.01 | Slave2 5.86

@@ -1,0 +1,236 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126165542
+Username: LAPTOP-NQQFJLVI\Admin
+RunAs User: LAPTOP-NQQFJLVI\Admin
+Configuration Name: 
+Machine: LAPTOP-NQQFJLVI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\chay_lai_tu_dau.ps1 -NoSnap -Only 18
+Process ID: 20108
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+========================================================================
+GIAI DOAN 18 - TONG HOP SO LIEU, BIEU DO VA KIEM TRA CUOI
+========================================================================
+
+
+################ CHUP ANH [5.5 tong hop] ################
+Chup bang tong hop (Bang 1 lag, Bang 2 read scale-out). File: evidence\bang_tong_hop.md; bieu do: evidence\charts\*.png (dua vao bao cao).
+=== S1 ===
+
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+                   Last_Error:
+        Seconds_Behind_Source: 0
+=== S2 ===
+           Replica_IO_Running: Yes
+          Replica_SQL_Running: Yes
+                   Last_Error:
+        Seconds_Behind_Source: 0
+Checksum cuoi cung 3 node giong nhau.
+
+
+
+File                                                       Length
+----                                                       ------
+evidence\2.3_status_slave1.txt                               4654
+evidence\2.3_status_slave2.txt                               4654
+evidence\2.3_trang_thai_cum.txt                              4323
+evidence\3.3_dump_chuan.txt                                   248
+evidence\3.3_indexes_output.txt                             21928
+evidence\3.4_checksum_3_node.txt                             1030
+evidence\3.4_dong_bo_3_node.txt                              1856
+evidence\3.4_F_dong_bo.txt                                   1766
+evidence\3.4_phan_bo_diem.txt                                 629
+evidence\3.4_ra_soat_cong_thuc.txt                            355
+evidence\3.4_so_dong.txt                                      436
+evidence\3.4_so_dong_3_node_sau_nap.txt                       784
+evidence\4.1_cai_trigger_output.txt                             0
+evidence\4.1_lichsudiem_ddl.txt                              1065
+evidence\4.1_test_triggers.txt                               2942
+evidence\4.2_procedures_output.txt                           1127
+evidence\4.x_doi_tuong_3_node.txt                            1000
+evidence\4.x_objects_3_node.txt                             74186
+evidence\5.1_transcript.txt                                   903
+evidence\5.2_binlog.txt                                      1713
+evidence\5.2_canh_bao_hoc_vu.txt                             1468
+evidence\5.2_canh_bao_master.txt                             2074
+evidence\5.2_so_dong_lichsudiem.txt                            46
+evidence\5.2_transcript.txt                                127462
+evidence\5.4_docker_stats_insert5000.txt                     2153
+evidence\5.4_docker_stats_q1_c32.txt                        22207
+evidence\5.4_docker_stats_q2_c32.txt                        16533
+evidence\5.4_q1_q2_3_node.txt                                 571
+evidence\5.4_toan_ven_sau_do.txt                             1176
+evidence\6.1_tai_khoan_3_node.txt                            1255
+evidence\6.3_proxysql_servers.txt                            1434
+evidence\6.5_gtid_la.txt                                      450
+evidence\6.6_semisync_do_tre.txt                              334
+evidence\6.7_so_sanh_song_song.txt                            332
+evidence\6.8_failover.txt                                     620
+evidence\6.9_pitr.txt                                         284
+evidence\bang_tong_hop.md                                    2115
+evidence\env_docker.txt                                       786
+evidence\env_docker_info.txt                                   45
+evidence\env_master_vars.txt                                  732
+evidence\RA_SOAT_TINH_20261125.txt                            940
+evidence\TOAN_BO_PHIEN_CHAY.txt                             48035
+evidence\TOAN_BO_PHIEN_CHAY_20261125_202147.txt             13309
+evidence\TOAN_BO_PHIEN_CHAY_20261125_203105.txt             11239
+evidence\TOAN_BO_PHIEN_CHAY_20261125_203544.txt             15097
+evidence\TOAN_BO_PHIEN_CHAY_20261125_204137.txt             25918
+evidence\TOAN_BO_PHIEN_CHAY_20261125_213230.txt              6560
+evidence\TOAN_BO_PHIEN_CHAY_20261125_213808.txt              6677
+evidence\TOAN_BO_PHIEN_CHAY_20261125_214020.txt              2623
+evidence\TOAN_BO_PHIEN_CHAY_20261125_214032.txt              2808
+evidence\TOAN_BO_PHIEN_CHAY_20261126_105252.txt              1900
+evidence\TOAN_BO_PHIEN_CHAY_20261126_105516.txt              6542
+evidence\TOAN_BO_PHIEN_CHAY_20261126_111123.txt             21038
+evidence\TOAN_BO_PHIEN_CHAY_20261126_113414.txt              1481
+evidence\TOAN_BO_PHIEN_CHAY_20261126_113739.txt              5749
+evidence\TOAN_BO_PHIEN_CHAY_20261126_113935.txt              3500
+evidence\TOAN_BO_PHIEN_CHAY_20261126_114820.txt              2975
+evidence\TOAN_BO_PHIEN_CHAY_20261126_162904.txt              1428
+evidence\TOAN_BO_PHIEN_CHAY_20261126_163010.txt              1425
+evidence\TOAN_BO_PHIEN_CHAY_20261126_163023.txt              1112
+evidence\TOAN_BO_PHIEN_CHAY_20261126_163156.txt              1488
+evidence\TOAN_BO_PHIEN_CHAY_20261126_163315.txt              9525
+evidence\TOAN_BO_PHIEN_CHAY_20261126_163638.txt              2370
+evidence\TOAN_BO_PHIEN_CHAY_20261126_164206.txt              1495
+evidence\TOAN_BO_PHIEN_CHAY_20261126_164235.txt             25668
+evidence\TOAN_BO_PHIEN_CHAY_20261126_164703.txt               902
+evidence\TOAN_BO_PHIEN_CHAY_20261126_164718.txt              5172
+evidence\TOAN_BO_PHIEN_CHAY_20261126_164738.txt              3501
+evidence\TOAN_BO_PHIEN_CHAY_20261126_164843.txt              2613
+evidence\TOAN_BO_PHIEN_CHAY_20261126_164936.txt              1821
+evidence\TOAN_BO_PHIEN_CHAY_20261126_165338.txt              2432
+evidence\TOAN_BO_PHIEN_CHAY_20261126_165542.txt                 0
+evidence\charts\lag_max_tb.png                              32387
+evidence\charts\lag_theo_thoi_gian.png                      82634
+evidence\charts\read_scale_out.png                          36831
+evidence\charts\read_scale_out_c32.png                      33463
+evidence\charts\read_scale_out_c6.png                       32821
+evidence\charts\tps_va_bat_kip.png                          56516
+evidence\hai_may\ket_qua_kiem_thu_bang_thong_hep.txt          797
+evidence\hai_may\ket_qua_kiem_thu_binh_thuong.txt             798
+evidence\hai_may\ket_qua_kiem_thu_mang_cham.txt               798
+evidence\hai_may\lag_hai_may_bang_thong_hep.csv               227
+evidence\hai_may\lag_hai_may_binh_thuong.csv                  227
+evidence\hai_may\lag_hai_may_mang_cham.csv                    227
+evidence\lag\insert_1000_lan1.txt                            1024
+evidence\lag\insert_1000_lan2.txt                            1024
+evidence\lag\insert_1000_lan3.txt                            1024
+evidence\lag\insert_3000_lan1.txt                            1026
+evidence\lag\insert_3000_lan2.txt                            1024
+evidence\lag\insert_3000_lan3.txt                            1024
+evidence\lag\insert_5000_lan1.txt                            1030
+evidence\lag\insert_5000_lan2.txt                            1030
+evidence\lag\insert_5000_lan3.txt                            1030
+evidence\lag\lag_insert_20261122_220112.csv                   425
+evidence\lag\lag_insert_20261122_220142.csv                  1123
+evidence\lag\lag_insert_20261122_220221.csv                  1809
+evidence\lag\lag_insert_20261122_220244.csv                   421
+evidence\lag\lag_insert_20261122_220314.csv                  1073
+evidence\lag\lag_insert_20261122_220351.csv                  1763
+evidence\lag\lag_insert_20261122_220414.csv                   425
+evidence\lag\lag_insert_20261122_220444.csv                  1073
+evidence\lag\lag_insert_20261122_220521.csv                  1719
+evidence\lag\lag_insert_20261125_204811.csv                   425
+evidence\lag\lag_insert_20261125_204843.csv                  1217
+evidence\lag\lag_insert_20261125_204921.csv                  1812
+evidence\lag\lag_insert_20261125_204945.csv                   469
+evidence\lag\lag_insert_20261125_205016.csv                  1117
+evidence\lag\lag_insert_20261125_205053.csv                  1757
+evidence\lag\lag_insert_20261125_205116.csv                   423
+evidence\lag\lag_insert_20261125_205146.csv                  1073
+evidence\lag\lag_insert_20261125_205223.csv                  1813
+evidence\lag\lag_update_20261122_220631.csv                  1165
+evidence\lag\lag_update_20261122_220740.csv                  1173
+evidence\lag\lag_update_20261122_220850.csv                  1215
+evidence\lag\lag_update_20261125_205334.csv                  1213
+evidence\lag\lag_update_20261125_205444.csv                  1169
+evidence\lag\lag_update_20261125_205555.csv                  1169
+evidence\lag\update_3000_lan1.txt                            1072
+evidence\lag\update_3000_lan2.txt                            1072
+evidence\lag\update_3000_lan3.txt                            1072
+evidence\lag_parallel\base4_insert_5000_lan1.txt             1030
+evidence\lag_parallel\base4_insert_5000_lan2.txt             1030
+evidence\lag_parallel\base4_insert_5000_lan3.txt             1030
+evidence\lag_parallel\base4_lag_insert_20261126_111921.csv   1913
+evidence\lag_parallel\base4_lag_insert_20261126_111959.csv   1866
+evidence\lag_parallel\base4_lag_insert_20261126_112037.csv   1810
+evidence\lag_parallel\base4_lag_update_20261126_112146.csv   1165
+evidence\lag_parallel\base4_lag_update_20261126_112257.csv   1316
+evidence\lag_parallel\base4_lag_update_20261126_112405.csv   1259
+evidence\lag_parallel\base4_update_3000_lan1.txt             1072
+evidence\lag_parallel\base4_update_3000_lan2.txt             1074
+evidence\lag_parallel\base4_update_3000_lan3.txt             1072
+evidence\lag_parallel\par4_insert_5000_lan1.txt              1032
+evidence\lag_parallel\par4_insert_5000_lan2.txt              1032
+evidence\lag_parallel\par4_insert_5000_lan3.txt              1032
+evidence\lag_parallel\par4_lag_insert_20261126_112454.csv    1766
+evidence\lag_parallel\par4_lag_insert_20261126_112533.csv    1906
+evidence\lag_parallel\par4_lag_insert_20261126_112611.csv    1854
+evidence\lag_parallel\par4_lag_update_20261126_112719.csv    1217
+evidence\lag_parallel\par4_lag_update_20261126_112827.csv    1215
+evidence\lag_parallel\par4_lag_update_20261126_112936.csv    1216
+evidence\lag_parallel\par4_update_3000_lan1.txt              1070
+evidence\lag_parallel\par4_update_3000_lan2.txt              1072
+evidence\lag_parallel\par4_update_3000_lan3.txt              1072
+evidence\lag_parallel\thoi_gian_chay.csv                      346
+evidence\old\lag_insert_20261110_113655.csv                  1517
+evidence\old\lag_insert_20261110_113917.csv                  1564
+evidence\old\lag_insert_20261122_143110.csv                   195
+evidence\old\lag_insert_20261122_143122.csv                   469
+evidence\old\lag_insert_20261122_143156.csv                  1169
+evidence\old\lag_insert_20261122_143238.csv                  1956
+evidence\old\lag_insert_20261122_143304.csv                   469
+evidence\old\lag_insert_20261122_143338.csv                  1165
+evidence\old\lag_insert_20261122_143418.csv                  1719
+evidence\old\lag_insert_20261122_143444.csv                   421
+evidence\old\lag_insert_20261122_143516.csv                  1071
+evidence\old\lag_insert_20261122_143557.csv                  1761
+evidence\old\lag_insert_20261122_220102.csv                   189
+evidence\old\lag_insert_20261125_204801.csv                   193
+evidence\old\lag_update_20261122_143721.csv                  1213
+evidence\old\lag_update_20261122_143835.csv                  1163
+evidence\old\lag_update_20261122_144011.csv                  1167
+evidence\rs\q1_c32_lan1.txt                                   778
+evidence\rs\q1_c32_lan2.txt                                   778
+evidence\rs\q1_c32_lan3.txt                                   778
+evidence\rs\q1_c6_lan1.txt                                    776
+evidence\rs\q1_c6_lan2.txt                                    776
+evidence\rs\q1_c6_lan3.txt                                    776
+evidence\rs\q1_lan1.txt                                       776
+evidence\rs\q1_lan2.txt                                       776
+evidence\rs\q1_lan3.txt                                       776
+evidence\rs\q2_c32_lan1.txt                                   778
+evidence\rs\q2_c32_lan2.txt                                   778
+evidence\rs\q2_c32_lan3.txt                                   778
+evidence\rs\q2_c6_lan1.txt                                    776
+evidence\rs\q2_c6_lan2.txt                                    776
+evidence\rs\q2_c6_lan3.txt                                    776
+evidence\rs\q2_lan1.txt                                       776
+evidence\rs\q2_lan2.txt                                       776
+evidence\rs\q2_lan3.txt                                       776
+
+
+GTID da thuc thi cua 3 node:
+mysql-master   bab09a7e-e97d-11f1-b815-be3710ed1929:1-2,baddc2cb-e97d-11f1-926f-2ac031c0340d:1-205
+mysql-slave1   bab09a7e-e97d-11f1-b815-be3710ed1929:1-2,baddc2cb-e97d-11f1-926f-2ac031c0340d:1-205
+mysql-slave2   bab09a7e-e97d-11f1-b815-be3710ed1929:1-2,baddc2cb-e97d-11f1-926f-2ac031c0340d:1-205
+XONG. Cong thuc chuan: 0.4*DiemQT + 0.6*DiemThi. ERD: docs\MO_HINH_DU_LIEU.md; so lieu viet muc 5.5: evidence\bang_tong_hop.md.
+
+HOAN TAT. Nhat ky: D:\HQTCSDL\uet-replication\evidence\TOAN_BO_PHIEN_CHAY_20261126_165542.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261126165553
+**********************

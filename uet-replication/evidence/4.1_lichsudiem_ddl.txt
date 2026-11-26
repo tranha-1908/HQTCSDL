@@ -1,0 +1,20 @@
+﻿*************************** 1. row ***************************
+       Table: lichsudiem
+Create Table: CREATE TABLE `lichsudiem` (
+  `MaLS` bigint NOT NULL AUTO_INCREMENT,
+  `MSSV` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `MaLHP` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `DiemQT_Cu` decimal(4,2) DEFAULT NULL,
+  `DiemQT_Moi` decimal(4,2) DEFAULT NULL,
+  `DiemThi_Cu` decimal(4,2) DEFAULT NULL,
+  `DiemThi_Moi` decimal(4,2) DEFAULT NULL,
+  `DiemTongKet_Cu` decimal(4,2) DEFAULT NULL,
+  `DiemTongKet_Moi` decimal(4,2) DEFAULT NULL,
+  `DiemChu_Cu` varchar(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `DiemChu_Moi` varchar(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `NguoiSua` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ThoiGian` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`MaLS`),
+  KEY `idx_lsd_sv_lhp` (`MSSV`,`MaLHP`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+

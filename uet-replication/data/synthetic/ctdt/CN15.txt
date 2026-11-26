@@ -1,0 +1,49 @@
+ten: Mạng máy tính và truyền thông dữ liệu
+tong: 150
+@include _base_cntt
+@block Khối kiến thức ngành
+INT2044|Lý thuyết thông tin|3|MAT1101
+ELT3057|Truyền thông số và mã hóa|3|
+INT3303|Mạng không dây|3|INT2213
+INT3307E|An toàn và an ninh mạng|3|INT2213
+INT3310|Quản trị mạng|3|INT2213
+INT3306|Phát triển ứng dụng Web|3|INT2204,INT2211
+INT3313E|Các vấn đề hiện đại của Truyền thông và Mạng máy tính|3|INT2213
+INT4002|Thực tập doanh nghiệp|3|INT1009
+@group Tự chọn theo nhóm|21
+INT3301|Thực hành hệ điều hành mạng|3|INT1008
+INT3308|Đánh giá hiệu năng mạng|3|INT2213
+INT3309|Phân tích và thiết kế mạng máy tính|3|INT2213
+INT3317E|Thực hành an ninh mạng|3|INT2213
+INT3327|Kiểm thử an ninh mạng|3|INT3317E
+INT3324|An ninh di động|3|INT2213
+INT3318|Các thiết bị mạng và môi trường truyền|3|INT2213
+INT3304|Lập trình mạng|3|INT2213
+INT3319E|Điện toán đám mây|3|INT2213
+INT3326|Phát triển ứng dụng điện toán đám mây|3|INT1008
+INT3323|Phát triển ứng dụng Internet of Things|3|INT2204,INT2213
+INT3305|Truyền thông đa phương tiện|3|INT2213
+INT3202|Hệ quản trị cơ sở dữ liệu|3|INT2211
+INT3325|Các hệ thống nhúng|3|INT2214
+INT3120|Phát triển ứng dụng di động|3|INT1008
+ELT3243|Các nguyên lý truyền thông|3|
+ELT3067|Truyền thông quang|3|
+ELT3144|Xử lý tín hiệu số|4|ELT2035
+ELT3098|Truyền thông vệ tinh|3|
+ELT3163|Mạng truyền thông di động|3|INT2213
+ELT3062|Mạng truyền thông máy tính 2|3|INT2213
+ELT3056|Truyền thông vô tuyến|3|ELT2035
+INT3209E|Khai phá dữ liệu|3|INT2211
+INT3401|Trí tuệ nhân tạo|3|INT2210
+INT3405|Học máy|3|MAT1101
+INT3105|Kiến trúc phần mềm|3|INT2204
+INT3111|Quản lý dự án phần mềm|3|INT2208
+INT3125|Các chuyên đề trong TT&MMT|3|INT2213
+@group Học phần bổ trợ|5
+UET1002|Kỹ năng khởi nghiệp|2|
+INT3418|Thuật toán nâng cao và ứng dụng|3|INT2210
+INT3102|Phương pháp tính|3|MAT1093,MAT1042
+INT3103|Tối ưu hóa|3|INT1050,INT2210
+@thesis
+INT4006|Thực tập tốt nghiệp|5|INT1008
+INT4054|Đồ án tốt nghiệp|10|INT4006
