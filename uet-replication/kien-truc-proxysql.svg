@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Kiến trúc ProxySQL và MySQL replication</title>
+  <desc id="desc">Ứng dụng kết nối ProxySQL. ProxySQL định tuyến truy vấn ghi tới MySQL master, truy vấn đọc tới hai slave. Master gửi binlog ROW, GTID tới cả hai slave.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f7faff"/><stop offset="1" stop-color="#edf3fb"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#19304d" flood-opacity=".12"/></filter>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#3e6fe0"/></marker>
+    <marker id="arrowOrange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#e18a36"/></marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6 1 11Z" fill="#2b9a78"/></marker>
+    <style>
+      text{font-family:Inter,"Segoe UI",Arial,sans-serif;fill:#19304d}.title{font-size:38px;font-weight:750;letter-spacing:.2px}.subtitle{font-size:17px;fill:#64758b}.nodeTitle{font-size:22px;font-weight:700}.meta{font-size:16px;fill:#607187}.small{font-size:15px;font-weight:650}.label{font-size:16px;font-weight:650}.pill{font-size:14px;font-weight:700;letter-spacing:.4px}
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="url(#bg)"/>
+  <circle cx="1315" cy="60" r="190" fill="#e3edff" opacity=".48"/><circle cx="75" cy="840" r="180" fill="#e2f4ef" opacity=".5"/>
+  <text x="92" y="88" class="title">Kiến trúc hệ thống</text>
+  <text x="94" y="120" class="subtitle">ProxySQL định tuyến truy vấn và MySQL replication</text>
+
+  <!-- App -->
+  <g filter="url(#shadow)"><rect x="85" y="330" width="230" height="150" rx="22" fill="#fff" stroke="#dce5f1" stroke-width="2"/></g>
+  <rect x="85" y="330" width="9" height="150" rx="5" fill="#7a63d7"/>
+  <circle cx="143" cy="385" r="23" fill="#f0edff"/><path d="M132 383h22M143 372v22M135 398h16" stroke="#7157ce" stroke-width="3" stroke-linecap="round"/>
+  <text x="178" y="382" class="nodeTitle">Ứng dụng</text><text x="118" y="438" class="meta">Client / App</text>
+
+  <!-- Proxy -->
+  <g filter="url(#shadow)"><rect x="410" y="300" width="290" height="210" rx="24" fill="#fff" stroke="#cbd9f6" stroke-width="2"/></g>
+  <rect x="410" y="300" width="290" height="12" rx="6" fill="#4776e6"/>
+  <rect x="445" y="340" width="54" height="54" rx="15" fill="#edf3ff"/>
+  <path d="M460 357h25M460 377h25M466 352l-6 5 6 5M479 372l6 5-6 5" fill="none" stroke="#4776e6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="516" y="363" class="nodeTitle">ProxySQL</text><text x="516" y="389" class="meta">Proxy / Router</text>
+  <line x1="445" y1="414" x2="665" y2="414" stroke="#e7edf5" stroke-width="2"/>
+  <text x="445" y="449" class="meta">Endpoint</text><text x="665" y="449" text-anchor="end" font-size="18" font-weight="700" fill="#315dbb">:6033</text>
+  <text x="445" y="480" class="meta">Query rules bật định tuyến đọc/ghi</text>
+
+  <!-- Server nodes -->
+  <g filter="url(#shadow)"><rect x="1015" y="160" width="330" height="155" rx="22" fill="#fff" stroke="#f0d9bd" stroke-width="2"/></g>
+  <rect x="1015" y="160" width="9" height="155" rx="5" fill="#e18a36"/><circle cx="1074" cy="216" r="23" fill="#fff3e6"/>
+  <path d="M1063 210h22v14h-22zM1067 205h14M1068 215h2M1078 215h2" fill="none" stroke="#d47a26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1110" y="213" class="nodeTitle">MySQL Master</text><text x="1110" y="240" class="meta">mysql-master</text>
+  <rect x="1048" y="266" width="115" height="29" rx="14" fill="#fff4e9"/><text x="1105" y="286" text-anchor="middle" class="pill" fill="#b76820">server_id 1</text>
+  <rect x="1180" y="266" width="130" height="29" rx="14" fill="#f2f5f9"/><text x="1245" y="286" text-anchor="middle" class="pill" fill="#64758b">Writer</text>
+
+  <g filter="url(#shadow)"><rect x="1015" y="425" width="330" height="155" rx="22" fill="#fff" stroke="#cde8df" stroke-width="2"/></g>
+  <rect x="1015" y="425" width="9" height="155" rx="5" fill="#2b9a78"/><circle cx="1074" cy="481" r="23" fill="#e9f8f2"/>
+  <path d="M1063 475h22v14h-22zM1067 470h14M1068 480h2M1078 480h2" fill="none" stroke="#24896a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1110" y="478" class="nodeTitle">MySQL Slave 1</text><text x="1110" y="505" class="meta">mysql-slave1</text>
+  <rect x="1048" y="531" width="115" height="29" rx="14" fill="#eaf8f3"/><text x="1105" y="551" text-anchor="middle" class="pill" fill="#247e64">server_id 2</text>
+  <rect x="1180" y="531" width="130" height="29" rx="14" fill="#f2f5f9"/><text x="1245" y="551" text-anchor="middle" class="pill" fill="#64758b">Reader</text>
+
+  <g filter="url(#shadow)"><rect x="1015" y="675" width="330" height="155" rx="22" fill="#fff" stroke="#cde8df" stroke-width="2"/></g>
+  <rect x="1015" y="675" width="9" height="155" rx="5" fill="#2b9a78"/><circle cx="1074" cy="731" r="23" fill="#e9f8f2"/>
+  <path d="M1063 725h22v14h-22zM1067 720h14M1068 730h2M1078 730h2" fill="none" stroke="#24896a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1110" y="728" class="nodeTitle">MySQL Slave 2</text><text x="1110" y="755" class="meta">mysql-slave2</text>
+  <rect x="1048" y="781" width="115" height="29" rx="14" fill="#eaf8f3"/><text x="1105" y="801" text-anchor="middle" class="pill" fill="#247e64">server_id 3</text>
+  <rect x="1180" y="781" width="130" height="29" rx="14" fill="#f2f5f9"/><text x="1245" y="801" text-anchor="middle" class="pill" fill="#64758b">Reader</text>
+
+  <!-- App to proxy -->
+  <path d="M315 405H405" stroke="#3e6fe0" stroke-width="4" fill="none" marker-end="url(#arrowBlue)"/>
+  <rect x="326" y="370" width="68" height="27" rx="13" fill="#e9efff"/><text x="360" y="389" text-anchor="middle" class="pill" fill="#315dbb">SQL</text>
+
+  <!-- Proxy routing lines -->
+  <path d="M700 350H830V238H1008" stroke="#e18a36" stroke-width="4" fill="none" marker-end="url(#arrowOrange)"/>
+  <rect x="738" y="314" width="224" height="30" rx="15" fill="#fff3e6"/><text x="850" y="334" text-anchor="middle" class="label" fill="#b76820">Ghi / SELECT FOR UPDATE</text>
+  <path d="M700 405H890V502H1008" stroke="#3e6fe0" stroke-width="4" fill="none" marker-end="url(#arrowBlue)"/>
+  <rect x="754" y="416" width="112" height="29" rx="14" fill="#e9efff"/><text x="810" y="436" text-anchor="middle" class="label" fill="#315dbb">SELECT</text>
+  <path d="M700 460H850V752H1008" stroke="#3e6fe0" stroke-width="4" fill="none" marker-end="url(#arrowBlue)"/>
+  <rect x="754" y="600" width="112" height="29" rx="14" fill="#e9efff"/><text x="810" y="620" text-anchor="middle" class="label" fill="#315dbb">SELECT</text>
+
+  <!-- Replication -->
+  <path d="M1180 315V392H990V487H1008" stroke="#2b9a78" stroke-width="4" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M1220 315V650H990V737H1008" stroke="#2b9a78" stroke-width="4" fill="none" marker-end="url(#arrowGreen)"/>
+  <rect x="1044" y="344" width="182" height="29" rx="14" fill="#e8f7f1"/><text x="1135" y="364" text-anchor="middle" class="label" fill="#247e64">Binlog ROW · GTID</text>
+  <rect x="1044" y="613" width="182" height="29" rx="14" fill="#e8f7f1"/><text x="1135" y="633" text-anchor="middle" class="label" fill="#247e64">Binlog ROW · GTID</text>
+
+  <!-- Legend -->
+  <rect x="85" y="735" width="710" height="95" rx="18" fill="#fff" stroke="#e0e8f1" stroke-width="2"/>
+  <text x="112" y="772" font-size="16" font-weight="700">Luồng dữ liệu</text>
+  <line x1="112" y1="801" x2="162" y2="801" stroke="#e18a36" stroke-width="4" marker-end="url(#arrowOrange)"/><text x="174" y="807" class="small" fill="#53667c">Ghi / khóa</text>
+  <line x1="330" y1="801" x2="380" y2="801" stroke="#3e6fe0" stroke-width="4" marker-end="url(#arrowBlue)"/><text x="392" y="807" class="small" fill="#53667c">Truy vấn đọc</text>
+  <line x1="560" y1="801" x2="610" y2="801" stroke="#2b9a78" stroke-width="4" marker-end="url(#arrowGreen)"/><text x="622" y="807" class="small" fill="#53667c">Replication</text>
+</svg>
